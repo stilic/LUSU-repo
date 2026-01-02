@@ -6,4 +6,3 @@ make HOSTCC="$CC" olddefconfig
 KCONFIG_NOTIMESTAMP=1 make HOSTCC="$CC"
 
 make DESTDIR="$1" INSTALL_MOD_STRIP=1 modules_install
-make DESTDIR="$1" install

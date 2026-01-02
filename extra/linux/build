@@ -1,7 +1,5 @@
 #!/bin/sh -e
 
-patch -p1 < no-perl.patch
-
 make HOSTCC="$CC" olddefconfig
 make HOSTCC="$CC"
 

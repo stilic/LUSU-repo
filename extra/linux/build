@@ -5,5 +5,8 @@ patch -p1 < no-perl.patch
 make HOSTCC="$CC" olddefconfig
 make HOSTCC="$CC"
 
-make DESTDIR="$1/usr" INSTALL_MOD_STRIP=1 modules_install
-cp -f $(make -s image_name) "$1/usr/lib/modules/$2/vmlinuz"
+make INSTALL_MOD_PATH="$1/usr" INSTALL_MOD_STRIP=1 DEPMOD=/doesnt/exist modules_install
+
+MODULES_DIR="$1/usr/lib/modules/$2"
+cp -f $(make -s image_name) "$MODULES_DIR/vmlinuz"
+rm -f "$MODULES_DIR/build"

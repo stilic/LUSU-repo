@@ -1,0 +1,12 @@
+--- a/dedup-firmware.sh
++++ b/dedup-firmware.sh
+@@ -47,7 +47,8 @@
+ grep DUPTYPE_WITHIN_SAME_TREE results.txt | grep -o "$destdir.*" | while read -r l; do
+     target="$(realpath "$l")"
+     $verbose "Correcting path for $l"
+-    ln --force --symbolic --relative "$target" "$l"
++    rm "$l"
++    ln -s "$target" "$l"
+ done
+ 
+ rm results.txt

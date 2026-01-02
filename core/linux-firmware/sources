@@ -1,0 +1,4 @@
+https://gitlab.com/kernel-firmware/linux-firmware/-/archive/20251125/linux-firmware-20251125.tar.gz
+patches/bsd-realpath.patch
+patches/dedup-firmware.patch
+patches/copy-firmware.patch

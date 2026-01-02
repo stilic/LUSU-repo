@@ -1,0 +1,11 @@
+--- a/copy-firmware.sh
++++ b/copy-firmware.sh
+@@ -118,7 +118,7 @@
+ grep -E '^Link:' WHENCE | sed -e 's/^Link: *//g;s/-> //g' | while read l t; do
+     directory="$destdir/$(dirname "$l")"
+     install -d "$directory"
+-    target="$(cd "$directory" && realpath -m -s "$t")"
++    target="$(cd "$directory" && realpath "$t")"
+     if test -e "$target"; then
+         $verbose "creating link $l -> $t"
+         if [ "$num_jobs" -gt 1 ]; then

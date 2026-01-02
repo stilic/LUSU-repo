@@ -1,0 +1,5 @@
+https://gitlab.com/kernel-firmware/linux-firmware/-/archive/VERSION/linux-firmware-VERSION.tar.gz
+
+# Patches from chimera-linux/cports
+patches/bsd-realpath.patch
+patches/fsr.patch

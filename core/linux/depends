@@ -1,3 +1,2 @@
 perl make
 libelf make
-zstd make

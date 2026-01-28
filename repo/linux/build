@@ -8,8 +8,10 @@ make olddefconfig
 }
 
 make
-make INSTALL_MOD_PATH="$1/usr" INSTALL_MOD_STRIP=1 modules_install
 
 MODULES_DIR="$1/usr/lib/modules/$2"
-cp -f $(make -s image_name) "$MODULES_DIR/vmlinuz"
+
+make INSTALL_MOD_PATH="$1/usr" INSTALL_MOD_STRIP=1 modules_install
 rm -f "$MODULES_DIR/build"
+
+install -Dm644 "$(make -s image_name)" "$MODULES_DIR/vmlinuz"

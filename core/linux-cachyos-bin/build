@@ -1,6 +1,0 @@
-#!/bin/sh -e
-
-mkdir -p "$1"/boot
-cp -r usr "$1"
-
-depmod -b "$1" "$2-cachyos"

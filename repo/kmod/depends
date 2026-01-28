@@ -1,4 +1,4 @@
-pkgconf make
+meson make
 scdoc make
 xz
 zlib

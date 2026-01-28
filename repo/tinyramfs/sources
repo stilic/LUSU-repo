@@ -1,0 +1,4 @@
+git+https://github.com/eweOS/tinyramfs.git#55753b162f9784802f03fc118ebba258fbfe0b6b
+files/mdevd
+files/mdevd.init
+files/mdevd.init.late

@@ -1,0 +1,57 @@
+diff -ura a/meson.build b/meson.build
+--- a/meson.build	2026-01-28 19:15:02.836284833 +0100
++++ b/meson.build	2026-01-28 19:16:07.767689853 +0100
+@@ -513,7 +513,7 @@
+   mkdir_p = 'mkdir -p "$DESTDIR@0@"'
+   meson.add_install_script('sh', '-c', mkdir_p.format(sbindir))
+ 
+-  ln_s = 'ln -sfr "$DESTDIR@0@/kmod" "$DESTDIR@1@"'
++  ln_s = 'ln -sf kmod "$DESTDIR@1@"'
+   foreach tool : _tools
+     meson.add_install_script('sh', '-c', ln_s.format(bindir, sbindir / tool))
+   endforeach
+diff -ura a/scripts/build-scdoc.sh b/scripts/build-scdoc.sh
+--- a/scripts/build-scdoc.sh	2026-01-28 19:15:02.836709448 +0100
++++ b/scripts/build-scdoc.sh	2026-01-28 19:17:56.544575540 +0100
+@@ -1,6 +1,6 @@
+-#!/bin/bash
++#!/bin/sh
+ 
+-set -euo pipefail
++set -eu
+ 
+ SCDOC=$1
+ INPUT=$2
+diff -ura a/scripts/sanitizer-env.sh b/scripts/sanitizer-env.sh
+--- a/scripts/sanitizer-env.sh	2026-01-28 19:15:02.836709448 +0100
++++ b/scripts/sanitizer-env.sh	2026-01-28 19:27:11.106094544 +0100
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/bin/sh
+ 
+ # set -euo pipefail # don't set these, since this script is sourced
+ 
+diff -ura a/scripts/setup-modules.sh b/scripts/setup-modules.sh
+--- a/scripts/setup-modules.sh	2026-01-28 19:15:02.836709448 +0100
++++ b/scripts/setup-modules.sh	2026-01-28 19:27:39.730327063 +0100
+@@ -1,6 +1,6 @@
+-#!/bin/bash
++#!/bin/sh
+ 
+-set -euo pipefail
++set -eu
+ 
+ SRCDIR=$1
+ BUILDDIR=$2
+diff -ura a/scripts/test-gtkdoc.sh b/scripts/test-gtkdoc.sh
+--- a/scripts/test-gtkdoc.sh	2026-01-28 19:15:02.836709448 +0100
++++ b/scripts/test-gtkdoc.sh	2026-01-28 19:28:21.965670133 +0100
+@@ -1,6 +1,6 @@
+-#!/bin/bash
++#!/bin/sh
+ 
+-set -euo pipefail
++set -eu
+ 
+ err=0
+ 

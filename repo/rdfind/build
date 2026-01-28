@@ -1,0 +1,7 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix="$3"
+
+make
+make DESTDIR="$1" install

@@ -1,4 +1,5 @@
 meson make
+openssl
 scdoc make
 xz
 zlib

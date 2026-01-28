@@ -2,7 +2,6 @@
 
 patch -p1 < portability.patch
 
-export CFLAGS="$CFLAGS -static -static-libgcc"
 export DESTDIR="$1"
 
 meson setup \

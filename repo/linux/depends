@@ -1,4 +1,3 @@
-bison         make
-libelf        make
-linux-headers make
-perl          make
+bison make
+libelf make
+perl make

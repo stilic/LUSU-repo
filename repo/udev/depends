@@ -1,2 +1,3 @@
 meson make
-libxslt make
+bash make
+python-jinja2 make

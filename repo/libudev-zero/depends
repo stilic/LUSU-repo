@@ -1,6 +1,6 @@
+acl
 bash make
 meson make
 openssl
-util-linux
-acl
 python-jinja2 make
+util-linux

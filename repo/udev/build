@@ -77,7 +77,7 @@ meson setup \
     -Dlink-udev-shared=false \
     output
 
-udev_helpers=$(grep "'name' :" ../src/udev/meson.build |
+udev_helpers=$(grep "'name' :" src/udev/meson.build |
     awk '{print $3}' | tr -d ",'" | grep -v 'udevadm')
 
 ninja udevadm systemd-hwdb \
@@ -85,43 +85,42 @@ ninja udevadm systemd-hwdb \
     "$(realpath libudev.so --relative-to .)" \
     "$udev_helpers"
 
-# directories
-install -d -m 755 /usr/lib/udev/hwdb.d
-install -d -m 755 /usr/lib/udev/rules.d
-install -d -m 755 /usr/lib/udev/network
-install -d -m 755 /etc/udev/hwdb.d
-install -d -m 755 /etc/udev/rules.d
-install -d -m 755 /etc/udev/network
-install -d -m 755 /usr/lib/pkgconfig
-install -d -m 755 /usr/share/pkgconfig
+install -d -m 755 "$1/usr/lib/udev/hwdb.d"
+install -d -m 755 "$1/usr/lib/udev/rules.d"
+install -d -m 755 "$1/usr/lib/udev/network"
+install -d -m 755 "$1/etc/udev/hwdb.d"
+install -d -m 755 "$1/etc/udev/rules.d"
+install -d -m 755 "$1/etc/udev/network"
+install -d -m 755 "$1/usr/lib/pkgconfig"
+install -d -m 755 "$1/usr/share/pkgconfig"
 
-# binaries
-install -m 755 udevadm /usr/bin/
-install -m 755 systemd-hwdb /usr/bin/udev-hwdb
-ln -sfn ../bin/udevadm /usr/sbin/udevd
-install -m 755 "$udev_helpers" /usr/lib/udev
+# bin
+install -m 755 udevadm "$1/usr/bin/"
+install -m 755 systemd-hwdb "$1/usr/bin/udev-hwdb"
+ln -sfn ../bin/udevadm "$1/usr/sbin/udevd"
+install -m 755 "$udev_helpers" "$1/usr/lib/udev"
 
-# libs
-cp -v libudev.so /usr/lib/
-cp -v libudev.so.* /usr/lib/
+# lib
+cp -v libudev.so "$1/usr/lib/"
+cp -v libudev.so.* "$1/usr/lib/"
 
-# header
-install -m 644 ../src/libudev/libudev.h /usr/include/
+# include
+install -m 644 ../src/libudev/libudev.h "$1/usr/include/"
 
 # pkgconfig
-install -m 644 src/libudev/*.pc /usr/lib/pkgconfig/
-install -m 644 src/udev/*.pc /usr/share/pkgconfig/
+install -m 644 src/libudev/*.pc "$1/usr/lib/pkgconfig/"
+install -m 644 src/udev/*.pc "$1/usr/share/pkgconfig/"
 
 # config
-install -m 644 ../src/udev/udev.conf /etc/udev/
-install -m 644 rules.d/* ../rules.d/README /usr/lib/udev/rules.d/
-install -m 644 "$(find ../rules.d/*.rules -not -name '*power-switch*')" /usr/lib/udev/rules.d/
-install -m 644 hwdb.d/* /usr/lib/udev/hwdb.d/
-install -m 644 ../hwdb.d/*.hwdb /usr/lib/udev/hwdb.d/
-install -m 644 ../hwdb.d/README /usr/lib/udev/hwdb.d/
-install -m 644 ../network/99-default.link /usr/lib/udev/network
+install -m 644 ../src/udev/udev.conf "$1/etc/udev/"
+install -m 644 rules.d/* ../rules.d/README "$1/usr/lib/udev/rules.d/"
+install -m 644 "$(find ../rules.d/*.rules -not -name '*power-switch*')" "$1/usr/lib/udev/rules.d/"
+install -m 644 hwdb.d/* "$1/usr/lib/udev/hwdb.d/"
+install -m 644 ../hwdb.d/*.hwdb "$1/usr/lib/udev/hwdb.d/"
+install -m 644 ../hwdb.d/README "$1/usr/lib/udev/hwdb.d/"
+install -m 644 ../network/99-default.link "$1/usr/lib/udev/network"
 
-# man pages
+# man
 install -D -m 644 usr/share/man/man5/iocost.conf.5 "$1/usr/share/man/man5/iocost.conf.5"
 install -D -m 644 usr/share/man/man5/systemd.link.5 "$1/usr/share/man/man5/systemd.link.5"
 install -D -m 644 usr/share/man/man5/udev.conf.5 "$1/usr/share/man/man5/udev.conf.5"

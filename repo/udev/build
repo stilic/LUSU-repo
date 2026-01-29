@@ -1,0 +1,133 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    --auto-features=disabled \
+    --buildtype=release \
+    -Dmode=release \
+    -Dprefix=/usr \
+    -Dlibc=musl \
+    -Dsysvinit-path= \
+    -Dman=enabled \
+    -Dblkid=enabled \
+    -Dlibmount=enabled \
+    -Dkmod=enabled \
+    -Dhwdb=true \
+    -Dacl=enabled \
+    -Dadm-group=false \
+    -Danalyze=false \
+    -Dbacklight=false \
+    -Dbinfmt=false \
+    -Dcreate-log-dirs=false \
+    -Dcoredump=false \
+    -Ddns-over-tls=false \
+    -Denvironment-d=false \
+    -Dhibernate=false \
+    -Dhostnamed=false \
+    -Didn=false \
+    -Dima=false \
+    -Dinitrd=false \
+    -Dipe=false \
+    -Dfirstboot=false \
+    -Dldconfig=false \
+    -Dlocaled=false \
+    -Dlogind=false \
+    -Dmachined=false \
+    -Dmountfsd=false \
+    -Dnetworkd=false \
+    -Dnsresourced=false \
+    -Dnss-myhostname=false \
+    -Dnss-systemd=false \
+    -Doomd=false \
+    -Dportabled=false \
+    -Dpstore=false \
+    -Dquotacheck=false \
+    -Drandomseed=false \
+    -Dresolve=false \
+    -Drfkill=false \
+    -Dsmack=false \
+    -Dstoragetm=false \
+    -Dsysext=false \
+    -Dtimedated=false \
+    -Dtimesyncd=false \
+    -Dtpm=false \
+    -Durlify=false \
+    -Duserdb=false \
+    -Dutmp=false \
+    -Dvconsole=false \
+    -Dwheel-group=false \
+    -Dxdg-autostart=false \
+    -Dbashcompletiondir=no \
+    -Drpmmacrosdir=no \
+    -Dshellprofiledir=no \
+    -Dsshconfdir=no \
+    -Dsshdconfdir=no \
+    -Dsshdprivsepdir=no \
+    -Dzshcompletiondir=no \
+    -Dlink-boot-shared=false \
+    -Dlink-journalctl-shared=false \
+    -Dlink-networkd-shared=false \
+    -Dlink-systemctl-shared=false \
+    -Dlink-timesyncd-shared=false \
+    -Dlink-udev-shared=false \
+    output
+
+udev_helpers=$(grep "'name' :" ../src/udev/meson.build |
+    awk '{print $3}' | tr -d ",'" | grep -v 'udevadm')
+
+ninja udevadm systemd-hwdb \
+    "$(ninja -n | grep -Eo '(src/(lib)?udev|rules.d|hwdb.d)/[^ ]*')" \
+    "$(realpath libudev.so --relative-to .)" \
+    "$udev_helpers"
+
+# directories
+install -d -m 755 /usr/lib/udev/hwdb.d
+install -d -m 755 /usr/lib/udev/rules.d
+install -d -m 755 /usr/lib/udev/network
+install -d -m 755 /etc/udev/hwdb.d
+install -d -m 755 /etc/udev/rules.d
+install -d -m 755 /etc/udev/network
+install -d -m 755 /usr/lib/pkgconfig
+install -d -m 755 /usr/share/pkgconfig
+
+# binaries
+install -m 755 udevadm /usr/bin/
+install -m 755 systemd-hwdb /usr/bin/udev-hwdb
+ln -sfn ../bin/udevadm /usr/sbin/udevd
+install -m 755 "$udev_helpers" /usr/lib/udev
+
+# libs
+cp -v libudev.so /usr/lib/
+cp -v libudev.so.* /usr/lib/
+
+# header
+install -m 644 ../src/libudev/libudev.h /usr/include/
+
+# pkgconfig
+install -m 644 src/libudev/*.pc /usr/lib/pkgconfig/
+install -m 644 src/udev/*.pc /usr/share/pkgconfig/
+
+# config
+install -m 644 ../src/udev/udev.conf /etc/udev/
+install -m 644 rules.d/* ../rules.d/README /usr/lib/udev/rules.d/
+install -m 644 "$(find ../rules.d/*.rules -not -name '*power-switch*')" /usr/lib/udev/rules.d/
+install -m 644 hwdb.d/* /usr/lib/udev/hwdb.d/
+install -m 644 ../hwdb.d/*.hwdb /usr/lib/udev/hwdb.d/
+install -m 644 ../hwdb.d/README /usr/lib/udev/hwdb.d/
+install -m 644 ../network/99-default.link /usr/lib/udev/network
+
+# man pages
+install -D -m 644 usr/share/man/man5/iocost.conf.5 "${DESTDIR}/usr/share/man/man5/iocost.conf.5"
+install -D -m 644 usr/share/man/man5/systemd.link.5 "${DESTDIR}/usr/share/man/man5/systemd.link.5"
+install -D -m 644 usr/share/man/man5/udev.conf.5 "${DESTDIR}/usr/share/man/man5/udev.conf.5"
+
+install -D -m 644 usr/share/man/man7/hwdb.7 "${DESTDIR}/usr/share/man/man7/hwdb.7"
+install -D -m 644 usr/share/man/man7/udev.7 "${DESTDIR}/usr/share/man/man7/udev.7"
+
+install -D -m 644 usr/share/man/man8/systemd-hwdb.8 "${DESTDIR}/usr/share/man/man8/systemd-hwdb.8"
+install -D -m 644 usr/share/man/man8/udevadm.8 "${DESTDIR}/usr/share/man/man8/udevadm.8"
+
+mv -v "${DESTDIR}/usr/share/man/man8/systemd-udevd.service.8" "${DESTDIR}/usr/share/man/man8/systemd-udevd.8" || exit 1
+
+install -D -m 644 usr/share/man/man3/libudev.3 "${DESTDIR}/usr/share/man/man3/udev_*"

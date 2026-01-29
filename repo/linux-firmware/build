@@ -8,40 +8,40 @@ if ! command -v parallel >/dev/null; then
 fi
 
 for p in *.patch; do
-    patch -p1 < "$p"
+    patch -p1 <"$p"
 done
 
-make DESTDIR="$1" FIRMWAREDIR="$3/lib/firmware" install
+make DESTDIR="$1" FIRMWAREDIR="/usr/lib/firmware" install
 
-./dedup-firmware.sh -v "$1/$3/lib/firmware"
+./dedup-firmware.sh -v "$1/usr/lib/firmware"
 
 # remove unused junk
 # https://github.com/chimera-linux/cports/blob/master/main/firmware-linux/template.py
-rm -rf "$1/$3/lib/firmware/av7110"  # deprecated driver
-rm -rf "$1/$3/lib/firmware/cis"     # pcmcia stuff unlikely to ever be used
-rm -rf "$1/$3/lib/firmware/dabusb"  # only present in ancient kernels
-rm -rf "$1/$3/lib/firmware/dsp56k"  # m68k-specific
-rm -rf "$1/$3/lib/firmware/imx"     # 32-bit imx6/7
-rm -rf "$1/$3/lib/firmware/mwlwifi" # not mainline
+rm -rf "$1/usr/lib/firmware/av7110"  # deprecated driver
+rm -rf "$1/usr/lib/firmware/cis"     # pcmcia stuff unlikely to ever be used
+rm -rf "$1/usr/lib/firmware/dabusb"  # only present in ancient kernels
+rm -rf "$1/usr/lib/firmware/dsp56k"  # m68k-specific
+rm -rf "$1/usr/lib/firmware/imx"     # 32-bit imx6/7
+rm -rf "$1/usr/lib/firmware/mwlwifi" # not mainline
 # not in our kernels, mostly 32-bit socs etc.
-rm -rf "$1/$3/lib/firmware/ositech"
-rm -rf "$1/$3/lib/firmware/r128"
-rm -f  "$1/$3/lib/firmware/r8a779x_usb3_v1.dlmem"
-rm -f  "$1/$3/lib/firmware/r8a779x_usb3_v2.dlmem"
-rm -f  "$1/$3/lib/firmware/r8a779x_usb3_v3.dlmem"
-rm -f  "$1/$3/lib/firmware/r8a779x_usb3_v3.dlmem"
-rm -rf "$1/$3/lib/firmware/sb16"
-rm -rf "$1/$3/lib/firmware/sxg"
-rm -rf "$1/$3/lib/firmware/ti-keystone"
-rm -f  "$1/$3/lib/firmware/ti/vpdma-1b8.bin"
-rm -f  "$1/$3/lib/firmware/usbdux_firmware.bin"
-rm -f  "$1/$3/lib/firmware/usbduxfast_firmware.bin"
-rm -f  "$1/$3/lib/firmware/usbduxsigma_firmware.bin"
-rm -rf "$1/$3/lib/firmware/yam"
+rm -rf "$1/usr/lib/firmware/ositech"
+rm -rf "$1/usr/lib/firmware/r128"
+rm -f "$1/usr/lib/firmware/r8a779x_usb3_v1.dlmem"
+rm -f "$1/usr/lib/firmware/r8a779x_usb3_v2.dlmem"
+rm -f "$1/usr/lib/firmware/r8a779x_usb3_v3.dlmem"
+rm -f "$1/usr/lib/firmware/r8a779x_usb3_v3.dlmem"
+rm -rf "$1/usr/lib/firmware/sb16"
+rm -rf "$1/usr/lib/firmware/sxg"
+rm -rf "$1/usr/lib/firmware/ti-keystone"
+rm -f "$1/usr/lib/firmware/ti/vpdma-1b8.bin"
+rm -f "$1/usr/lib/firmware/usbdux_firmware.bin"
+rm -f "$1/usr/lib/firmware/usbduxfast_firmware.bin"
+rm -f "$1/usr/lib/firmware/usbduxsigma_firmware.bin"
+rm -rf "$1/usr/lib/firmware/yam"
 # remove arm64 firmware https://bugs.archlinux.org/task/76583
-rm -f "$1/$3/lib/firmware/mrvl/prestera/mvsw_prestera_fw_arm64-v4.1.img"
+rm -f "$1/usr/lib/firmware/mrvl/prestera/mvsw_prestera_fw_arm64-v4.1.img"
 
 # Install the WHENCE license file which
 # documents the vendor license details
-mkdir -p "$1/$3/share/licenses/${1##*/}"
-cp -f ./WHENCE "$1/$3/share/licenses/${1##*/}"
+mkdir -p "$1/usr/share/licenses/${1##*/}"
+cp -f ./WHENCE "$1/usr/share/licenses/${1##*/}"

@@ -3,9 +3,9 @@
 patch -p1 <basename.patch
 
 ./configure \
-    --prefix="$3" \
-    --libdir="$3/lib" \
-    --libexecdir="$3/lib" \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --libexecdir=/usr/lib \
     --sysconfdir=/etc
 
 make

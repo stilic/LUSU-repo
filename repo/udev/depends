@@ -1,3 +1,4 @@
-meson make
 bash make
+meson make
+openssl
 python-jinja2 make

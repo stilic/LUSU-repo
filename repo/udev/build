@@ -85,5 +85,10 @@ meson setup \
     -Dlink-udev-shared=false \
     output
 
-ninja -C output
+cd output
+
+ninja libudev udevadm systemd-hwdb \
+    $(ninja -n | grep -Eo '(src/(lib)?udev|rules.d|hwdb.d)/[^ ]*') \
+    $(grep "'name' :" ../src/udev/meson.build |
+        awk '{print $3}' | tr -d ",'" | grep -v 'udevadm')
 ninja -C output install

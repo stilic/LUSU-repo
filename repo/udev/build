@@ -93,14 +93,9 @@ ninja -C output libudev udevadm systemd-hwdb \
 cd output
 
 # base directories
-mkdir -p "$1/usr/bin"
-mkdir -p "$1/etc/udev"
-mkdir -p "$1/usr/lib/udev"
-mkdir -p "$1/usr/lib/pkgconfig"
-mkdir -p "$1/usr/share/pkgconfig"
-mkdir -p "$1/usr/lib/udev/rules.d"
-mkdir -p "$1/usr/lib/udev/hwdb.d"
-mkdir -p "$1/usr/lib/udev/network"
+mkdir -p "$1/usr/bin" "$1/usr/sbin"
+mkdir -p "$1/etc/udev" "$1/usr/lib/udev/rules.d" "$1/usr/lib/udev/hwdb.d" "$1/usr/lib/udev/network"
+mkdir -p "$1/usr/lib/pkgconfig" "$1/usr/share/pkgconfig"
 
 # bin
 cp -a udevadm "$1/usr/bin/"

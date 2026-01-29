@@ -106,8 +106,7 @@ cp -a libudev.so* "$1/usr/lib/"
 cp -a ../src/libudev/libudev.h "$1/usr/include/"
 
 # pkgconfig
-cp -a ../src/lib/pkgconfig/*.pc "$1/usr/lib/pkgconfig/"
-cp -a ../src/udev/*.pc "$1/usr/share/pkgconfig/"
+cp -a ../src/libudev/*.pc ../src/udev/*.pc "$1/usr/lib/pkgconfig/"
 
 # config
 cp -a ../src/udev/udev.conf "$1/etc/udev/"

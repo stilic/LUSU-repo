@@ -9,7 +9,7 @@
 -                                   meson.project_source_root(),
 -                                   check : true).stdout().strip()
 -conf.set_quoted('RELATIVE_SOURCE_PATH', relative_source_path)
-+conf.set_quoted('RELATIVE_SOURCE_PATH', join_paths(meson.project_source_root(), meson.current_source_dir()))
++conf.set_quoted('RELATIVE_SOURCE_PATH', meson.current_source_dir())
  
  conf.set10('BUILD_MODE_DEVELOPER', get_option('mode') == 'developer',
             description : 'tailor build to development or release builds')

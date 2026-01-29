@@ -1,6 +1,6 @@
 --- a/meson.build
 +++ b/meson.build
-@@ -37,11 +37,7 @@
+@@ -37,11 +37,8 @@
          description: 'Stringified project version (used where a simple string is expected)')
  conf.set_quoted('PROJECT_VERSION_FULL', meson.project_version(), description : 'Full project version')
  
@@ -9,7 +9,16 @@
 -                                   meson.project_source_root(),
 -                                   check : true).stdout().strip()
 -conf.set_quoted('RELATIVE_SOURCE_PATH', relative_source_path)
-+conf.set_quoted('RELATIVE_SOURCE_PATH', meson.current_source_dir())
++fs = import('fs')
++conf.set_quoted('RELATIVE_SOURCE_PATH', fs.relative_to(meson.project_source_root(), meson.project_build_root()))
  
  conf.set10('BUILD_MODE_DEVELOPER', get_option('mode') == 'developer',
             description : 'tailor build to development or release builds')
+@@ -79,7 +76,6 @@
+ 
+ #####################################################################
+ 
+-fs = import('fs')
+ if get_option('split-bin') == 'auto'
+         split_bin = not fs.is_symlink('/usr/sbin')
+ else

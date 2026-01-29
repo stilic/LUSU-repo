@@ -14,12 +14,11 @@ meson setup \
     -Dlibc=musl \
     -Dsysvinit-path= \
     -Dman=enabled \
-    -Dacl=disabled \
     -Dblkid=enabled \
     -Dlibmount=enabled \
     -Dkmod=enabled \
     -Dhwdb=true \
-    -Dacl=enabled \
+    -Dacl=disabled \
     -Dadm-group=false \
     -Danalyze=false \
     -Dbacklight=false \

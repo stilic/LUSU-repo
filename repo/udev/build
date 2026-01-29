@@ -118,5 +118,5 @@ cp -a ../src/udev/udev.conf "$1/etc/udev/"
 cp -a ../rules.d/*.rules ../rules.d/README "$1/usr/lib/udev/rules.d/"
 
 # hwdb
-cp -a hwdb.d/* ../hwdb.d/*.hwdb ../hwdb.d/README "$1/usr/lib/udev/hwdb.d/"
+cp -a ../hwdb.d/*.hwdb ../hwdb.d/README "$1/usr/lib/udev/hwdb.d/"
 cp -a ../network/99-default.link "$1/usr/lib/udev/network"

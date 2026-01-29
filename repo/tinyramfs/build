@@ -5,14 +5,14 @@ make \
     DESTDIR="$1" \
     install
 
-# mdevd hook
-mkdir "$1/usr/lib/tinyramfs/hook.d/mdevd"
-mv mdevd* "$1/usr/lib/tinyramfs/hook.d/mdevd"
+# udev hook
+mkdir "$1/usr/lib/tinyramfs/hook.d/udev"
+mv udev* "$1/usr/lib/tinyramfs/hook.d/udev"
 
 # config
 mkdir -p "$1/usr/share/tinyramfs" "$1/etc/tinyramfs"
 cp config.example.conf "$1/usr/share/tinyramfs/config.example.conf"
-echo "# empty config, see /usr/share/tinyramfs/config.example.conf" > "$1/etc/tinyramfs/config"
+echo "# empty config, see /usr/share/tinyramfs/config.example.conf" >"$1/etc/tinyramfs/config"
 
 # doc
 mkdir -p "$1/usr/share/man/man5" "$1/usr/share/man/man8"

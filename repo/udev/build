@@ -88,7 +88,7 @@ meson setup \
 udev_helpers=$(grep "'name' :" src/udev/meson.build |
     awk '{print $3}' | tr -d ",'" | grep -v 'udevadm')
 
-ninja -C output libudev udevadm systemd-hwdb \
+ninja -C output libudev src/libudev/libudev.pc udevadm systemd-hwdb \
     $(ninja -n | grep -Eo '(src/(lib)?udev|rules.d|hwdb.d)/[^ ]*') \
     $udev_helpers
 

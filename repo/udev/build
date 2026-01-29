@@ -85,12 +85,5 @@ meson setup \
     -Dlink-udev-shared=false \
     output
 
-cd output
-
-udev_helpers=$(grep "'name' :" ../src/udev/meson.build |
-    awk '{print $3}' | tr -d ",'" | grep -v 'udevadm')
-
-ninja udevadm systemd-hwdb \
-    $(ninja -n | grep -Eo '(src/(lib)?udev|rules.d|hwdb.d)/[^ ]*') \
-    libudev \
-    $udev_helpers
+ninja -C output
+ninja -C output install

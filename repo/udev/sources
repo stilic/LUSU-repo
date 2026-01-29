@@ -1,1 +1,4 @@
 https://github.com/systemd/systemd/archive/refs/tags/v259.tar.gz
+patches/no-gcc.patch
+patches/uinput.patch
+patches/relative_source_path.patch

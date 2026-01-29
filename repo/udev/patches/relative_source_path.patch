@@ -1,0 +1,15 @@
+--- a/meson.build
++++ b/meson.build
+@@ -37,11 +37,7 @@
+         description: 'Stringified project version (used where a simple string is expected)')
+ conf.set_quoted('PROJECT_VERSION_FULL', meson.project_version(), description : 'Full project version')
+ 
+-relative_source_path = run_command('realpath',
+-                                   '--relative-to=@0@'.format(meson.project_build_root()),
+-                                   meson.project_source_root(),
+-                                   check : true).stdout().strip()
+-conf.set_quoted('RELATIVE_SOURCE_PATH', relative_source_path)
++conf.set_quoted('RELATIVE_SOURCE_PATH', meson.current_source_dir())
+ 
+ conf.set10('BUILD_MODE_DEVELOPER', get_option('mode') == 'developer',
+            description : 'tailor build to development or release builds')

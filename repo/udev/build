@@ -89,4 +89,36 @@ ninja -C output libudev udevadm systemd-hwdb \
     $(ninja -n | grep -Eo '(src/(lib)?udev|rules.d|hwdb.d)/[^ ]*') \
     $(grep "'name' :" src/udev/meson.build |
         awk '{print $3}' | tr -d ",'" | grep -v 'udevadm')
-ninja -C output install
+
+cd output
+
+# base directories
+mkdir -p "$1/usr/bin"
+mkdir -p "$1/etc/udev"
+mkdir -p "$1/usr/lib/udev"
+mkdir -p "$1/usr/lib/pkgconfig"
+mkdir -p "$1/usr/share/pkgconfig"
+mkdir -p "$1/usr/lib/udev/rules.d"
+mkdir -p "$1/usr/lib/udev/hwdb.d"
+mkdir -p "$1/usr/lib/udev/network"
+
+# bin
+cp -a udevadm "$1/usr/bin/"
+ln -sfn ../bin/udevadm "$1/usr/sbin/udevd"
+
+# lib
+cp -a libudev.so* "$1/usr/lib/"
+cp -a ../src/libudev/libudev.h "$1/usr/include/"
+
+# pkgconfig
+cp -a ../src/lib/pkgconfig/*.pc "$1/usr/lib/pkgconfig/"
+cp -a ../src/udev/*.pc "$1/usr/share/pkgconfig/"
+
+# config
+cp -a ../src/udev/udev.conf "$1/etc/udev/"
+cp -a rules.d/* "$1/usr/lib/udev/rules.d/"
+
+# hwdb
+cp -a hwdb.d/* "$1/usr/lib/udev/hwdb.d/"
+cp -a ../rules.d/README "$1/usr/lib/udev/rules.d/"
+cp -a ../network/99-default.link "$1/usr/lib/udev/network"

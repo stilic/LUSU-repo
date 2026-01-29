@@ -6,7 +6,9 @@ done
 
 export DESTDIR="$1"
 
-meson setup \
+mkdir output
+cd output
+meson setup .. \
     --buildtype=release \
     -Dmode=release \
     -Dprefix=/usr \
@@ -74,15 +76,14 @@ meson setup \
     -Dlink-networkd-shared=false \
     -Dlink-systemctl-shared=false \
     -Dlink-timesyncd-shared=false \
-    -Dlink-udev-shared=false \
-    output
+    -Dlink-udev-shared=false
 
-udev_helpers=$(grep "'name' :" src/udev/meson.build |
+udev_helpers=$(grep "'name' :" ../src/udev/meson.build |
     awk '{print $3}' | tr -d ",'" | grep -v 'udevadm')
 
-ninja -C output udevadm systemd-hwdb \
+ninja udevadm systemd-hwdb \
     "$(ninja -n | grep -Eo '(src/(lib)?udev|rules.d|hwdb.d)/[^ ]*')" \
-    src/libudev/libudev.so \
+    ../src/libudev/libudev.so \
     "$udev_helpers"
 
 install -d -m 755 "$1/usr/lib/udev/hwdb.d"

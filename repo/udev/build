@@ -96,32 +96,48 @@ ninja udevadm systemd-hwdb \
     $udev_helpers
 
 # base directories
-install -m755 -d "$1/usr/lib/udev/hwdb.d"
-install -m755 -d "$1/usr/lib/udev/rules.d"
-install -m755 -d "$1/usr/lib/udev/network"
-install -m755 -d "$1/usr/share/pkgconfig"
-install -m755 -d "$1/usr/lib/pkgconfig"
-install -m755 -d "$1/etc/udev"
+mkdir -p "$1/usr/lib/udev/hwdb.d"
+mkdir -p "$1/usr/lib/udev/rules.d"
+mkdir -p "$1/usr/lib/udev/network"
+mkdir -p "$1/usr/share/pkgconfig"
+mkdir -p "$1/usr/lib/pkgconfig"
+mkdir -p "$1/etc/udev"
 
 # bin
-install -m755 udevadm "$1/usr/bin/"
-install -m755 systemd-hwdb "$1/usr/bin/udev-hwdb"
+mkdir -p "$1/usr/bin"
+cp -p udevadm "$1/usr/bin/"
+cp -p systemd-hwdb "$1/usr/bin/udev-hwdb"
 ln -sfn ../bin/udevadm "$1/usr/sbin/udevd"
 
 # libs
-cp -a libudev.so* "$1/usr/lib/"
-install -m644 src/libudev/*.pc "$1/usr/lib/pkgconfig/"
-install -m644 src/udev/*.pc "$1/usr/share/pkgconfig/"
+mkdir -p "$1/usr/lib"
+cp -p libudev.so* "$1/usr/lib/"
+mkdir -p "$1/usr/lib/pkgconfig"
+cp -p src/libudev/*.pc "$1/usr/lib/pkgconfig/"
+mkdir -p "$1/usr/share/pkgconfig"
+cp -p src/udev/*.pc "$1/usr/share/pkgconfig/"
 
 # headers
-install -m644 ../src/libudev/libudev.h "$1/usr/include/"
+mkdir -p "$1/usr/include"
+cp -p ../src/libudev/libudev.h "$1/usr/include/"
 
 # config
-install -m644 ../src/udev/udev.conf "$1/etc/udev/"
-install -m644 rules.d/* ../rules.d/README "$1/usr/lib/udev/rules.d/"
-find ../rules.d -name '*.rules' -exec sh -c 'for r; do install -m644 "$r" "$1/usr/lib/udev/rules.d/"; done' sh {} +
-install -m644 hwdb.d/* "$1/usr/lib/udev/hwdb.d/"
-install -m644 ../hwdb.d/*.hwdb "$1/usr/lib/udev/hwdb.d/"
-install -m644 ../hwdb.d/README "$1/usr/lib/udev/hwdb.d/"
-install -m755 "$udev_helpers" "$1/usr/lib/udev"
-install -m644 ../network/99-default.link "$1/usr/lib/udev/network"
+mkdir -p "$1/etc/udev"
+cp -p ../src/udev/udev.conf "$1/etc/udev/"
+mkdir -p "$1/usr/lib/udev/rules.d"
+cp -p rules.d/* ../rules.d/README "$1/usr/lib/udev/rules.d/"
+
+# install rules
+find ../rules.d -name '*.rules' -exec sh -c 'for r; do cp -p "$r" "$1/usr/lib/udev/rules.d/"; done' sh {} +
+
+# hwdb
+mkdir -p "$1/usr/lib/udev/hwdb.d"
+cp -p hwdb.d/* "$1/usr/lib/udev/hwdb.d/"
+cp -p ../hwdb.d/*.hwdb "$1/usr/lib/udev/hwdb.d/"
+cp -p ../hwdb.d/README "$1/usr/lib/udev/hwdb.d/"
+
+# udev helpers
+mkdir -p "$1/usr/lib/udev"
+cp -p "$udev_helpers" "$1/usr/lib/udev"
+mkdir -p "$1/usr/lib/udev/network"
+cp -p ../network/99-default.link "$1/usr/lib/udev/network"

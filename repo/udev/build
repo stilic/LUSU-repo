@@ -1,4 +1,5 @@
 #!/bin/sh -e
+# shellcheck disable=SC2046,SC2086
 
 for patch in *.patch; do
     patch -p1 <"$patch"
@@ -82,9 +83,9 @@ udev_helpers=$(grep "'name' :" ../src/udev/meson.build |
     awk '{print $3}' | tr -d ",'" | grep -v 'udevadm')
 
 ninja udevadm systemd-hwdb \
-    "$(ninja -n | grep -Eo '(src/(lib)?udev|rules.d|hwdb.d)/[^ ]*')" \
+    $(ninja -n | grep -Eo '(src/(lib)?udev|rules.d|hwdb.d)/[^ ]*') \
     ../src/libudev/libudev.so \
-    "$udev_helpers"
+    $udev_helpers
 
 install -d -m 755 "$1/usr/lib/udev/hwdb.d"
 install -d -m 755 "$1/usr/lib/udev/rules.d"
@@ -99,7 +100,7 @@ install -d -m 755 "$1/usr/share/pkgconfig"
 install -m 755 udevadm "$1/usr/bin/"
 install -m 755 systemd-hwdb "$1/usr/bin/udev-hwdb"
 ln -sfn ../bin/udevadm "$1/usr/sbin/udevd"
-install -m 755 "$udev_helpers" "$1/usr/lib/udev"
+install -m 755 $udev_helpers "$1/usr/lib/udev"
 
 # lib
 cp -v libudev.so "$1/usr/lib/"

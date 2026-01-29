@@ -90,7 +90,6 @@ udev_helpers=$(grep "'name' :" src/udev/meson.build |
 
 ninja -C output src/libudev/libudev.pc src/udev/udev.pc \
     libudev udevadm systemd-hwdb \
-    $(ninja -n | grep -Eo '(src/(lib)?udev|hwdb.d)/[^ ]*') \
     $(find rules.d -name '*.in' -exec basename {} .in \; | sed 's/^/rules.d\//') \
     $udev_helpers
 

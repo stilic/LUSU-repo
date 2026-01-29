@@ -7,7 +7,6 @@ done
 export DESTDIR="$1"
 
 meson setup \
-    --auto-features=disabled \
     --buildtype=release \
     -Dmode=release \
     -Dprefix=/usr \
@@ -56,6 +55,7 @@ meson setup \
     -Dtimedated=false \
     -Dtimesyncd=false \
     -Dtpm=false \
+    -Dukify=disabled \
     -Durlify=false \
     -Duserdb=false \
     -Dutmp=false \

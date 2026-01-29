@@ -20,7 +20,7 @@ meson setup \
     -Dprefix=/usr \
     -Dlibc=musl \
     -Dsysvinit-path= \
-    -Dman=enabled \
+    -Dman=disabled \
     -Dblkid=enabled \
     -Dlibmount=enabled \
     -Dkmod=enabled \

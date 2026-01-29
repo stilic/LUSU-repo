@@ -93,7 +93,7 @@ ninja -C output libudev udevadm systemd-hwdb \
 cd output
 
 # base directories
-mkdir -p "$1/usr/bin" "$1/usr/sbin"
+mkdir -p "$1/usr/bin" "$1/usr/sbin" "$1/usr/include"
 mkdir -p "$1/etc/udev" "$1/usr/lib/udev/rules.d" "$1/usr/lib/udev/hwdb.d" "$1/usr/lib/udev/network"
 mkdir -p "$1/usr/lib/pkgconfig" "$1/usr/share/pkgconfig"
 

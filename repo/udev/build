@@ -104,7 +104,7 @@ mkdir -p "$1/usr/lib/pkgconfig"
 mkdir -p "$1/etc/udev"
 
 # bin
-mkdir -p "$1/usr/bin"
+mkdir -p "$1/usr/bin" "$1/usr/sbin"
 cp -p udevadm "$1/usr/bin/"
 cp -p systemd-hwdb "$1/usr/bin/udev-hwdb"
 ln -sfn ../bin/udevadm "$1/usr/sbin/udevd"

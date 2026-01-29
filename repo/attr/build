@@ -1,0 +1,10 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix="$3" \
+    --libdir="$3/lib" \
+    --libexecdir="$3/lib" \
+    --sysconfdir=/etc
+
+make
+make DESTDIR="$1" install

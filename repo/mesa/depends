@@ -1,20 +1,26 @@
 bison make
-dav1d
-rust-bindgen make
 cbindgen make
 clang
+dav1d
 expat
 flex make
 glslang make
+libX11
 libclc make
+libdisplay-info
 libdrm
 libelf
+libudev-zero
+libxcb
+libxshmfence
 linux-headers make
+llvm
 m4 make
 meson make
 pkgconf make
 python-mako make
 python-yaml make
+rust-bindgen make
 spirv-llvm-translator make
 vulkan-headers
 vulkan-loader

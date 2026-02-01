@@ -1,8 +1,11 @@
 bison make
 dav1d
+rust-bindgen make
+cbindgen make
+clang
 expat
 flex make
-glslang
+glslang make
 libclc make
 libdrm
 libelf

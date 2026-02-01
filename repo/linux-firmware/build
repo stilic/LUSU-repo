@@ -1,7 +1,7 @@
 #!/bin/sh -e
 
 if ! command -v parallel >/dev/null; then
-    export MAKEFLAGS='-j1'
+    export MAKEFLAGS="-j1"
 fi
 
 make DESTDIR="$1" FIRMWAREDIR=/usr/lib/firmware install

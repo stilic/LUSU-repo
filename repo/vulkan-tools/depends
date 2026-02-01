@@ -1,4 +1,2 @@
-vulkan-headers
-vulkan-loader
-cmake   make
-glslang make
+cmake make
+vulkan-volk

@@ -1,3 +1,33 @@
 #!/bin/sh -e
 
+if ! command -v parallel >/dev/null; then
+    export MAKEFLAGS='-j1'
+fi
+
 make DESTDIR="$1" FIRMWAREDIR=/usr/lib/firmware install
+
+# remove unused junk
+# https://github.com/chimera-linux/cports/blob/master/main/firmware-linux/template.py
+rm -rf "$1/lib/firmware/av7110"  # deprecated driver
+rm -rf "$1/lib/firmware/cis"     # pcmcia stuff unlikely to ever be used
+rm -rf "$1/lib/firmware/dabusb"  # only present in ancient kernels
+rm -rf "$1/lib/firmware/dsp56k"  # m68k-specific
+rm -rf "$1/lib/firmware/imx"     # 32-bit imx6/7
+rm -rf "$1/lib/firmware/mwlwifi" # not mainline
+# not in our kernels, mostly 32-bit socs etc.
+rm -rf "$1/lib/firmware/ositech"
+rm -rf "$1/lib/firmware/r128"
+rm -f "$1/lib/firmware/r8a779x_usb3_v1.dlmem"
+rm -f "$1/lib/firmware/r8a779x_usb3_v2.dlmem"
+rm -f "$1/lib/firmware/r8a779x_usb3_v3.dlmem"
+rm -f "$1/lib/firmware/r8a779x_usb3_v3.dlmem"
+rm -rf "$1/lib/firmware/sb16"
+rm -rf "$1/lib/firmware/sxg"
+rm -rf "$1/lib/firmware/ti-keystone"
+rm -f "$1/lib/firmware/ti/vpdma-1b8.bin"
+rm -f "$1/lib/firmware/usbdux_firmware.bin"
+rm -f "$1/lib/firmware/usbduxfast_firmware.bin"
+rm -f "$1/lib/firmware/usbduxsigma_firmware.bin"
+rm -rf "$1/lib/firmware/yam"
+# remove arm64 firmware https://bugs.archlinux.org/task/76583
+rm -f "$1/lib/firmware/mrvl/prestera/mvsw_prestera_fw_arm64-v4.1.img"

@@ -1,0 +1,4 @@
+vulkan-headers
+vulkan-loader
+cmake   make
+glslang make

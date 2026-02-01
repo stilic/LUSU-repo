@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+patch -p1 < CVE-2024-50612.patch
+
+export CFLAGS="$CFLAGS -std=c99"
+
+./configure \
+    --prefix=/usr \
+    --disable-static
+
+make
+make DESTDIR="$1" install

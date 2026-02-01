@@ -1,0 +1,46 @@
+#!/bin/sh -e
+
+patch -p1 < musl-stacksize.patch
+
+export DESTDIR="$1"
+
+# Reduce the amount of debug information
+export CFLAGS="$CFLAGS -g1"
+export CXXFLAGS="$CXXFLAGS -g1"
+export CPPFLAGS="$CPPFLAGS -g1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dsysconfdir=/etc \
+    -Dmandir=/usr/share/man \
+    -Dlocalstatedir=/var \
+    -Dbuildtype=release \
+    -Db_ndebug=true \
+    -Ddefault_library=shared \
+    -Dallow-kcmp=enabled \
+    -Dintel-rt=enabled \
+    -Dxlib-lease=enabled \
+    -Dbackend_max_links=2 \
+    -Dgallium-drivers=r300,r600,radeonsi,nouveau,llvmpipe,virgl,svga,i915,iris,crocus,zink \
+    -Dvulkan-drivers=amd,swrast,intel,intel_hasvk,nouveau,virtio \
+    -Dvulkan-layers=device-select,overlay,intel-nullhw \
+    -Damdgpu-virtio=true \
+    -Dfreedreno-kmds=msm,virtio \
+    -Dplatforms=x11,wayland \
+    -Dllvm=enabled \
+    -Dshared-llvm=enabled \
+    -Dgbm=enabled \
+    -Dglx=dri \
+    -Dopengl=true \
+    -Dgles1=enabled \
+    -Dgles2=enabled \
+    -Dglvnd=disabled \
+    -Degl=enabled \
+    -Dgallium-extra-hud=true \
+    -Dgallium-rusticl=true \
+    -Dgallium-va=enabled \
+    -Dvideo-codecs=all \
+    output
+
+ninja -C output
+ninja -C output install

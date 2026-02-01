@@ -1,0 +1,38 @@
+bison make
+cbindgen make
+clang
+expat
+flex make
+glslang make
+libX11
+libXdamage
+libXext
+libXrandr
+libXrender
+libXxf86vm
+libclc make
+libdisplay-info
+libdrm
+libelf
+libpng
+libudev-zero
+libva
+libxcb
+libxshmfence
+linux-headers make
+llvm
+m4 make
+meson make
+pkgconf make
+python-mako make
+python-setuptools make
+python-yaml make
+rust-bindgen make
+spirv-llvm-translator make
+vulkan-loader
+wayland
+wayland-protocols make
+xkbcomp
+xorgproto
+zlib
+zstd

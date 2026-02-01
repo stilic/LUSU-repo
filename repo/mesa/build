@@ -2,10 +2,10 @@
 
 export DESTDIR="$1"
 
-# To prevent the need for users to fork the mesa package to add
-# libglvnd support, the below code checks for its availability
-# and enables it if present. ie: install glvnd, rebuild mesa.
-pkg-config --exists libglvnd || glvnd_enabled=false
+# Reduce the amount of debug information
+export CFLAGS="$CFLAGS -g1"
+export CXXFLAGS="$CXXFLAGS -g1"
+export CPPFLAGS="$CPPFLAGS -g1"
 
 meson setup \
     -Dprefix=/usr \
@@ -13,22 +13,32 @@ meson setup \
     -Dmandir=/usr/share/man \
     -Dlocalstatedir=/var \
     -Dbuildtype=release \
-    -Dglx-read-only-text=true \
+    -Db_ndebug=true \
+    -Ddefault_library=shared \
     -Dplatforms=x11,wayland \
+    -Dllvm=enabled \
+    -Dshared-llvm=enabled \
+    -Dgbm=enabled \
     -Dglx=dri \
+    -Dopengl=true \
+    -Dgles1=enabled \
+    -Dgles2=enabled \
+    -Dglvnd=disabled \
     -Degl=enabled \
-    -Dvalgrind=false \
-    -Dzstd=disabled \
-    -Dintel-rt=enabled \
+    -Dgallium-extra-hud=true \
+    -Dgallium-rusticl=true \
     -Dgallium-va=enabled \
+    -Dintel-rt=enabled \
     -Damdgpu-virtio=true \
     -Dfreedreno-kmds=msm,virtio \
-    -Dglvnd="${glvnd_enabled:-true}" \
+    -Dxlib-lease=enabled \
+    -Dallow-kcmp=enabled \
+    -Dbackend_max_links=2 \
     -Dvideo-codecs=all \
-    -Dgallium-drivers=r300,r600,radeonsi,nouveau,llvmpipe,virgl,svga,i915,iris,crocus,zink \
+    -Dgallium-drivers=r300,r600,radeonsi,nouveau,llvmpipe,virgl,svga,i915,iris,crocus \
     -Dvulkan-drivers=amd,swrast,intel,intel_hasvk,nouveau,virtio \
     -Dvulkan-layers=device-select,overlay,intel-nullhw \
-    ./build
+    output
 
-ninja -C ./build
-ninja -C ./build install
+ninja -C output
+ninja -C output install

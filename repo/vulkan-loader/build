@@ -7,7 +7,7 @@ cmake . -B ./build \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DVULKAN_HEADERS_INSTALL_DIR=/usr \
     -DBUILD_WSI_WAYLAND_SUPPORT=ON \
-    -DBUILD_WSI_XLIB_SUPPORT=OFF
+    -DBUILD_WSI_XLIB_SUPPORT=ON
 
 cmake --build ./build
 cmake --install ./build

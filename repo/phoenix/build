@@ -1,5 +1,7 @@
 #!/bin/sh -e
 
+cd linux
+
 install -Dm644 assets/about/attribution.css "$1/etc/firefox/phoenix/assets/about/attribution.css"
 install -Dm644 assets/about/attribution.html "$1/etc/firefox/phoenix/assets/about/attribution.html"
 install -Dm644 assets/about/phoenix.css "$1/etc/firefox/phoenix/assets/about/phoenix.css"

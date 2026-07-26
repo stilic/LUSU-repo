@@ -1,3 +1,4 @@
 bison make
 libelf make
 perl make
+ncurses make

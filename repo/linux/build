@@ -1,12 +1,9 @@
 #!/bin/sh -e
 
-make olddefconfig
-! [ "$KERNEL_EDIT" ] || {
-	make nconfig > /dev/tty
-	cp .config "$HOME/linux-config"
-	exit 1
-}
+# config taken off alpine: https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/linux-lts/lts.x86_64.config
+mv lts.x86_64.config .config
 
+make olddefconfig
 make
 
 MODULES_DIR="$1/usr/lib/modules/$2"

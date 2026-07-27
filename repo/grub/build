@@ -45,6 +45,8 @@ build_grub() (
     # This file is missing from the release tarball.
     touch grub-core/extra_deps.lst
 
+    autoreconf -vif
+
     ./configure \
         HELP2MAN="$OLDPWD/help2man" \
         --prefix=/usr \

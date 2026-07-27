@@ -5,6 +5,7 @@ dav1d
 expat
 flex make
 glslang make
+libXxf86vm make
 libva
 libX11
 libclc make

@@ -5,3 +5,4 @@ openssl
 python-jinja2 make
 util-linux
 gperf make
+kmod

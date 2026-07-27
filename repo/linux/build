@@ -8,5 +8,8 @@ make
 
 MODULES_DIR="$1/usr/lib/modules/$2"
 make INSTALL_MOD_PATH="$1/usr" INSTALL_MOD_STRIP=1 modules_install
+
+depmod -b "$1/usr" "$2"
+
 cp "$(make -s image_name)" "$MODULES_DIR/vmlinuz"
 rm -f "$MODULES_DIR/build"

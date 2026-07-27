@@ -1,4 +1,5 @@
 cmake make
+xrandr make
 glslang
 spirv-headers
 spirv-tools

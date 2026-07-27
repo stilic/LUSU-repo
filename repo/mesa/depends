@@ -8,6 +8,7 @@ glslang make
 libXxf86vm make
 libva
 libX11
+libXfixes
 libclc make
 libdisplay-info
 libdrm

@@ -1,6 +1,8 @@
 #!/bin/sh -e
 
 export DESTDIR="$1"
+# TODO: figure out how to fix the default xml catalog settings
+export XML_CATALOG_FILES=/etc/xml/catalog
 
 meson setup \
     -Dprefix=/usr \

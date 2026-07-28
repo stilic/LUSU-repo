@@ -1,0 +1,3 @@
+docbook-xsl make
+gettext make
+meson make

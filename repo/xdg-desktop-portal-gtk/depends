@@ -3,4 +3,4 @@ glib
 gsettings-desktop-schemas
 gtk+3
 xdg-desktop-portal
-gettext-tiny
+gettext

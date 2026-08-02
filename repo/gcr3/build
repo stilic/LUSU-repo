@@ -1,0 +1,24 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export CFLAGS="$CFLAGS -D_BSD_SOURCE"
+
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
+
+# Fix build without OpenSSH.
+sed '/ssh\.add/d; /ssh\.agent/d' meson.build >_
+mv -f _ meson.build
+
+meson setup \
+    -Dprefix=/usr \
+    -Dpkg_config_path=/usr/lib/pkgconfig \
+    -Dintrospection=true \
+    -Dgtk_doc=false \
+    -Dsystemd=disabled \
+    -Dssh_agent=false \
+    output
+
+ninja -C output
+ninja -C output install

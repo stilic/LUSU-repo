@@ -1,0 +1,9 @@
+pam
+dconf
+gcr3
+glib
+libgcrypt
+libcap
+docbook-xsl make
+meson make
+p11-kit make

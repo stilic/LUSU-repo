@@ -1,0 +1,9 @@
+exo
+garcon
+libxfce4ui
+xfconf
+libnotify
+libcanberra
+gtk-layer-shell
+intltool make
+xfce4-dev-tools make

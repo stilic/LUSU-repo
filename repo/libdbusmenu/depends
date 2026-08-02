@@ -1,0 +1,8 @@
+at-spi2-core
+gdk-pixbuf
+glib
+gtk+3
+pango
+automake make
+gobject-introspection make
+intltool make

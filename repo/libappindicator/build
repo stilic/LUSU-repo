@@ -1,0 +1,16 @@
+#!/bin/sh -e
+
+patch -p0 < libappindicator-fix-unfallback.patch
+
+./autogen.sh \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --with-gtk=3 \
+    --disable-gtk-doc
+
+sed 's/ -shared / -Wl,-O1,--as-needed&/g' libtool > _ &&
+mv _ libtool
+
+make
+make DESTDIR="$1" install

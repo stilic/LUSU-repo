@@ -1,0 +1,26 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+for p in *.patch; do
+    patch -p1 < "$p"
+done
+
+meson setup \
+    -Dprefix=/usr \
+    -Dx11_backend=true \
+    -Dwayland_backend=true \
+    -Dprint_backends=file,lpr \
+    -Dcolord=no \
+    -Dintrospection=true \
+    -Ddemos=false \
+    -Dexamples=false \
+    -Dtests=false \
+    output
+
+ninja -C output
+meson install -C output
+
+# We don't compile with librsvg which leads to this utility solely causing
+# compiler errors for some packages. It has no use at all.
+rm -f "$1/usr/bin/gtk-encode-symbolic-svg"

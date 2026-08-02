@@ -1,0 +1,8 @@
+docbook-xml
+docbook-xsl
+glib
+python-pygments
+python-parameterized
+python-lxml
+itstool
+meson make

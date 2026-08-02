@@ -1,0 +1,14 @@
+cairo
+dav1d
+fontconfig
+freetype-harfbuzz
+gdk-pixbuf
+glib
+libpng
+libxml2
+pango
+meson make
+rust make
+jq make
+cargo-c make
+gobject-introspection make

@@ -1,0 +1,5 @@
+#!/bin/sh
+# consolekit doesn't work right if it starts before dbus and polkit
+sv check dbus >/dev/null || exit 1
+sv check polkitd >/dev/null || exit 1
+exec /usr/bin/console-kit-daemon --no-daemon

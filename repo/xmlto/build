@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+export XML_CATALOG_FILES=/etc/xml/catalog
+
+autoreconf -vif
+
+./configure \
+    --prefix=/usr \
+    --mandir=/usr/share/man
+
+make
+make DESTDIR="$1" install

@@ -1,0 +1,20 @@
+#!/bin/sh -e
+
+export HAVE_VALGRIND_TRUE='#'
+export HAVE_VALGRIND_FALSE=''
+
+./autogen.sh --prefix=/usr \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --disable-dumper \
+    --disable-static \
+    --disable-tests \
+    --disable-gtk-doc \
+    --with-gtk=3
+
+sed 's/ -shared / -Wl,-O1,--as-needed&/g' libtool > _
+mv _ libtool
+
+make
+make -j1 -C libdbusmenu-glib DESTDIR="$1" install
+make -j1 -C libdbusmenu-gtk DESTDIR="$1" install

@@ -1,0 +1,16 @@
+#!/bin/sh -e
+
+dest="$1/usr/lib/udev/rules.d"
+prefix="71-"
+
+mkdir -p "$dest"
+for f in src/*.rules; do
+    cp -v "$f" "$dest/${prefix}$(basename "$f")"
+done
+echo 'ACTION!="remove", KERNEL=="uinput", OPTIONS+="static_node=uinput", OWNER:="root", GROUP:="input", MODE:="0660"' \
+    > "$dest/${prefix}uinput-dev-early-creation.rules"
+
+dest="$1/usr/lib/modules-load.d"
+
+mkdir -p "$dest"
+echo uinput > "$dest/uinput.conf"

@@ -1,0 +1,4 @@
+#!/bin/sh -e
+
+python -m build --wheel --no-isolation backend
+python -m installer -d "$1" backend/dist/*.whl

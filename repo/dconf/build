@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export XML_CATALOG_FILES=/etc/xml/catalog
+
+meson setup \
+    -Dprefix=/usr \
+    -Dbash_completion=false \
+    -Dgtk_doc=false \
+    -Dvapi=false \
+    output
+
+ninja -C output
+ninja -C output install

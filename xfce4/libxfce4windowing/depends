@@ -1,0 +1,7 @@
+gdk-pixbuf
+glib
+gtk+3
+wayland
+gobject-introspection make
+wayland-protocols make
+xfce4-dev-tools make

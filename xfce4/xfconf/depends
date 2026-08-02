@@ -1,0 +1,5 @@
+gettext
+glib
+libxfce4util
+xfce4-dev-tools make
+perl make

@@ -1,0 +1,8 @@
+gcr3
+glib
+libassuan
+libgpg-error
+libsecret
+ncurses
+p11-kit
+pkgconf make

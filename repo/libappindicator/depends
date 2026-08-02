@@ -1,0 +1,7 @@
+glib
+gtk+3
+libdbusmenu
+automake make
+dbus-glib make
+gnome-common make
+gobject-introspection make

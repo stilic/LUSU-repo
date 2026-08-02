@@ -1,0 +1,7 @@
+glib
+libgcrypt
+libtasn1
+p11-kit
+meson make
+pkgconf make
+samurai make

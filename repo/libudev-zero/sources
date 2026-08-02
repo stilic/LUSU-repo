@@ -2,3 +2,5 @@ https://github.com/systemd/systemd/archive/refs/tags/v259.1.tar.gz
 patches/no-gcc.patch
 patches/relative_source_path.patch
 patches/uinput.patch
+patches/openssl4-compat.patch
+files/udevd.run

@@ -1,0 +1,21 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+sed "s/\/LIBXMU.*//" src/Makefile.am > _
+mv -f _ src/Makefile.am
+sed "s/\/LIBXMU.*//" configure.ac > _
+mv -f _ configure.ac
+
+autoreconf -vif
+
+./configure \
+    --prefix=/usr \
+    --localstatedir=/var \
+    --sysconfdir=/etc \
+    --mandir=/usr/share/man \
+    --disable-debug \
+    --enable-maintainer-mode
+
+make
+make install

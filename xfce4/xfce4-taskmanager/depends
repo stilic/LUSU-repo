@@ -1,0 +1,5 @@
+libxfce4ui
+xfconf
+intltool make
+xfce4-dev-tools make
+automake make

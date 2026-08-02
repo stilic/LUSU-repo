@@ -1,0 +1,11 @@
+dbus
+glib
+zlib
+polkit
+pam
+libudev-zero
+libdrm
+automake make
+gettext make
+libxslt make
+gobject-introspection make

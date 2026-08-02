@@ -1,0 +1,11 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --disable-pinentry-qt5 \
+    --disable-pinentry-gtk2 \
+    --enable-pinentry-gnome \
+    --enable-pinentry-tty
+
+make
+make DESTDIR="$1" install

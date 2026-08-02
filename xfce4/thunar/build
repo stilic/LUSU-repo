@@ -1,0 +1,19 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+# TODO: add this flag: --enable-gudev
+./configure \
+    --prefix=/usr \
+    --localstatedir=/var \
+    --sysconfdir=/etc \
+    --mandir=/usr/share/man \
+    --enable-exif \
+    --enable-gio-unix \
+    --enable-notifications \
+    --disable-gtk-doc \
+    --disable-debug \
+    --disable-wallpaper-plugin
+
+make
+make install

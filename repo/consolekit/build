@@ -1,0 +1,23 @@
+#!/bin/sh -e
+
+autoreconf -vif
+
+./configure \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --sbindir=/usr/bin \
+    --with-rundir=/run \
+    --libexecdir=/usr/lib/ConsoleKit \
+    --localstatedir=/var \
+    --enable-polkit \
+    --enable-pam-module \
+    --enable-udev-acl \
+    --with-dbus-services=/usr/share/dbus-1/services \
+    --with-pam-module-dir=/usr/lib/security \
+    --without-systemdsystemunitdir \
+    --disable-cgroups
+
+make
+make DESTDIR="$1" install
+
+install -Dm755 consolekit.run "$1/etc/sv/consolekit/run"

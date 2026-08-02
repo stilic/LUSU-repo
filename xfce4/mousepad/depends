@@ -1,0 +1,5 @@
+glib
+gtk+3
+libxfce4util
+libxfce4ui
+meson make

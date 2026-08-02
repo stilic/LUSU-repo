@@ -1,0 +1,6 @@
+libxfce4ui
+xfconf
+hicolor-icon-theme
+libxfce4windowing
+intltool make
+xfce4-dev-tools make

@@ -1,0 +1,8 @@
+gettext
+glib
+gtk+3
+libxfce4util
+xfconf
+libepoxy
+xfce4-dev-tools make
+gobject-introspection make

@@ -1,0 +1,7 @@
+cairo
+fontconfig
+freetype-harfbuzz
+glib
+meson   make
+pkgconf make
+gobject-introspection make

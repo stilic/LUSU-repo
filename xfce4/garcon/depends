@@ -1,0 +1,5 @@
+libxfce4ui
+intltool make
+python make
+gobject-introspection make
+xfce4-dev-tools make

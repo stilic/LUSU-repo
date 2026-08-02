@@ -1,0 +1,19 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+# TODO: add these flags: --disable-libsm --disable-gudev
+./configure \
+    --prefix=/usr \
+    --localstatedir=/var \
+    --sysconfdir=/etc \
+    --mandir=/usr/share/man \
+    --disable-x11 \
+	--enable-wayland \
+	--enable-epoxy \
+	--disable-gtk-doc \
+	--disable-tests \
+	--with-vendor-info='KISS'
+
+make
+make install

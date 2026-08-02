@@ -1,0 +1,17 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+./configure \
+    --prefix=/usr \
+    --localstatedir=/var \
+    --sysconfdir=/etc \
+    --mandir=/usr/share/man \
+    --enable-libnotify \
+    --enable-pluggable-dialogs \
+    --enable-sound-settings \
+    --disable-debug \
+    --enable-maintainer-mode
+
+make
+make install

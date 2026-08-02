@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dx11=disabled \
+    -Dwayland=enabled \
+    -Dgtk-layer-shell=enabled \
+    -Ddoc=false \
+    output
+
+ninja -C output
+ninja -C output install

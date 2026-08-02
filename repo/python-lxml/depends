@@ -1,0 +1,9 @@
+python
+libxslt
+libxml2
+cython make
+python-build make
+python-installer make
+python-setuptools make
+python-wheel make
+python-pygments make

@@ -1,0 +1,6 @@
+gettext
+glib
+libffi
+xfce4-dev-tools make
+gobject-introspection make
+intltool make

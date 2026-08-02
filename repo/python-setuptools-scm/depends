@@ -1,0 +1,6 @@
+python
+python-packaging
+python-setuptools
+python-vcs-versioning
+python-build make
+python-installer make

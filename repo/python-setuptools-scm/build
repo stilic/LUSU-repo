@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+export SETUPTOOLS_SCM_PRETEND_VERSION="$2"
+
+cd setuptools-scm
+
+python -m build \
+    --wheel \
+    --skip-dependency-check \
+    --no-isolation
+
+python -m installer --destdir="$1" dist/*.whl

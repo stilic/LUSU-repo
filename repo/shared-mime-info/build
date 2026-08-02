@@ -1,0 +1,15 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export XML_CATALOG_FILES=/etc/xml/catalog
+
+meson setup build \
+    --prefix=/usr \
+    --buildtype=release \
+    -Dupdate-mimedb=false \
+    -Dbuild-tools=true \
+    -Dbuild-translations=false \
+    -Dbuild-tests=false
+
+ninja -C build
+ninja -C build install

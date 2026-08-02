@@ -93,6 +93,11 @@ ninja -C output src/libudev/libudev.pc src/udev/udev.pc \
     $(find rules.d -name '*.in' -exec basename {} .in \; | sed 's/^/rules.d\//') \
     $udev_helpers
 
+# service
+mkdir -p  "$1/etc/sv/udevd"
+cp -a udevd.run "$1/etc/sv/udevd/run"
+ln -s /run/runit/supervise.udevd "$1/etc/sv/udevd/supervise"
+
 cd output
 
 # base directories

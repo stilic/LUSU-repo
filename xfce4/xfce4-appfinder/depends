@@ -1,0 +1,6 @@
+libxfce4ui
+garcon
+xfconf
+hicolor-icon-theme
+intltool make
+xfce4-dev-tools make

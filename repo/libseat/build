@@ -1,0 +1,23 @@
+#!/bin/sh -e
+
+# Build fails in with clang due to
+# -Werror -> -Wsign-compare.
+export CFLAGS="-Wno-error $CFLAGS"
+export DESTDIR="$1"
+
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
+
+meson setup \
+    -Dprefix=/usr \
+    -Ddefault_library=both \
+    -Dlibseat-consolekit2=enabled \
+    -Dlibseat-logind=disabled \
+    -Dlibseat-seatd=disabled \
+    -Dlibseat-builtin=disabled \
+    -Dserver=disabled \
+    build
+
+ninja -C build
+ninja -C build install

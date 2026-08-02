@@ -1,0 +1,4 @@
+dbus
+expat
+glib
+automake make

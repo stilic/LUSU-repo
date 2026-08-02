@@ -1,0 +1,4 @@
+python
+python-setuptools-scm make
+python-build make
+python-installer make

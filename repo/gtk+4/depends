@@ -1,0 +1,11 @@
+cairo
+fontconfig
+freetype-harfbuzz
+gdk-pixbuf
+glib
+graphene
+pango
+tiff
+fribidi
+meson   make
+pkgconf make

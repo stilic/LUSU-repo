@@ -1,0 +1,16 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dgtksourceview4=enabled \
+    -Dpolkit=disabled \
+    -Dkeyfile-settings=false \
+    -Dgspell-plugin=disabled \
+    -Dshortcuts-plugin=enabled \
+    -Dtest-plugin=disabled \
+    output
+
+ninja -C output
+ninja -C output install

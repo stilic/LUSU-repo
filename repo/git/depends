@@ -1,0 +1,4 @@
+glib
+libsecret
+curl      make
+zlib      make

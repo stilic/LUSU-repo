@@ -1,0 +1,10 @@
+#!/bin/sh -e
+
+export XML_CATALOG_FILES=/etc/xml/catalog
+
+./configure --prefix=/usr
+
+make
+make DESTDIR="$1" install
+
+install -dm755 "$1"/usr/share/desktop-directories

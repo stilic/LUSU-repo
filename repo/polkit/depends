@@ -1,0 +1,11 @@
+pam
+duktape
+expat
+glib
+meson make
+pkgconf make
+python make
+samurai make
+libxslt make
+docbook-xsl make
+gobject-introspection make

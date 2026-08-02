@@ -1,0 +1,18 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+./configure \
+    --prefix=/usr \
+    --localstatedir=/var \
+    --sysconfdir=/etc \
+    --mandir=/usr/share/man \
+    --enable-thunarx \
+    --enable-notifications \
+    --enable-maintainer-mode \
+    --enable-wayland \
+    --disable-x11 \
+    --disable-debug
+
+make
+make install

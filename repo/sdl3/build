@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+cmake -B build \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DSDL_STATIC=OFF \
+    -DSDL_RPATH=OFF \
+    -DSDL_X11_XSCRNSAVER=OFF \
+    -DSDL_X11_XTEST=OFF
+
+cmake --build build
+cmake --install build

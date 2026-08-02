@@ -2,13 +2,16 @@
 
 export DESTDIR="$1"
 
+patch -p1 < sway-compat.patch
+
 ./configure \
     --prefix=/usr \
     --localstatedir=/var \
     --sysconfdir=/etc \
     --mandir=/usr/share/man \
     --disable-debug \
-    --enable-maintainer-mode
+    --disable-x11 \
+    --enable-wayland
 
 make
 make install

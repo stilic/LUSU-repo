@@ -1,1 +1,4 @@
 https://download.gnome.org/sources/gcr/4.4/gcr-4.4.0.1.tar.xz
+files/gcr-ssh-agent-wrapper
+files/gcr-ssh-agent.desktop
+files/gcr.sh

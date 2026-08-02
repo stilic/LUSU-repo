@@ -1,6 +1,7 @@
 libxfce4ui
 xfconf
 hicolor-icon-theme
+libSM
 libxfce4windowing
 intltool make
 xfce4-dev-tools make

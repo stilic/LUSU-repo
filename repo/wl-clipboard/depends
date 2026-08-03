@@ -1,0 +1,4 @@
+meson make
+shared-mime-info
+wayland
+wayland-protocols make

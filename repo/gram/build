@@ -1,0 +1,135 @@
+#!/bin/sh -e
+
+# Seeing as this is the only rust package in the repositories (other than rust
+# itself), this will also serve as a reference to writing network-free rust
+# based packages.
+
+# Generate the new vendored sources list if requested.
+# Its contents should be manually appended after the normal sources in the current list.
+! [ "$KISS_CARGO_PREPARE" ] || {
+    out="$HOME/$(basename "$1")-sources"
+
+    cargo metadata --locked --format-version=1 | jq -r '
+    .packages
+    | unique_by(.name + "@" + .version + "@" + (.source // ""))
+    | .[]
+    |
+    (.source // "") as $source
+    |
+    if ($source | startswith("registry+")) then
+        "https://static.crates.io/crates/\(.name)/\(.name)-\(.version).crate vendor"
+
+    elif ($source | startswith("git+")) then
+        ($source | sub("^git\\+"; "") | split("#")) as $parts
+        |
+        ($parts[0] | sub("\\?.*$"; "")) as $url
+        |
+        "git+\($url)#\($parts[1]) vendor/\(.name)"
+
+    else
+        empty
+    end
+    ' | while read -r line; do
+        case "$line" in
+            git+*)
+                src="${line%% *}"
+                dest="${line#* }"
+
+                url="${src#git+}"
+                repo="${url%%#*}"
+                rev="${url##*#}"
+
+                full_rev="$(
+                    git ls-remote "$repo" "$rev" 2>/dev/null |
+                    awk '{print $1}'
+                )"
+
+                if [ "$full_rev" ]; then
+                    echo "git+${repo}#${full_rev} ${dest}"
+                else
+                    echo "$line"
+                fi
+                ;;
+            *)
+                echo "$line"
+                ;;
+        esac
+    done | sort > "$out" || {
+        echo "Couldn't prepare the sources file!" >&2
+        exit 1
+    }
+
+    echo "New vendored sources list written to '$out'."
+    exit 1
+}
+
+# Set the CARGO_HOME variable to the current directory to prevent cargo from
+# touching '$HOME/.cargo'. This keeps the build contained to the package
+# manager's domain.
+export CARGO_HOME="$PWD"
+
+# Instruct the compiler to trim absolute paths in resulting binaries and instead
+# change them to relative paths ($PWD/... ./...).
+export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$PWD=."
+
+# Extract each crate and generate a checksum file. This effectively mimics
+# 'cargo vendor' without the network requirement. This allows the package
+# manager to cache each crate and handle them as regular sources.
+(
+    cd vendor
+
+    for crate in *.crate; do
+        tar xf "$crate"
+
+        # Strip the filename from the sha256sum output.
+        sha256=$(sha256sum "$crate")
+        sha256=${sha256%% *}
+
+        printf '{"package":"%s","files":{}}\n' "$sha256" \
+            > "${crate%.crate}/.cargo-checksum.json"
+    done
+)
+
+# Cargo reads a "global" configuration file from $CARGO_HOME, as we've set it to
+# $PWD this is where we'll be storing the vendor config.
+mkdir -p .cargo
+
+# Get absolute path to vendor directory
+vendor_abs="$(cd vendor && pwd)"
+
+cat > .cargo/config.toml <<EOF
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+EOF
+
+# Track processed URLs to avoid duplicates.
+processed_urls=""
+
+for git_dir in vendor/*/; do
+    [ -d "$git_dir/.git" ] || continue
+    
+    repo_name=$(basename "$git_dir")
+    repo_url=$(cd "$git_dir" && git config --get remote.origin.url)
+    
+    # Normalize URL. (add .git if missing)
+    repo_url="${repo_url%.git}.git"
+    
+    if echo "$processed_urls" | grep -qF "$repo_url"; then
+        continue
+    fi
+    processed_urls="$processed_urls$repo_url
+"
+    
+    # Generate git source override with absolute path.
+    printf '\n[source."git+%s"]\n' "$repo_url" >> .cargo/config.toml
+    printf 'git = "file://%s/%s"\n' "$vendor_abs" "$repo_name" >> .cargo/config.toml
+done
+
+# Use the '--frozen' flag to tell cargo to skip the network and use whatever
+# dependencies are in the Cargo.[toml|lock] files.
+cargo build --release --frozen
+
+# TODO: install it

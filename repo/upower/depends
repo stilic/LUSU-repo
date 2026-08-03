@@ -1,0 +1,6 @@
+glib
+libudev-zero
+libgudev
+polkit
+meson make
+gobject-introspection make

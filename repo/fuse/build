@@ -2,9 +2,8 @@
 
 export DESTDIR="$1"
 
-#    -Dudevrulesdir=/usr/lib/udev \
 meson \
-    --prefix=/usr \
+    -Dprefix=/usr \
     -Dexamples=false \
     -Dsbindir=bin \
     -Duseroot=false \
@@ -20,4 +19,4 @@ chmod u+s "$DESTDIR/usr/bin/fusermount3"
 
 # Remove the module loading init script.
 # It's easier (and simpler) to just compile the module in the kernel.
-#rm -rf "$1/etc/init.d"
+rm -rf "$1/etc/init.d"

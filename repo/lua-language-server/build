@@ -1,0 +1,15 @@
+#!/bin/sh -e
+unzip -o "lua-language-server-$2-submodules" \
+		-d .
+
+ninja -C 3rd/luamake -f compile/ninja/linux.ninja
+	./3rd/luamake/luamake all
+
+install -Dm755 wrapper "$1/usr/bin/lua-language-server"
+install -Dm755 bin/lua-language-server \
+	-t "$1/usr/lib/lua-language-server/bin"
+install -Dm644 bin/main.lua \
+	-t "$1/usr/lib/lua-language-server/bin"
+install -Dm644 debugger.lua main.lua \
+	-t "$1/usr/lib/lua-language-server"
+cp -a locale meta script "$1/usr/lib/lua-language-server"

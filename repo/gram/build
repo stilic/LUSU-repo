@@ -29,5 +29,9 @@ sed \
     crates/gram/resources/gram.desktop.in \
     > "$1/usr/share/applications/app.liten.Gram.desktop"
 
-install -Dm644 crates/gram/resources/app-icon.png "$1/usr/share/icons/hicolor/512x512/apps/gram.png"
-install -Dm644 crates/gram/resources/app-icon@2x.png "$1/usr/share/icons/hicolor/1024x1024/apps/gram.png"
+install -Dm644 crates/gram/resources/app-icon.png "$1/usr/share/icons/hicolor/512x512/apps/app.liten.Gram.png"
+install -Dm644 crates/gram/resources/app-icon@2x.png "$1/usr/share/icons/hicolor/1024x1024/apps/app.liten.Gram.png"
+
+for dir in "$1"/usr/share/icons/*; do
+	gtk-update-icon-cache -qtf "$dir" || true
+done

@@ -1,11 +1,11 @@
 fontconfig
 wayland
+libxcb
+libxkbcommon
 openssl
 zstd
 mesa
 vulkan-loader
 sqlite
 rust make
-jq make
-cmake make
-gettext make
+mold make

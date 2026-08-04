@@ -1,0 +1,8 @@
+bison   make
+wayland
+wayland-protocols make
+xkeyboard-config
+libxcb
+meson   make
+pkgconf make
+samurai make

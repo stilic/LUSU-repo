@@ -1,0 +1,9 @@
+#!/bin/sh -e
+
+patch -p1 < openssl4-compat.patch
+
+./configure \
+    --prefix=/usr
+
+make
+make DESTDIR="$1" install

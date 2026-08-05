@@ -1,4 +1,4 @@
-#!/bin/sh -e
+#!/bin/sh
 
 addgroup -S greeter
 adduser -HSs /usr/bin/nologin -G video greeter 2>/dev/null

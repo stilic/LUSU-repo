@@ -1,0 +1,9 @@
+dbus
+glib
+gnutls
+iptables
+libmnl
+readline
+openconnect
+openvpn
+iwd

@@ -1,0 +1,6 @@
+https://www.kernel.org/pub/linux/network/connman/connman-2.0.tar.xz
+files/connmand.run
+files/openvpn.conf
+patches/dbus-rules.patch
+patches/implicit.patch
+patches/libresolv.patch

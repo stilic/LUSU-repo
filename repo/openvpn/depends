@@ -1,0 +1,8 @@
+gnutls
+libcap-ng
+lz4
+lzo
+nspr
+nss
+openssl
+pkcs11-helper

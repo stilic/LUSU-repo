@@ -1,0 +1,7 @@
+acl
+dbus
+glib
+libblockdev
+libgudev
+polkit
+gobject-introspection make

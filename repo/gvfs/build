@@ -1,0 +1,22 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup build \
+    -Dsystemduserunitdir=no \
+    -Dtmpfilesdir=no \
+    -Dlogind=false \
+    -Dgoogle=false \
+    -Donedrive=false \
+    -Ddnssd=false \
+    -Dgoa=false \
+    -Dgphoto2=false \
+    -Dsmb=false \
+    -Dafp=false \
+    -Dafc=false \
+    -Dbluray=false \
+    -Dcdda=false \
+    -Dnfs=false
+
+ninja -C build
+ninja -C build install

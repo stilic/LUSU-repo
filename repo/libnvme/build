@@ -1,0 +1,21 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
+
+meson setup \
+    -Dprefix=/usr \
+    -Ddefault_library=both \
+    -Dversion-tag="$2" \
+    -Dexamples=false \
+    -Dtests=false \
+    -Dpython=disabled \
+    -Dopenssl=enabled \
+    -Dlibdbus=disabled \
+    -Djson-c=enabled \
+    -Dkeyutils=disabled \
+    -Dliburing=disabled \
+    output
+
+ninja -C output
+ninja -C output install

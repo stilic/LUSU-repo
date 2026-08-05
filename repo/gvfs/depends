@@ -1,0 +1,16 @@
+dconf
+fuse
+gcr4
+glib
+gsettings-desktop-schemas
+libarchive
+libgcrypt
+libgudev
+libusb
+libsecret
+libsoup3
+libmtp
+polkit
+procps-ng
+udisks
+meson make

@@ -1,0 +1,19 @@
+glib
+kmod
+btrfs-progs
+cryptsetup
+dosfstools
+e2fsprogs
+exfatprogs
+libnvme
+lvm2
+parted
+util-linux
+keyutils
+smartmontools
+libatasmart
+libbytesize
+ndctl
+automake make
+autoconf-archive make
+gobject-introspection make

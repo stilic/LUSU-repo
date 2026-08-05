@@ -1,0 +1,8 @@
+meson make
+libudev-zero
+json-c   make
+keyutils make
+kmod
+pkgconf  make
+util-linux
+iniparser

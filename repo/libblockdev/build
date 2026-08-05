@@ -1,0 +1,22 @@
+#!/bin/sh -e
+
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
+
+autoreconf -vif
+
+./configure \
+    LIBS="-lcom_err" \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --disable-tests \
+    --without-escrow \
+    --without-lvm_dbus
+
+# prevent libtool from overlinking everything
+sed 's/ -shared / -Wl,-O1,--as-needed&/g' libtool > _
+mv _ libtool
+
+make
+make DESTDIR="$1" install

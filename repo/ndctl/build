@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dversion-tag="$2" \
+    -Ddocs=disabled \
+    -Dsystemd=disabled \
+    -Dlibtracefs=disabled \
+    output
+
+ninja -C output
+ninja -C output install

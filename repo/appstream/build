@@ -1,18 +1,18 @@
 #!/bin/sh -e
 
 export DESTDIR="$1"
+export XML_CATALOG_FILES=/etc/xml/catalog
 
 cd "AppStream-$2"
-
-:>po/meson.build
-:>docs/meson.build
-
-patch -p1 < ../no-i18n.patch
 
 meson setup \
     -Dprefix=/usr \
     -Dlibexecdir=/usr/lib \
     -Dcompose=false \
+    -Dbash-completion=false \
+    -Ddocs=false \
+    -Dapidocs=false \
+    -Dinstall-docs=false \
     -Dstemming=false \
     -Dgir=false \
     -Dsystemd=false \

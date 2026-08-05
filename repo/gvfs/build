@@ -3,6 +3,7 @@
 export DESTDIR="$1"
 
 meson setup build \
+    -Dprefix=/usr \
     -Dsystemduserunitdir=no \
     -Dtmpfilesdir=no \
     -Dlogind=false \

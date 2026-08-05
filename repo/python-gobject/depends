@@ -1,0 +1,7 @@
+bison make
+glib
+libffi
+meson make
+python
+python-pycairo make
+samurai make

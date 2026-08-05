@@ -1,0 +1,21 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export TLP_BIN=/usr/bin
+export TLP_SBIN=/usr/bin
+export TLP_ULIB=/usr/lib/udev
+export TLP_WITH_ELOGIND=0
+export TLP_WITH_SYSTEMD=0
+export TLP_NO_BASHCOMP=1
+export TLP_NO_INIT=1
+export TLP_NO_TPACPI=1
+
+make
+make install
+make install-man
+
+mkdir -p "$1/etc/rc.d"
+cp tlp.boot "$1/etc/rc.d"
+
+mkdir -p "$1/etc/sv/tlp-pd"
+cp tlp-pd.run "$1/etc/sv/tlp-pd/run"

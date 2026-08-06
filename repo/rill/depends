@@ -1,5 +1,4 @@
-dbus
-libnotify
+libxkbcommon
 pkgconf make
 river
 wayland

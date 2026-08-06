@@ -1,0 +1,11 @@
+cairo
+gdk-pixbuf
+glib
+gtk+3
+gtk-layer-shell
+libxfce4ui
+libxfce4util
+libxfce4windowing
+meson make
+xfce4-dev-tools make
+xfce4-panel

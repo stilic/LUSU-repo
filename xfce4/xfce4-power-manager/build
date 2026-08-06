@@ -1,0 +1,15 @@
+#!/bin/sh -e
+
+./autogen.sh \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --sbindir=/usr/bin \
+    --localstatedir=/var \
+    --disable-x11 \
+    --enable-wayland \
+    --enable-polkit \
+    --disable-debug \
+    --enable-maintainer-mode
+
+make
+make DESTDIR="$1" install

@@ -1,0 +1,10 @@
+#!/bin/sh -e
+
+./autogen.sh \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --disable-debug \
+    --enable-maintainer-mode
+
+make
+make DESTDIR="$1" install

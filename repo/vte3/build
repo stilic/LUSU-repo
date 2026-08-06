@@ -8,6 +8,7 @@ meson setup \
     -Dprefix=/usr \
     -Dsysconfdir=/etc \
     -Dmandir=/usr/share/man \
+    -Dapp=false \
     -Ddocs=false \
     -Dgir=true \
     -Dfribidi=false \

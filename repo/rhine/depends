@@ -1,0 +1,6 @@
+dbus
+libnotify
+pkgconf make
+river
+wayland
+zig-bin make

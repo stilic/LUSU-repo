@@ -1,0 +1,9 @@
+libevdev
+libinput
+libxkbcommon
+pixman
+pkgconf make
+wayland
+wlroots
+xwayland
+zig-bin make

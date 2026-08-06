@@ -1,0 +1,5 @@
+libxkbcommon
+pkgconf make
+river
+wayland
+zig-bin make

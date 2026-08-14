@@ -1,0 +1,68 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+patch -p1 < musl-targets.patch
+
+cd clang
+
+cmake_args="
+    -B build
+    -G Ninja
+    -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_BUILD_TYPE=Release
+    -DLLVM_ENABLE_RTTI=ON
+    -DLLVM_ENABLE_EH=ON
+    -DLLVM_ENABLE_LIBXML2=OFF
+    -DLLVM_INCLUDE_TESTS=OFF
+    -DCLANG_BUILD_EXAMPLES=OFF
+    -DCLANG_INCLUDE_DOCS=OFF
+    -DCLANG_INCLUDE_TESTS=OFF
+    -DLLVM_EXTERNAL_CLANG_TOOLS_EXTRA_SOURCE_DIR="$(realpath ../clang-tools-extra)"
+    -DLIBCLANG_BUILD_STATIC=ON
+    -Wno-author
+"
+
+# shellcheck disable=SC2086
+cmake $cmake_args
+
+# Utilizing LLVM_DISTRIBUTION_COMPONENTS to avoid
+# installing static libraries.
+distribution_components=$(
+    ninja -C build -t targets |
+    sed -n 's/^install-\(.*\)-stripped:.*/\1/p' |
+    while IFS= read -r target; do
+        case "$target" in
+            clang-libraries|distribution|findAllSymbols)
+                continue
+                ;;
+            clang|clangd|clang-*)
+                printf '%s\n' "$target"
+                ;;
+        esac
+    done |
+    paste -sd ';' -
+)
+test -n "$distribution_components"
+
+# shellcheck disable=SC2086
+cmake $cmake_args \
+    "-DLLVM_DISTRIBUTION_COMPONENTS=$distribution_components"
+
+cmake --build   build
+cmake --install build
+
+# Fix up libexec location. This can't be done during
+# the configure stage of the build as it is hardcoded.
+{
+    mv -f \
+        "$1/usr/libexec/"*analyze* \
+        "$1/usr/libexec/"*intercept* \
+        "$1/usr/lib/clang"
+
+    rmdir "$1/usr/libexec"
+
+    sed 's|libexec|lib/clang|' "$1/usr/bin/scan-build" > _
+    mv -f _ "$1/usr/bin/scan-build"
+    chmod +x "$1/usr/bin/scan-build"
+}

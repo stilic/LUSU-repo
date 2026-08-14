@@ -1,0 +1,6 @@
+cmake make
+llvm
+python make
+samurai make
+xz
+zlib

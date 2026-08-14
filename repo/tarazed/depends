@@ -1,0 +1,8 @@
+libbsd
+libevdev
+libscfg
+libxkbcommon
+pixman
+pkgconf make
+river
+wayland

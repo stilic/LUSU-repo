@@ -2,8 +2,7 @@ dbus
 glib
 gnutls
 iptables
-libmnl
-readline
-openconnect
-openvpn
 iwd
+libmnl
+openconnect
+readline

@@ -1,0 +1,4 @@
+#!/bin/sh
+sv check dbus >/dev/null || exit 1
+sv check connmand >/dev/null || exit 1
+exec /usr/bin/connman-vpnd -n 2>&1

@@ -27,11 +27,13 @@ done
 make
 make DESTDIR="$1" install
 
-# Install runit service.
+# Install runit services.
 mkdir -p "$1/etc/sv/connmand"
-cp -f  connmand.run                  "$1/etc/sv/connmand/run"
-ln -sf /run/runit/supervise.connmand "$1/etc/sv/connmand/supervise"
+cp connmand.run "$1/etc/sv/connmand/run"
+
+mkdir -p "$1/etc/sv/connman-vpnd"
+cp connman-vpnd.run "$1/etc/sv/connman-vpnd/run"
 
 # Install connman config.
 mkdir -p "$1/etc/connman"
-cp -f src/main.conf "$1/etc/connman"
+cp src/main.conf "$1/etc/connman"

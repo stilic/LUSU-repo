@@ -1,4 +1,4 @@
 #!/bin/sh
 sv check dbus >/dev/null || exit 1
 sv check iwd >/dev/null || exit 1
-exec connmand -n --wifi=iwd_agent 2>&1
+exec /usr/bin/connmand -n --wifi=iwd_agent 2>&1

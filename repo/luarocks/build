@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+luav=$(pkgconf --modversion lua)
+luav=${luav%.*}
+
+./configure \
+    --lua-version="$luav" \
+    --with-lua=/usr \
+    --prefix=/usr
+
+make
+make DESTDIR="$1" install

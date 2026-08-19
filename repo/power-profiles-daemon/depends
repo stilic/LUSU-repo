@@ -1,0 +1,6 @@
+glib
+libgudev
+meson make
+polkit
+python-gobject
+upower

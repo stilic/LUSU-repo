@@ -2,3 +2,4 @@ TODO:
 
 - automatically generate icon and xdg cache post-install
 - enable PIC everywhere to ensure nothing breaks
+- investigate broken readline support for connmanctl

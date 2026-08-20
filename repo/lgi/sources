@@ -1,0 +1,4 @@
+https://github.com/lgi-devs/lgi/archive/refs/tags/0.9.2.tar.gz
+patches/0001-Use-TypeClass.get-instead-of-.ref.patch
+patches/0002-ffi-conform-load_enum-to-GLib-2.87.0.patch
+patches/0003-lua-5.4-compat.patch

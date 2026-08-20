@@ -1,0 +1,9 @@
+cairo
+libinput
+libxcb
+libxkbcommon
+luajit
+meson make
+wayland
+wlroots
+xxhash

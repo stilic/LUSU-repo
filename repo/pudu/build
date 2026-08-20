@@ -1,0 +1,19 @@
+#!/bin/sh -e
+
+cd src
+
+find . -type f -exec sh -c '
+  for f do
+    sed "s/wlroots-0\.19/wlroots-0.20/g" "$f" > _
+    mv _ "$f"
+  done
+' sh {} +
+
+make
+
+mkdir -p "$1/usr/bin"
+cp build/pudu "$1/usr/bin"
+
+mkdir -p "$1/usr/share/wayland-sessions"
+sed 's|/usr/local/bin/pudu|/usr/bin/pudu|' pudu.desktop > _
+mv _ "$1/usr/share/wayland-sessions/pudu.desktop"

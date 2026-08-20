@@ -1,0 +1,7 @@
+cairo
+libinput
+libxkbcommon
+pixman
+pkgconf make
+wayland
+wlroots

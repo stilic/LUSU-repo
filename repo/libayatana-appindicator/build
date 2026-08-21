@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+cmake -B build \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DENABLE_GTKDOC=OFF \
+    -DENABLE_BINDINGS_VALA=OFF \
+    -DENABLE_BINDINGS_MONO=OFF
+
+cmake --build   build
+cmake --install build

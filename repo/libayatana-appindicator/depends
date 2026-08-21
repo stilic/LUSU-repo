@@ -1,0 +1,13 @@
+at-spi2-core
+cairo
+cmake make
+cmake-extras make
+freetype-harfbuzz
+gdk-pixbuf
+glib
+gobject-introspection make
+gtk+3
+libayatana-indicator
+libdbusmenu
+pango
+pkgconf make

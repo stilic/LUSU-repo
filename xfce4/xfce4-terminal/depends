@@ -1,5 +1,5 @@
 libxfce4ui
-vte3
-gtk-layer-shell
+vte
+gtk+3-layer-shell
 hicolor-icon-theme
 meson make

@@ -5,7 +5,7 @@ freetype-harfbuzz
 gdk-pixbuf
 glib
 gtk+3
-gtk-layer-shell
+gtk+3-layer-shell
 hicolor-icon-theme
 libX11
 libcanberra

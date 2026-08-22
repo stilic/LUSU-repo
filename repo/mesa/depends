@@ -5,15 +5,15 @@ dav1d
 expat
 flex make
 glslang make
-libXxf86vm make
-libva
 libX11
 libXfixes
+libXxf86vm make
 libclc make
 libdisplay-info
 libdrm
 libelf
 libudev-zero
+libva
 libxcb
 libxshmfence
 linux-headers make
@@ -30,3 +30,4 @@ vulkan-loader
 wayland
 wayland-protocols make
 zlib
+zstd

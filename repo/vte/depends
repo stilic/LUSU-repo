@@ -1,0 +1,15 @@
+at-spi2-core
+cairo
+fribidi
+gdk-pixbuf
+glib
+gnutls
+gobject-introspection make
+graphene
+gtk+3
+gtk+4
+linux-headers make
+lz4
+meson make
+pango
+pcre2

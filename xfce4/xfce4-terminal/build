@@ -6,7 +6,7 @@ meson setup \
     -Dprefix=/usr \
     -Dx11=disabled \
     -Dwayland=enabled \
-    -Dgtk-layer-shell=enabled \
+    -Dgtk+3-layer-shell=enabled \
     -Ddoc=false \
     output
 

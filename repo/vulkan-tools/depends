@@ -1,2 +1,5 @@
 cmake make
+libX11
+libxcb
 vulkan-volk make
+wayland

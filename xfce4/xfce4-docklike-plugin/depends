@@ -2,7 +2,7 @@ cairo
 gdk-pixbuf
 glib
 gtk+3
-gtk-layer-shell
+gtk+3-layer-shell
 libxfce4ui
 libxfce4util
 libxfce4windowing

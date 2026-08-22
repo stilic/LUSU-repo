@@ -4,6 +4,6 @@ libxfce4ui
 xfconf
 libnotify
 libcanberra
-gtk-layer-shell
+gtk+3-layer-shell
 intltool make
 xfce4-dev-tools make

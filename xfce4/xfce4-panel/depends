@@ -5,7 +5,7 @@ libxfce4ui
 libxfce4windowing
 xfconf
 hicolor-icon-theme
-gtk-layer-shell
+gtk+3-layer-shell
 intltool make
 gobject-introspection make
 xfce4-dev-tools make

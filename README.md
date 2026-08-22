@@ -6,6 +6,14 @@ A set of repositories built on top of KISS Linux (soon to be ported to other sys
 
 Still a work-in-progress, some things aren't entirely fleshed out yet but this is somewhat daily-drivable once the right packages are installed.
 
+## Repository-specific features
+
+- **Update checker**
+
+Each package can contain an additional `update` file with a [Anitya](https://release-monitoring.org) project ID.
+
+This allows semi-automatic packages updates using our update checker script.
+
 ## Discussion
 
 The current official community space is located on [Libera.Chat](https://libera.chat), over at [`#lusu`](ircs://irc.libera.chat/lusu).

@@ -1,9 +1,10 @@
 #!/bin/sh -e
 
+export CFLAGS="$CFLAGS -Wno-error"
 export HAVE_VALGRIND_TRUE='#'
 export HAVE_VALGRIND_FALSE=''
 
-./autogen.sh --prefix=/usr \
+./configure --prefix=/usr \
     --sysconfdir=/etc \
     --localstatedir=/var \
     --disable-dumper \

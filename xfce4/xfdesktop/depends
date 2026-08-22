@@ -4,6 +4,6 @@ thunar
 garcon
 hicolor-icon-theme
 libxfce4windowing
-gtk-layer-shell
+gtk+3-layer-shell
 intltool make
 xfce4-dev-tools make

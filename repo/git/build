@@ -7,7 +7,6 @@ cp contrib/credential/libsecret/git-credential-libsecret "$1/usr/lib/git-core"
 export LDFLAGS="$LDFLAGS -static"
 
 cat > config.mak <<EOF
-NO_GETTEXT=YesPlease
 NO_SVN_TESTS=YesPlease
 NO_TCLTK=YesPlease
 NO_EXPAT=YesPlease

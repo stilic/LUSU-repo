@@ -1,0 +1,51 @@
+#!/bin/sh -e
+
+mkdir libtextstyle-build
+export DESTDIR="$(realpath libtextstyle-build)"
+
+cd libtextstyle
+
+./configure --prefix=/usr --enable-static --disable-shared
+
+make
+make install
+
+cd ..
+
+export CFLAGS="$CFLAGS -I$DESTDIR/usr/include"
+export CXXFLAGS="$CXXFLAGS -I$DESTDIR/usr/include"
+export LDFLAGS="$LDFLAGS -L$DESTDIR/usr/lib"
+
+export DESTDIR="$1"
+
+./configure \
+    --prefix=/usr \
+    --disable-static \
+    --disable-shared \
+    --disable-nls \
+    --disable-dependency-tracking \
+    --disable-java \
+    --disable-csharp \
+    --disable-d \
+    --disable-c++ \
+    --disable-go \
+    --disable-modula2 \
+    --disable-libasprintf \
+    --disable-curses \
+    --disable-openmp \
+    --disable-acl \
+    --disable-xattr \
+    --disable-rpath \
+    --disable-relocatable \
+    --disable-namespacing \
+    --disable-largefile \
+    --without-included-gettext \
+    --without-emacs \
+    --without-bzip2 \
+    --without-xz \
+    --without-git \
+    --without-cvs
+
+make -C gettext-runtime/intl
+make -C gettext-tools
+make -C gettext-tools install

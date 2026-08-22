@@ -1,6 +1,6 @@
 fontconfig
 gdk-pixbuf
-gettext
+gettext make
 glib
 gsettings-desktop-schemas
 gtk+3

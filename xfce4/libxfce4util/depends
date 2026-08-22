@@ -1,4 +1,4 @@
-gettext
+gettext make
 glib
 libffi
 xfce4-dev-tools make

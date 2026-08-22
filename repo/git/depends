@@ -1,4 +1,5 @@
+curl      make
+gettext   make
 glib
 libsecret
-curl      make
 zlib      make

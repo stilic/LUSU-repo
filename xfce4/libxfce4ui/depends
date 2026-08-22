@@ -1,4 +1,4 @@
-gettext
+gettext make
 glib
 gtk+3
 libxfce4util

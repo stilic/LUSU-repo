@@ -1,10 +1,6 @@
 #!/bin/sh -e
 
-if ! command -v parallel >/dev/null; then
-    export MAKEFLAGS="-j1"
-fi
-
-make DESTDIR="$1" FIRMWAREDIR=/usr/lib/firmware install
+make -j1 DESTDIR="$1" FIRMWAREDIR=/usr/lib/firmware install
 
 # remove unused junk
 # https://github.com/chimera-linux/cports/blob/master/main/firmware-linux/template.py

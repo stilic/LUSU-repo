@@ -1,7 +1,0 @@
-cmake make
-xrandr make
-glslang
-spirv-headers
-spirv-tools
-vulkan-headers
-vulkan-utility-libraries

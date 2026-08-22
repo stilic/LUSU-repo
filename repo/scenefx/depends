@@ -1,8 +1,0 @@
-libdrm
-mesa
-linux-headers make
-meson make
-pixman
-wayland
-wayland-protocols
-wlroots

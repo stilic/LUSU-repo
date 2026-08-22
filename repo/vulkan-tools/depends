@@ -1,2 +1,2 @@
 cmake make
-vulkan-volk
+vulkan-volk make

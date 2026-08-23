@@ -1,0 +1,76 @@
+#!/bin/sh
+# Check repository for outdated packages
+
+die() {
+    printf '%s\n' "$*" >&2
+    exit 1
+}
+
+mkcd() {
+    mkdir -p "$1" && cd "$1"
+}
+
+remote_version() {
+    [ -f "$1" ] || return 1
+    remote_ver="$(sed 's/.*"stable_versions":\["\([^"]*\)".*/\1/' "$1")"
+    [ "$remote_ver" != "$1" ]
+}
+
+repo_version() {
+    read -r ver _ 2>/dev/null < "$2/version" || {
+        printf '%-30s local version not found\n' "$1" >&2
+        return 1
+    }
+
+    [ "$ver" != git ]
+}
+
+get_outdated() {
+    repo=${PWD%%/}
+    printf '\n[Checking release-monitoring.org for outdated packages in %s]\n\n' "$repo" >&2
+
+    for pkg in */; do
+        read -r id _ 2>/dev/null < "${pkg}update" || continue
+        set -- "$@" \
+            -z "${pkg%%/}" \
+            -o "${pkg%%/}" \
+            "https://release-monitoring.org/api/v2/versions/?project_id=$id"
+    done
+
+    mkcd "$tmp/${repo##*/}"
+
+    curl -SsZA 'kiss-outdated' --parallel-max 16 "$@" ||
+        die 'fatal: curl error'
+
+    for _pkg in "$OLDPWD"/*/; do
+        pkg="${_pkg%%/}"
+        pkg="${pkg##*/}"
+
+        repo_version "$pkg" "$_pkg" || continue
+        remote_version "$pkg" || continue
+
+        case $remote_ver in
+            *", $ver"* | *"$ver,"* | "$ver" | '') continue ;;
+            -) printf '%-30s no remote version found\n' "$pkg" >&2; continue ;;
+        esac
+
+        printf '%-30s %s -> %s\n' "$pkg" "$ver" "$remote_ver"
+    done
+}
+
+main() {
+    set -e
+
+    [ "$1" ] || set -- "$PWD"
+
+    mkdir -p "${tmp:=${XDG_CACHE_HOME:-"$HOME/.cache"}/kiss/outdated}"
+
+    for repo do
+        old_pwd=$PWD
+        cd "$repo"
+        get_outdated
+        cd "$old_pwd"
+    done
+}
+
+main "$@"

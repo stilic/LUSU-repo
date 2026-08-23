@@ -4,14 +4,16 @@ export DESTDIR="$1"
 
 ./configure \
     --prefix=/usr \
-    --localstatedir=/var \
     --sysconfdir=/etc \
-    --mandir=/usr/share/man \
+    --localstatedir=/var \
+    --disable-x11 \
+    --enable-wayland \
+    --enable-xrandr \
+    --enable-xcursor \
     --enable-libnotify \
-    --enable-pluggable-dialogs \
+    --enable-libxklavier \
     --enable-sound-settings \
-    --disable-debug \
-    --enable-maintainer-mode
+    --disable-debug
 
 make
 make install

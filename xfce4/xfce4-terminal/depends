@@ -1,5 +1,14 @@
-libxfce4ui
-vte
+at-spi2-core
+cairo
+gdk-pixbuf
+glib
+gtk+3
 gtk+3-layer-shell
 hicolor-icon-theme
+libxfce4ui
+libxfce4util
 meson make
+pango
+pcre2
+vte
+xfconf

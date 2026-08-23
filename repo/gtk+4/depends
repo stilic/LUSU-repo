@@ -1,11 +1,16 @@
 cairo
 fontconfig
 freetype-harfbuzz
+fribidi
 gdk-pixbuf
 glib
 graphene
-pango
-tiff
-fribidi
+libepoxy
+libjpeg-turbo
+libpng
+libxkbcommon
 meson   make
+pango
 pkgconf make
+tiff
+wayland

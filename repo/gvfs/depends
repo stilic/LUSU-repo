@@ -6,11 +6,11 @@ gsettings-desktop-schemas
 libarchive
 libgcrypt
 libgudev
-libusb
+libmtp
 libsecret
 libsoup3
-libmtp
+libusb
+meson make
 polkit
 procps-ng
 udisks
-meson make

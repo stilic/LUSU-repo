@@ -1,14 +1,14 @@
 cairo
+cargo-c make
 dav1d
 fontconfig
 freetype-harfbuzz
 gdk-pixbuf
 glib
+gobject-introspection make
+jq make
 libpng
 libxml2
-pango
 meson make
+pango
 rust make
-jq make
-cargo-c make
-gobject-introspection make

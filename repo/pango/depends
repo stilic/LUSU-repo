@@ -1,7 +1,8 @@
 cairo
 fontconfig
 freetype-harfbuzz
+fribidi
 glib
+gobject-introspection make
 meson   make
 pkgconf make
-gobject-introspection make

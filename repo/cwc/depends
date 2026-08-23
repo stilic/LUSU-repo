@@ -1,9 +1,12 @@
 cairo
+freetype-harfbuzz
+lgi
 libinput
 libxcb
 libxkbcommon
 luajit
 meson make
+pango
 wayland
 wlroots
 xxhash

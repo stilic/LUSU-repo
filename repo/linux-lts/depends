@@ -1,4 +1,4 @@
 bison make
+kmod make
 libelf make
 perl make
-kmod make

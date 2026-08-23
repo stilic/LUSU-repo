@@ -23,7 +23,7 @@ build_harfbuzz() (
     meson setup \
         -Dprefix=/usr \
         -Ddefault_library=both \
-        -Dglib=disabled \
+        -Dglib=enabled \
         -Dfreetype=enabled \
         -Dcairo=disabled \
         -Dicu=disabled \

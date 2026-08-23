@@ -1,4 +1,4 @@
 #!/bin/sh -e
 
 mkdir -p "$1/usr/bin"
-cp kiss-outdated "$1/usr/bin"
+cp kiss* "$1/usr/bin"

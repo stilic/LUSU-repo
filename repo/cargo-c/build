@@ -68,7 +68,6 @@ EOF
 # dependencies are in the Cargo.[toml|lock] files.
 cargo build --release --frozen
 
-
 mkdir -p "$1/usr/bin"
 for file in ./target/release/*
 do

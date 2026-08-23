@@ -1,0 +1,16 @@
+#!/bin/sh -e
+
+patch -p1 < settings.patch
+
+export DESTDIR="$1"
+
+make -C common/docs
+make -C storage/docs
+make -C image docs
+
+make -C common/docs PREFIX=/usr install
+make -C storage/docs PREFIX="$1/usr" install
+make -C image install
+
+mkdir -p "$1/etc/containers/registries.conf.d"
+cp shortnames/shortnames.conf "$1/etc/containers/registries.conf.d/00-shortnames.conf"

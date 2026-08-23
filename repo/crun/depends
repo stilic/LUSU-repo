@@ -1,0 +1,6 @@
+argp-standalone make
+json-c
+libcap
+libseccomp
+pkgconf make
+python make

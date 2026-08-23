@@ -1,0 +1,33 @@
+#!/bin/sh -e
+
+export XML_CATALOG_FILES=/etc/xml/catalog
+
+patch -p1 < arch-patchset.patch
+
+autoreconf -vif
+
+# TODO: add --with-fcaps back once we figure out linux capabilities
+./configure \
+    --prefix=/usr \
+    --libdir=/usr/lib \
+    --sbindir=/usr/bin \
+    --enable-man \
+    --disable-logind \
+    --with-group-name-max-length=32 \
+    --with-libpam \
+    --with-yescrypt \
+    --without-bcrypt \
+    --without-libbsd \
+    --without-nscd \
+    --without-selinux \
+    --without-su
+
+# prevent libtool from overlinking everything
+sed 's/ -shared / -Wl,-O1,--as-needed&/g' libtool > _
+mv _ libtool
+
+make
+make DESTDIR="$1" install
+
+mkdir -p "$1/etc/default"
+cp useradd.defaults "$1/etc/default/useradd"

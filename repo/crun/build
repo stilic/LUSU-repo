@@ -1,0 +1,10 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --disable-systemd \
+    --without-python-bindings \
+    --without-lua-bindings
+
+make
+make DESTDIR="$1" install

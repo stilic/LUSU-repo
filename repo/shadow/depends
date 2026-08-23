@@ -1,0 +1,7 @@
+acl
+automake make
+docbook-xsl make
+itstool make
+libcap make
+libxslt make
+pam

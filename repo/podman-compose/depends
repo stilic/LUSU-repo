@@ -1,0 +1,4 @@
+podman
+python
+python-dotenv
+python-yaml

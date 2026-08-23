@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+cmake -B build \
+    -DCMAKE_INSTALL_PREFIX=/usr
+
+cmake --build build
+
+mkdir -p "$1/usr/include"
+cp include/argp-standalone/argp.h "$1/usr/include"
+
+mkdir -p "$1/usr/lib"
+cp build/src/libargp-standalone.a "$1/usr/lib/libargp.a"

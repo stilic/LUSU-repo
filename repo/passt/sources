@@ -1,0 +1,4 @@
+https://passt.top/passt/snapshot/passt-2026_07_28.f8df3f1.tar.xz
+patches/cp-d.patch
+patches/include-close_range-shim.patch
+patches/cflags.patch

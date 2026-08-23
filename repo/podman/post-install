@@ -1,0 +1,20 @@
+#!/bin/sh
+
+cat <<EOF
+
+mount the cgroup2 filesystem for podman to work, either manually:
+
+    mount -t cgroup2 none -o nodev,noexec,nosuid,nsdelegate /sys/fs/cgroup
+
+or, add the following to your /etc/fstab:
+
+    none /sys/fs/cgroup cgroup2 nodev,noexec,nosuid,nsdelegate 0 0
+
+and make sure to load the 'tun' kernel module at startup!
+
+you may also want to run the following for rootless management:
+
+    usermod --add-subuids 10000-75535 $USER
+    usermod --add-subgids 10000-75535 $USER
+
+EOF

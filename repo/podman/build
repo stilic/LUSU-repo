@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
+
+export GOPATH="$PWD/go"
+export GO111MODULE=on
+export GOFLAGS="-modcacherw -trimpath"
+
+make BUILDTAGS="apparmor containers_image_openpgp containers_image_ostree_stub libsqlite3 seccomp"
+make PREFIX=/usr LIBEXECDIR=/usr/lib DESTDIR="$1" install.bin install.completions install.man

@@ -1,0 +1,5 @@
+https://github.com/podman-container-tools/podman/archive/refs/tags/v6.1.0.tar.gz
+patches/install-bin.patch
+patches/kill-all-only-rootful.patch
+patches/no-remote-comp.patch
+patches/revert-podman-run-fix-pids-limit-1-wrt-runc.patch

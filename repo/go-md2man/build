@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export GOPATH="$PWD/go"
+export GO111MODULE=on
+export GOFLAGS="-modcacherw -trimpath"
+
+go build -o go-md2man
+./go-md2man -in=go-md2man.1.md -out=go-md2man.1
+
+mkdir -p "$1/usr/bin"
+cp go-md2man "$1/usr/bin"
+
+mkdir -p "$1/usr/share/man/man1"
+cp go-md2man.1 "$1/usr/share/man/man1"

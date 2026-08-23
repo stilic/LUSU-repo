@@ -4,3 +4,4 @@ TODO:
 - enable PIC everywhere to ensure nothing breaks
 - enable release builds everywhere
 - investigate broken readline support for connmanctl
+- figure out how to remove the need for the XML_CATALOG_FILES environment variable

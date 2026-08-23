@@ -1,0 +1,8 @@
+btrfs-progs make
+git make
+go make
+go-md2man make
+gpgme
+lvm2
+shadow
+sqlite

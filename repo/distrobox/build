@@ -1,0 +1,10 @@
+#!/bin/sh -e
+
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
+
+./install --prefix "$1/usr"
+
+mkdir -p "$1/usr/share/distrobox"
+echo 'distrobox_sudo_program="doas"' > "$1/usr/share/distrobox/distrobox.conf"

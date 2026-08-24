@@ -4,7 +4,7 @@ mkdir -p "$1/etc/firefox"
 cp phoenix.cfg "$1/etc/firefox"
 
 mkdir -p "$1/etc/firefox/defaults/pref"
-cp defaults/pref/phoenix.js "$1/etc/firefox/defaults/pref"
+cp pref/phoenix.js "$1/etc/firefox/defaults/pref"
 
-cp -r "$1/etc/firefox/policies"
-cp policies/policies.json "$1/etc/firefox/policies"
+mkdir -p "$1/etc/firefox/policies"
+cp policies.json "$1/etc/firefox/policies"

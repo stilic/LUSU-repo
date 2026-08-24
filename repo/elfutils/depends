@@ -1,0 +1,8 @@
+bzip2
+json-c
+libarchive
+libelf
+m4 make
+musl-obstack
+pkgconf make
+zlib

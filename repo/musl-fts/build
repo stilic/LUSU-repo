@@ -1,0 +1,11 @@
+#!/bin/sh -e
+
+autoreconf -vif
+
+./configure \
+    --prefix=/usr \
+    --disable-shared \
+    --enable-static
+
+make
+make DESTDIR="$1" install

@@ -1,0 +1,20 @@
+cairo
+curl
+docbook-xsl make
+elfutils
+fontconfig
+freetype-harfbuzz
+gdk-pixbuf
+glib
+gperf make
+itstool make
+json-glib
+libelf
+librsvg
+libxml2
+libxmlb
+libyaml
+meson make
+ostree
+pango
+zstd

@@ -8,13 +8,14 @@ cd "AppStream-$2"
 meson setup \
     -Dprefix=/usr \
     -Dlibexecdir=/usr/lib \
-    -Dcompose=false \
+    -Dcompose=true \
     -Dbash-completion=false \
     -Ddocs=false \
     -Dapidocs=false \
     -Dinstall-docs=false \
     -Dstemming=false \
     -Dgir=false \
+    -Dblake3-support=false \
     -Dsystemd=false \
     output
 

@@ -1,0 +1,8 @@
+https://ftp.mozilla.org/pub/firefox/releases/154.0/source/firefox-154.0.source.tar.xz
+files/firefox.desktop
+files/firefox-symbolic.svg
+files/org.mozilla.firefox.metainfo.xml
+patches/fix-gcc-ffmpeg.patch
+patches/fix-musl-redefined-prctl_mm_map.patch
+patches/fix-target-detection.patch
+patches/musl-sandbox.patch

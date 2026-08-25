@@ -2,9 +2,10 @@
 
 export GOPATH="$PWD/go"
 export GO111MODULE=on
-export GOFLAGS="-modcacherw -trimpath"
 
-go build -o go-md2man
+go build \
+    -modcacherw \
+    -trimpath
 ./go-md2man -in=go-md2man.1.md -out=go-md2man.1
 
 mkdir -p "$1/usr/bin"

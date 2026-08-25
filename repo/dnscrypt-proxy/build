@@ -1,0 +1,18 @@
+#!/bin/sh -e
+
+cd dnscrypt-proxy
+
+go build \
+    -ldflags="-s -w" \
+    -mod=vendor
+
+mkdir -p "$1/usr/bin"
+cp dnscrypt-proxy "$1/usr/bin"
+
+mkdir -p "$1/etc/dnscrypt-proxy"
+cp example-dnscrypt-proxy.toml "$1/etc/dnscrypt-proxy/dnscrypt-proxy.toml"
+
+mkdir -p "$1/etc/sv/dnscrypt-proxy"
+cp ../dnscrypt-proxy.run "$1/etc/sv/dnscrypt-proxy/run"
+
+cp ../resolv.conf "$1/etc"

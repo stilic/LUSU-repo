@@ -1,5 +1,9 @@
 #!/bin/sh -e
 
+# Disable documentation.
+sed '/^GTKDOC_LIBS=/,/^endif$/d' doc/libconsolekit/Makefile.am > _
+mv _ doc/libconsolekit/Makefile.am
+
 autoreconf -vif
 
 ./configure \
@@ -14,8 +18,7 @@ autoreconf -vif
     --enable-udev-acl \
     --with-dbus-services=/usr/share/dbus-1/services \
     --with-pam-module-dir=/usr/lib/security \
-    --without-systemdsystemunitdir \
-    --disable-cgroups
+    --without-systemdsystemunitdir
 
 make
 make DESTDIR="$1" install

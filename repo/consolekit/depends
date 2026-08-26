@@ -1,11 +1,12 @@
-dbus
-glib
-zlib
-polkit
-pam
-libudev-zero
-libdrm
+acl
 automake make
+dbus
 gettext make
-libxslt make
+glib
 gobject-introspection make
+libdrm
+libudev-zero
+libxslt make
+pam
+polkit
+zlib

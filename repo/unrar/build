@@ -1,0 +1,10 @@
+#!/bin/sh -e
+
+export LDFLAGS="$LDFLAGS -pthread"
+
+# Use system build flags.
+sed -e '/CXXFLAGS=/d' -e '/LDFLAGS=/d' makefile > _
+mv _ makefile
+
+make
+make DESTDIR="$1/usr" install

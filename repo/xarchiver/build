@@ -1,0 +1,13 @@
+#!/bin/sh -e
+
+touch AUTHORS NEWS
+autoreconf -vif
+
+./configure \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --libexecdir=/usr/lib/xfce4
+
+make
+make DESTDIR="$1" install

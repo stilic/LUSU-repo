@@ -1,10 +1,7 @@
 https://github.com/linux-pam/linux-pam/archive/refs/tags/v1.7.2.tar.gz
-files/base-account.pamd
-files/base-auth.pamd
-files/base-password.pamd
-files/base-session-noninteractive.pamd
-files/base-session.pamd
 files/other.pamd
-files/su.pamd
+files/system-auth.pamd
 files/system-local-login.pamd
 files/system-login.pamd
+files/system-remote-login.pamd
+files/system-services.pamd

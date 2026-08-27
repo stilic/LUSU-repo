@@ -2,7 +2,6 @@
 
 export DESTDIR="$1"
 
-# TODO: add support for manpages (and maybe elogind?)
 meson setup \
     -Dprefix=/usr \
     -Dlogind=disabled \
@@ -19,12 +18,11 @@ meson setup \
 ninja -C output
 ninja -C output install
 
-# Delete a systemd service file.
+# Remove unused systemd stuff.
 rm -rf "$1/usr/lib/systemd"
 
 # Install PAM configuration.
 mkdir -p "$1/etc/pam.d"
-for src in *.pamd; do
-  cp "$src" "$1/etc/pam.d/${src%.pamd}"
+for f in *.pamd; do
+  cp "$f" "$1/etc/pam.d/${f%.pamd}"
 done
-

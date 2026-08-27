@@ -1,6 +1,4 @@
 #!/bin/sh
 
-addgroup -S greeter
-adduser -HSs /usr/bin/nologin -G video greeter 2>/dev/null
-
-chown -R greeter:greeter /etc/greetd/
+addgroup -S greeter 2>/dev/null || true
+adduser -HSs /usr/bin/nologin -G video greeter 2>/dev/null || true

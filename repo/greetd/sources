@@ -1,5 +1,6 @@
 https://git.sr.ht/~kennylevinsen/greetd/archive/0.10.3.tar.gz
-files/greetd.pam
+files/greetd.run
+files/greetd.pamd
 https://static.crates.io/crates/addr2line/addr2line-0.21.0.crate vendor
 https://static.crates.io/crates/adler/adler-1.0.2.crate vendor
 https://static.crates.io/crates/async-trait/async-trait-0.1.80.crate vendor

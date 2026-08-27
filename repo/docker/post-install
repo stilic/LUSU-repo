@@ -1,6 +1,6 @@
 #!/bin/sh -e
 
-grep -q ^docker: /etc/group || addgroup -S docker
+addgroup -S docker || true
 
 cat <<EOF
 NOTE: Add your user to the 'docker' group to be able to run commands

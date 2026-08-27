@@ -72,10 +72,10 @@ mkdir -p "$1/usr/bin"
 cp target/release/greetd target/release/agreety "$1/usr/bin"
 
 mkdir -p "$1/etc/greetd"
-cp config.toml "$1/etc/greetd"
+sed 's/^vt =.*/vt = 7/' config.toml > "$1/etc/greetd/config.toml"
+
+mkdir -p "$1/etc/sv/greetd"
+cp greetd.run "$1/etc/sv/greetd/run"
 
 mkdir -p "$1/etc/pam.d"
-cp greetd.pam "$1/etc/pam.d/greetd"
-
-#mkdir -p "$1/etc/sv/greetd"
-#cp greetd.run "$1/etc/sv/greetd/run"
+cp greetd.pamd "$1/etc/pam.d/greetd"

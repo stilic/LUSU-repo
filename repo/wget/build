@@ -1,0 +1,11 @@
+#!/bin/sh -e
+
+patch -p1 < wget-1.25.0-openssl-4.patch
+
+./configure \
+    --prefix=/usr \
+	--sysconfdir=/etc \
+    --with-ssl=openssl
+
+make
+make DESTDIR="$1" install

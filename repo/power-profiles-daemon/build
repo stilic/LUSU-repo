@@ -15,5 +15,8 @@ ninja -C output install
 
 rm -rf "$1/systemd"
 
+# Required for the daemon to function.
+mkdir -p "$1/var/lib/power-profiles-daemon"
+
 mkdir -p "$1/etc/sv/power-profiles-daemon"
 cp power-profiles-daemon.run "$1/etc/sv/power-profiles-daemon/run"

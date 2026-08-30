@@ -1,3 +1,3 @@
-https://github.com/Cudiph/cwcwm/archive/refs/tags/v0.4.0.tar.gz
+git+https://github.com/Cudiph/cwcwm#e42c81efe468e4cab3de8dddd4da597176a72dcf
 patches/no-wlroots-x11.patch
 patches/no-hyprcursor.patch

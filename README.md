@@ -14,6 +14,14 @@ Each package can contain an additional `update` file with a [Anitya](https://rel
 
 This allows semi-automatic packages updates using our update checker script.
 
+## AI policy
+
+No LLMs for issues (including comments and translations) and pull requests.
+
+English is encouraged, but not required. If you have to, post in your native
+language and rely on others to have their own translation tools of choice to
+interpret your words.
+
 ## Discussion
 
-The current official community space is located on [Libera.Chat](https://libera.chat), over at [`#lusu`](ircs://irc.libera.chat/lusu).
+The official community space is located on [Libera.Chat](https://libera.chat), over at [`#lusu`](ircs://irc.libera.chat/lusu).

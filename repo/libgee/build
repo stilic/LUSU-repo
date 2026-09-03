@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --disable-static
+
+# Prevent libtool from overlinking everything.
+sed 's/ -shared / -Wl,-O1,--as-needed&/g' libtool > _
+mv _ libtool
+
+make
+make DESTDIR="$1" install

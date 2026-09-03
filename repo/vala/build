@@ -1,0 +1,20 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+./configure \
+    --prefix=/usr \
+    --disable-valadoc
+
+# Prevent libtool from overlinking everything.
+sed 's/ -shared / -Wl,-O1,--as-needed&/g' libtool > _
+mv _ libtool
+
+make
+make install
+
+# Remove unnecessary stuff.
+find "$1" -name "*.la" -exec rm -rf {} +
+
+# Directory is not needed.
+rm -rf "$1/usr/share/devhelp"

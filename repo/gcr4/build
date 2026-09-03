@@ -6,7 +6,7 @@ meson setup \
     -Dprefix=/usr \
     -Dpkg_config_path=/usr/lib/pkgconfig \
     -Dintrospection=true \
-    -Dvapi=false \
+    -Dvapi=true \
     -Dgtk4=true \
     -Dgtk_doc=false \
     -Dsystemd=disabled \

@@ -13,3 +13,4 @@ lz4
 meson make
 pango
 pcre2
+vala make

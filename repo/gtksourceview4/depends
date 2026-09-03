@@ -4,3 +4,4 @@ glib
 gobject-introspection
 fribidi
 meson make
+vala make

@@ -5,3 +5,4 @@ p11-kit
 meson make
 pkgconf make
 samurai make
+vala make

@@ -4,8 +4,8 @@ export DESTDIR="$1"
 
 meson setup \
     -Dprefix=/usr \
+    -Dvapi=true \
     -Dglade_catalog=false \
-    -Dvapi=false \
     -Dgtk_doc=false \
     output
 

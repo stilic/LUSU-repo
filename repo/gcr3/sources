@@ -1,4 +1,3 @@
 https://download.gnome.org/sources/gcr/3.41/gcr-3.41.2.tar.xz
 patches/fix-64-bit-time_t-32-bit.patch
-patches/no_vapi.patch
 patches/supress-debug-messages-in-syslog.patch

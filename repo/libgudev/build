@@ -5,9 +5,9 @@ export DESTDIR="$1"
 meson setup \
     -Dprefix=/usr \
     -Dintrospection=enabled \
+    -Dvapi=enabled \
     -Dgtk_doc=false \
     -Dtests=disabled \
-    -Dvapi=disabled \
     output
 
 ninja -C output

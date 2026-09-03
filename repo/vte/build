@@ -8,16 +8,16 @@ meson setup \
     -Dprefix=/usr \
     -Dsysconfdir=/etc \
     -Dmandir=/usr/share/man \
-    -Dapp=false \
-    -Ddocs=false \
-    -Dgir=true \
-    -Dfribidi=false \
-    -Dicu=false \
-    -Dvapi=false \
-    -Dgnutls=true \
-    -D_systemd=false \
     -Dgtk3=true \
     -Dgtk4=true \
+    -Dvapi=true \
+    -Dgir=true \
+    -Dgnutls=true \
+    -Dapp=false \
+    -Ddocs=false \
+    -Dfribidi=false \
+    -Dicu=false \
+    -D_systemd=false \
     output
 
 ninja -C output

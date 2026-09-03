@@ -2,3 +2,4 @@ glib
 libudev-zero
 meson make
 gobject-introspection make
+vala make

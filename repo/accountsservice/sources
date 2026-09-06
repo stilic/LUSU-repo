@@ -1,2 +1,3 @@
-https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/26.27.3/accountsservice-26.27.3.tar.bz2
-patches/no-logind.patch
+git+https://gitlab.freedesktop.org/arrowd/accountsservice#6d4518ba85e329e9450b1c96f648d4f058ec9803
+patches/musl-fgetspent_r.patch
+patches/musl-wtmp.patch

@@ -2,25 +2,18 @@
 
 export DESTDIR="$1"
 
-patch -p1 < no-logind.patch
-
-sed -e "/path_wtmp/s/utx.log/wtmp/" \
-    -e "/assert(.*path_wtmp/d" \
-    meson.build > _
-mv -f _ meson.build
-
-cat > generate-version.sh <<EOF
-#!/bin/sh
-echo '$0'
-EOF
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
 
 meson setup \
     -Dbuildtype=plain \
     -Dprefix=/usr \
     -Dlibdir=lib \
-    -Dlibexecdir=/usr/lib/accountsservice \
+    -Dlibexecdir=/usr/lib \
+    -Dadmin_group=wheel \
     -Dsystemdsystemunitdir=no \
-    -Delogind=false \
+    -Dconsolekit=true \
     -Dintrospection=true \
     -Ddocbook=false \
     -Dgtk_doc=false \
@@ -29,6 +22,3 @@ meson setup \
 
 ninja -C output
 ninja -C output install
-
-mkdir -p "$1/var/lib/AccountsService/users"
-mkdir -p "$1/var/lib/AccountsService/icons"

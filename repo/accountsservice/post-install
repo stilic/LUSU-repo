@@ -1,0 +1,8 @@
+#!/bin/sh
+
+mkdir -p "$1/var/lib/AccountsService/users" "$1/var/lib/AccountsService/icons"
+
+chown root:wheel "$1/var/lib/AccountsService/users" "$1/var/lib/AccountsService/icons"
+
+chmod 700 "$1/var/lib/AccountsService/users"
+chmod 775 "$1/var/lib/AccountsService/icons"

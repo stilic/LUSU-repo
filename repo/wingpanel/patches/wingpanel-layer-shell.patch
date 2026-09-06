@@ -1,0 +1,242 @@
+diff --git a/meson.build b/meson.build
+index 57719c4..67bf82f 100644
+--- a/meson.build
++++ b/meson.build
+@@ -34,20 +34,15 @@ gee_dep = dependency('gee-0.8')
+ granite_dep = dependency('granite-7', version: '>=7.6.0')
+ posix_dep = vala.find_library('posix')
+ wl_client_dep = dependency('wayland-client')
++gtkls_dep = dependency('gtk4-layer-shell-0')
+ 
+-subdir('protocol')
+ subdir('data')
+ subdir('lib')
+ subdir('schemas')
+ subdir('src')
+-subdir('wingpanel-interface')
+ if get_option('example')
+     subdir('sample')
+ endif
+ subdir('po')
+-vapigen = find_program('vapigen', required: false)
+-if vapigen.found()
+-	subdir('vapi')
+-endif
+ 
+ gnome.post_install(glib_compile_schemas: true)
+diff --git a/src/PanelWindow.vala b/src/PanelWindow.vala
+index eab20a6..a5a9278 100644
+--- a/src/PanelWindow.vala
++++ b/src/PanelWindow.vala
+@@ -23,10 +23,7 @@ public class Wingpanel.PanelWindow : Gtk.Window {
+     private Widgets.Panel panel;
+     private int panel_height;
+ 
+-    private Pantheon.Desktop.Shell? desktop_shell;
+-    private Pantheon.Desktop.Panel? desktop_panel;
+ 
+-    private Gtk.CssProvider? style_provider = null;
+ 
+     public PanelWindow (Gtk.Application application) {
+         Object (
+@@ -36,7 +33,7 @@ public class Wingpanel.PanelWindow : Gtk.Window {
+             vexpand: false
+         );
+ 
+-        popover_manager = new Services.PopoverManager ();
++        popover_manager = new Services.PopoverManager (this);
+ 
+         panel = new Widgets.Panel (popover_manager);
+         panel.realize.connect (on_realize);
+@@ -55,29 +52,21 @@ public class Wingpanel.PanelWindow : Gtk.Window {
+         child = panel;
+         remove_css_class (Granite.STYLE_CLASS_BACKGROUND);
+ 
+-        popover_manager.notify["indicator-open"].connect (() => {
+-            if (!popover_manager.indicator_open) {
+-                Services.BackgroundManager.get_default ().restore_window ();
+-                return;
+-            } else {
+-                Services.BackgroundManager.get_default ().remember_window ();
+-            }
+-        });
++        GtkLayerShell.init_for_window(this);
++        GtkLayerShell.set_layer (this, GtkLayerShell.Layer.TOP);
++        GtkLayerShell.auto_exclusive_zone_enable(this);
++        GtkLayerShell.set_anchor(this, GtkLayerShell.Edge.TOP, true);
++        GtkLayerShell.set_anchor(this, GtkLayerShell.Edge.LEFT, true);
++        GtkLayerShell.set_anchor(this, GtkLayerShell.Edge.RIGHT, true);
+ 
+         notify["scale-factor"].connect (update_panel_dimensions);
+     }
+ 
+-    construct {
+-        Services.BackgroundManager.get_default ().background_state_changed.connect (update_background);
+-    }
+ 
+     private void on_realize () {
+         ((Gdk.Toplevel) get_surface ()).compute_size.connect (on_compute_size);
+ 
+         update_panel_dimensions ();
+-        Services.BackgroundManager.initialize (panel_height);
+-
+-        init_wl ();
+     }
+ 
+     private void on_compute_size (Gdk.ToplevelSize top_level_size) {
+@@ -106,94 +95,4 @@ public class Wingpanel.PanelWindow : Gtk.Window {
+         popover_manager.toggle_popover_visible (name);
+     }
+ 
+-    public void registry_handle_global (Wl.Registry wl_registry, uint32 name, string @interface, uint32 version) {
+-        if (@interface == "io_elementary_pantheon_shell_v1") {
+-            desktop_shell = wl_registry.bind<Pantheon.Desktop.Shell> (name, ref Pantheon.Desktop.Shell.iface, uint32.min (version, 1));
+-            unowned var window = get_surface ();
+-            if (window is Gdk.Wayland.Surface) {
+-                unowned var wl_surface = ((Gdk.Wayland.Surface) window).get_wl_surface ();
+-                desktop_panel = desktop_shell.get_panel (wl_surface);
+-                desktop_panel.set_anchor (TOP);
+-                desktop_panel.set_hide_mode (NEVER);
+-
+-                Idle.add_once (update_panel_dimensions); // Update again since we now can be 100% sure that we are on the primary monitor
+-            }
+-        }
+-    }
+-
+-    private static Wl.RegistryListener registry_listener;
+-    private void init_wl () {
+-        registry_listener.global = registry_handle_global;
+-        unowned var display = Gdk.Display.get_default ();
+-        unowned var wl_display = ((Gdk.Wayland.Display) display).get_wl_display ();
+-        var wl_registry = wl_display.get_registry ();
+-        wl_registry.add_listener (
+-            registry_listener,
+-            this
+-        );
+-
+-        if (wl_display.roundtrip () < 0) {
+-            return;
+-        }
+-    }
+-
+-    private void update_background (Services.BackgroundState state, uint animation_duration) {
+-        if (style_provider == null) {
+-            style_provider = new Gtk.CssProvider ();
+-            Gtk.StyleContext.add_provider_for_display (
+-                Gdk.Display.get_default (),
+-                style_provider,
+-                Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+-            );
+-        }
+-
+-        string css = """
+-            panel {
+-                transition: all %ums cubic-bezier(0.4, 0, 0.2, 1);
+-            }
+-        """.printf (animation_duration);
+-
+-        style_provider.load_from_string (css);
+-
+-        switch (state) {
+-            case Services.BackgroundState.DARK :
+-                panel.css_classes = {"color-light"};
+-                break;
+-            case Services.BackgroundState.LIGHT:
+-                panel.css_classes = {"color-dark"};
+-                break;
+-            case Services.BackgroundState.MAXIMIZED:
+-                panel.css_classes = {"maximized"};
+-                break;
+-            case Services.BackgroundState.TRANSLUCENT_DARK:
+-                panel.css_classes = {
+-                    "color-light",
+-                    "translucent"
+-                };
+-                break;
+-            case Services.BackgroundState.TRANSLUCENT_LIGHT:
+-                panel.css_classes = {
+-                    "color-dark",
+-                    "translucent"
+-                };
+-                break;
+-        }
+-
+-
+-        if (desktop_panel == null) {
+-            return;
+-        }
+-
+-        switch (state) {
+-            case Services.BackgroundState.DARK :
+-            case Services.BackgroundState.LIGHT:
+-            case Services.BackgroundState.MAXIMIZED:
+-                desktop_panel.remove_blur ();
+-                break;
+-            case Services.BackgroundState.TRANSLUCENT_DARK:
+-            case Services.BackgroundState.TRANSLUCENT_LIGHT:
+-                desktop_panel.add_blur (0, 0, 0, 4, 0);
+-                break;
+-        }
+-    }
+ }
+diff --git a/src/Services/PopoverManager.vala b/src/Services/PopoverManager.vala
+index 75bb826..9a6ce12 100644
+--- a/src/Services/PopoverManager.vala
++++ b/src/Services/PopoverManager.vala
+@@ -20,6 +20,7 @@
+ public class Wingpanel.Services.PopoverManager : Object {
+     public bool indicator_open { get; private set; default = false; }
+ 
++    private unowned Wingpanel.PanelWindow? owner;
+     private Gee.HashMap<string, Wingpanel.Widgets.IndicatorEntry> registered_indicators;
+     private Gtk.Popover popover;
+     private Wingpanel.Widgets.IndicatorEntry? _current_indicator = null;
+@@ -54,17 +55,21 @@ public class Wingpanel.Services.PopoverManager : Object {
+                 popover.child = _current_indicator.indicator_widget;
+                 update_has_tooltip (_current_indicator.display_widget, false);
+                 popover.set_parent (_current_indicator);
++                GtkLayerShell.set_keyboard_mode (owner, GtkLayerShell.KeyboardMode.ON_DEMAND);
+                 popover.popup ();
++                _current_indicator.indicator_widget.grab_focus ();
+                 _current_indicator.base_indicator.opened ();
+             } else {
+                 update_has_tooltip (((Wingpanel.Widgets.IndicatorEntry)popover.parent).display_widget);
++                GtkLayerShell.set_keyboard_mode (owner, GtkLayerShell.KeyboardMode.NONE);
+                 popover.popdown ();
+             }
+         }
+     }
+ 
+-    public PopoverManager () {
++    public PopoverManager (Wingpanel.PanelWindow? owner) {
+         registered_indicators = new Gee.HashMap<string, Wingpanel.Widgets.IndicatorEntry> ();
++        this.owner = owner;
+ 
+         popover = new Gtk.Popover () {
+             position = BOTTOM
+diff --git a/src/Widgets/Panel.vala b/src/Widgets/Panel.vala
+index 7629d36..1ecfa55 100644
+--- a/src/Widgets/Panel.vala
++++ b/src/Widgets/Panel.vala
+@@ -104,8 +104,6 @@ public class Wingpanel.Widgets.Panel : Granite.Bin {
+     private void begin_drag (double x, double y) {
+         popover_manager.close ();
+ 
+-        var background_manager = Services.BackgroundManager.get_default ();
+-        background_manager.begin_grab_focused_window ((int) x, (int) y);
+     }
+ 
+     public void cycle (bool forward) {
+diff --git a/src/meson.build b/src/meson.build
+index f873330..58e25af 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -18,7 +18,7 @@ wingpanel_deps = [
+     gdk_wl_dep,
+     posix_dep,
+     wl_client_dep,
+-    pantheon_desktop_shell_dep
++    gtkls_dep
+ ]
+ 
+ executable(meson.project_name(),

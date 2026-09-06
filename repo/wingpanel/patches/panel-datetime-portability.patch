@@ -1,0 +1,51 @@
+diff --git a/src/Widgets/calendar/CalendarModel.vala b/src/Widgets/calendar/CalendarModel.vala
+index 9301281a..f50ae784 100644
+--- a/src/Widgets/calendar/CalendarModel.vala
++++ b/src/Widgets/calendar/CalendarModel.vala
+@@ -74,7 +74,45 @@ namespace DateTime.Widgets {
+             source_components = new HashTable<E.Source, Gee.TreeMultiMap<string, ECal.Component> > (Util.source_hash_func, Util.source_equal_func);
+             source_view = new HashTable<string, ECal.ClientView> (str_hash, str_equal);
+ 
+-            int week_start = Posix.NLTime.FIRST_WEEKDAY.to_string ().data[0];
++            int week_start = 1; // Monday by default
++            unowned string[] locales = Intl.get_language_names_with_category ("LC_TIME");
++            foreach (unowned string locale in locales) {
++                if (locale == "C" || locale == "POSIX") {
++                    continue;
++                }
++
++                int underscore = locale.index_of ("_");
++                if (underscore < 0) {
++                    continue;
++                }
++
++                string territory = locale.substring (underscore + 1);
++
++                int dot = territory.index_of (".");
++                if (dot >= 0) {
++                    territory = territory.substring (0, dot);
++                }
++
++                int at = territory.index_of ("@");
++                if (at >= 0) {
++                    territory = territory.substring (0, at);
++                }
++
++                switch (territory) {
++                    case "US":
++                    case "CA":
++                    case "AU":
++                    case "NZ":
++                    case "PH":
++                    case "JP":
++                    case "TW":
++                    case "HK":
++                        week_start = 0;
++                        break;
++                }
++
++                break;
++            }
+             if (week_start >= 1 && week_start <= 7) {
+                 week_starts_on = (GLib.DateWeekday) (week_start - 1);
+             }

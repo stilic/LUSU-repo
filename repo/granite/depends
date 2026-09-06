@@ -1,10 +1,9 @@
-cairo
-gdk-pixbuf
+gettext make
 glib
 gobject-introspection make
-gtk+3
+gtk+4
 libgee
-meson                 make
+meson make
 pango
-samurai               make
-vala                  make
+sassc make
+vala make

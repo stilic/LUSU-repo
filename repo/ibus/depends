@@ -1,0 +1,9 @@
+cldr-emoji-annotation make
+dbus
+file make
+gettext make
+glib
+gtk+3 make
+iso-codes
+unicode-character-database make
+vala make

@@ -1,0 +1,18 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dcron=false \
+    -Dgstreamer_plugin=false \
+    -Dman_pages=false \
+    -Dgtk_doc=false \
+    -Dgtk_module=false \
+    -Dsystemd=false \
+    -Dbash_completion=false \
+    -Dbash_command_not_found=false \
+    output
+
+ninja -C output
+ninja -C output install

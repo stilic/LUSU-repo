@@ -1,0 +1,21 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export PKG_CONFIG_PATH="$DESTDIR/usr/lib/pkgconfig:$DESTDIR/usr/share/pkgconfig:$PKG_CONFIG_PATH"
+
+mk() {
+    meson setup output \
+        -Dprefix=/usr \
+        "$@"
+
+    ninja -C output
+    ninja -C output install
+}
+
+cd gweather-locations
+mk
+cd ..
+
+mk \
+    -Dgtk_doc=false \
+	-Denable_vala=true

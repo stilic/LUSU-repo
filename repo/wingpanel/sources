@@ -1,0 +1,11 @@
+git+https://github.com/stilic/wingpanel
+git+https://github.com/stilic/settings-daemon#84e15a527f6ffff41edb320a51630ec97a2001dc settings-daemon
+git+https://github.com/elementary/bluetooth-daemon#50e94329792a4be23d118d3c2289c3ffeb3ff9fa bluetooth-daemon
+git+https://github.com/elementary/notifications#eb053af2fb70aadfd2c21e5b668baa7fa3ec6884 panel-notifications-daemon
+git+https://github.com/elementary/panel-bluetooth#80489e6b555b5854996a27b8b02dddfdddb4c83c panel-bluetooth
+git+https://github.com/stilic/panel-datetime#fff99205aecd2ceb33dda443aeb83b6951f35774 panel-datetime
+git+https://github.com/elementary/panel-keyboard#a1c6bed89e9e7f5a94b4a0d877e42eb512871b1f panel-keyboard
+git+https://github.com/elementary/panel-network#82cdad09cd8f19adbe0097f8c4de8b4bd8f6b4cd panel-network
+git+https://github.com/elementary/panel-notifications#aa1563276e7bbb857c6b3359def5c788cb1734a8 panel-notifications
+git+https://github.com/elementary/panel-power#f8baf7a1d35d1a18a271dd752acbcbf23657ae8a panel-power
+git+https://github.com/elementary/panel-sound#e6e33d9c68d3268ee8507ecfe5c2935872f736a4 panel-sound

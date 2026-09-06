@@ -1,0 +1,25 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Ddocs=disabled \
+    -Dbluez=disabled \
+    -Dgnutls=disabled \
+    -Dintrospection=enabled \
+    -Dlogind=disabled \
+    -Dpassim=disabled \
+    -Dplugin_modem_manager=disabled \
+    -Dpolkit=enabled \
+    -Dreadline=disabled \
+    -Dsupported_build=enabled \
+    -Dsystemd=disabled \
+    -Dtests=false \
+    -Dumockdev_tests=disabled \
+    -Dvalgrind=disabled \
+    -Dhsi=enabled \
+    output
+
+ninja -C output
+ninja -C output install

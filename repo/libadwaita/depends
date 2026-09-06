@@ -1,0 +1,10 @@
+appstream
+fribidi
+glib
+gobject-introspection make
+graphene
+gtk+4
+meson make
+pango
+sassc make
+vala make

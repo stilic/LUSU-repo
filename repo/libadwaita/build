@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Dvapi=true \
+    -Dtests=false \
+    -Dexamples=false \
+    -Dintrospection=enabled \
+    build
+
+ninja -C build
+ninja -C build install

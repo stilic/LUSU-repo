@@ -1,0 +1,25 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --libexecdir=/usr/lib/ibus \
+    --sysconfdir=/etc \
+    --with-ucd-dir=/usr/share/unicode/ \
+    --disable-tests \
+    --disable-gtk2 \
+    --disable-xim \
+    --disable-python2 \
+    --disable-setup \
+    --disable-dconf \
+    --disable-memconf \
+    --disable-ui \
+    --disable-gtk-doc \
+    --disable-appindicator \
+    --disable-schemas-compile \
+    --disable-systemd-services \
+    --enable-emoji-dict \
+    --enable-wayland \
+    --enable-vala
+
+make
+make DESTDIR="$1" install

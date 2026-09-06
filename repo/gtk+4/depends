@@ -5,6 +5,14 @@ fribidi
 gdk-pixbuf
 glib
 graphene
+libX11
+libXcursor
+libXdamage
+libXext
+libXfixes
+libXi
+libXinerama
+libXrandr
 libepoxy
 libjpeg-turbo
 libpng

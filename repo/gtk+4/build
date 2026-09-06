@@ -13,7 +13,7 @@ meson setup \
     -Dprefix=/usr \
     -Ddocumentation=false \
     -Dwayland-backend=true \
-    -Dx11-backend=false \
+    -Dx11-backend=true \
     -Dwin32-backend=false \
     -Dintrospection=enabled \
     -Dmedia-gstreamer=disabled \

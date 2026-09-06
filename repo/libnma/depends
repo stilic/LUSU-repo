@@ -1,6 +1,10 @@
-meson make
+cairo
+gcr4
+glib
+gobject-introspection make
 gtk+3
+gtk+4
+iso-codes make
+meson make
 networkmanager
 vala make
-gobject-introspection make
-gcr4 make

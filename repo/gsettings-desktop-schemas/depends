@@ -1,2 +1,2 @@
+gobject-introspection make
 meson make
-samurai make

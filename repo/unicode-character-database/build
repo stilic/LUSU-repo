@@ -1,0 +1,16 @@
+#!/bin/sh -e
+
+for f in UCD Unihan; do
+    install -Dm644 "$f.zip" "$1/usr/share/unicode/$f.zip"
+    unzip "$f.zip" -d "$1/usr/share/unicode"
+done
+
+for f in sequences test zwj-sequences; do
+    install -Dm644 "emoji-$f.txt" "$1/usr/share/unicode/emoji/emoji-$f.txt"
+done
+
+# A bunch of compatibility symlinks.
+ln -s . "$1/usr/share/unicode/ucd"
+for d in unicode-character-database unicode-data unidata; do
+    ln -s unicode "$1/usr/share/$d"
+done

@@ -1,0 +1,6 @@
+glib
+gobject-introspection make
+json-glib
+libsoup3
+meson make
+vala make

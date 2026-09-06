@@ -6,7 +6,7 @@ meson setup \
     -Dprefix=/usr \
     -Dsysconfdir=/etc \
     -Dbuildtype=release \
-    -Dintrospection=false \
+    -Dintrospection=true \
     output
 
 ninja -C output

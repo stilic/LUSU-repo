@@ -1,0 +1,7 @@
+glib
+gobject-introspection make
+gtk+4
+meson make
+vala make
+wayland
+wayland-protocols make

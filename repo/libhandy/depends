@@ -1,0 +1,10 @@
+at-spi2-core
+cairo
+fribidi
+gdk-pixbuf
+glib
+gobject-introspection make
+gtk+3
+meson make
+pango
+samurai make

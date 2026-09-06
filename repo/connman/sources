@@ -1,7 +1,0 @@
-https://www.kernel.org/pub/linux/network/connman/connman-2.0.tar.xz
-files/connman-vpnd.run
-files/connmand.run
-files/main.conf
-patches/dbus-rules.patch
-patches/implicit.patch
-patches/libresolv.patch

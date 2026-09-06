@@ -1,0 +1,15 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+cmake -B build \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DLIBICAL_GOBJECT_INTROSPECTION=true \
+    -DLIBICAL_GLIB_BUILD_DOCS=false \
+    -DLIBICAL_JAVA_BINDINGS=false \
+    -DICAL_GLIB_VAPI=true \
+
+cmake --build   build
+cmake --install build

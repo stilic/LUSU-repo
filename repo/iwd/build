@@ -5,8 +5,7 @@
     --libexecdir=/usr/bin \
     --localstatedir=/var \
     --disable-systemd-service \
-    --disable-tools \
-    --enable-wired
+    --disable-tools
 
 make
 make DESTDIR="$1" install

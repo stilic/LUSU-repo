@@ -1,0 +1,24 @@
+bash          make
+curl
+dbus
+docbook-xsl make
+glib
+gobject-introspection make
+iptables
+iwd
+jansson       make
+libgudev
+libndp
+libpsl
+libudev-zero
+linux-headers make
+meson make
+nspr
+nss
+perl          make
+pkgconf       make
+polkit
+readline
+samurai make
+util-linux
+vala make

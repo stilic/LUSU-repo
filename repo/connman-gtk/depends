@@ -1,6 +1,0 @@
-gettext-tools make
-glib
-gtk+3
-libayatana-appindicator
-meson make
-pkgconf make

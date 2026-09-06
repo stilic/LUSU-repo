@@ -1,0 +1,6 @@
+glib
+libsndfile
+libxcb
+m4      make
+meson   make
+pkgconf make

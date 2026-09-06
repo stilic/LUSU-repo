@@ -1,8 +1,0 @@
-dbus
-glib
-gnutls
-iptables
-iwd
-libmnl
-openconnect
-readline

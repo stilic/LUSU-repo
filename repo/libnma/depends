@@ -1,0 +1,6 @@
+meson make
+gtk+3
+networkmanager
+vala make
+gobject-introspection make
+gcr4 make

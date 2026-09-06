@@ -1,3 +1,4 @@
 glib
 gtk+3
 wayland
+gobject-introspection make

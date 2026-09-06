@@ -1,0 +1,6 @@
+cmake make
+glib
+gobject-introspection make
+icu
+libxml2
+vala make

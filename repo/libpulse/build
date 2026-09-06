@@ -1,0 +1,28 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+sed "/^subdir('po')/d" meson.build > _
+mv _ meson.build
+
+sed "/^subdir('vala')/d" meson.build > _
+mv _ meson.build
+
+export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
+
+meson setup \
+    -Dprefix=/usr \
+    -Ddaemon=false \
+    -Dclient=true \
+    -Ddoxygen=false \
+    -Dman=false \
+    -Dtests=false \
+    -Dbashcompletiondir=no \
+    -Dzshcompletiondir=no \
+    -Dalsa=enabled \
+    -Ddbus=disabled \
+    -Dsystemd=disabled \
+    output
+
+ninja -C output
+ninja -C output install

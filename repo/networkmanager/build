@@ -1,0 +1,38 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export XML_CATALOG_FILES=/etc/xml/catalog
+
+meson setup \
+    -Dprefix=/usr \
+    -Dbuildtype=release \
+    -Dsystemdsystemunitdir=no \
+    -Dsystemdsystemgeneratordir=no \
+    -Dsystemd_journal=false \
+    -Dsession_tracking_consolekit=true \
+    -Dsession_tracking=no \
+    -Dsuspend_resume=consolekit \
+    -Dpolkit_noauth_group=wheel \
+    -Dintrospection=true \
+    -Dmodem_manager=false \
+    -Dlibaudit=no \
+    -Dselinux=false \
+    -Dnmtui=false \
+    -Dqt=false \
+    -Dtests=no \
+    -Ddocs=false \
+    -Dmore_asserts=no \
+    -Dmore_logging=false \
+    -Dvapi=true \
+    -Dppp=false \
+    -Diwd=true \
+    -Ddhcpcd=false \
+    -Dresolvconf=false \
+    -Dclat=false \
+    output
+
+ninja -C output
+ninja -C output install
+
+install -Dm755 networkmanager.run  "$1/etc/sv/networkmanager/run"
+install -Dm644 networkmanager.conf "$1/etc/NetworkManager/NetworkManager.conf"

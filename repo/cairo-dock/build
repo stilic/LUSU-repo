@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export CFLAGS="$CFLAGS -D_BSD_SOURCE"
+export CXXFLAGS="$CXXFLAGS -D_BSD_SOURCE"
+
+cmake -B build \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -Denable-desktop-manager=True \
+	-Denable-systemd-service=False
+
+cmake --build   build
+cmake --install build

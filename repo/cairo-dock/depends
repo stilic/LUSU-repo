@@ -1,0 +1,6 @@
+cmake make
+dbus
+dbus-glib
+extra-cmake-modules make
+glu
+wayland-protocols make

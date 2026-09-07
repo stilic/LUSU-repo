@@ -15,7 +15,6 @@ mk() {
     ninja -C output install
 }
 
-patch -p1 < wingpanel-layer-shell.patch
 mk
 
 cd panel-datetime

@@ -1,4 +1,4 @@
-git+https://github.com/elementary/wingpanel#8bc5eeb8f97c436494f744211046992d83a5e0b4
+git+https://github.com/stilic/wingpanel#a6c3bc402fbaabda824587455e8a00939e59a4d2
 git+https://github.com/elementary/settings-daemon#ccb3ec6e978985a945aa8a255809a7735e0e59fe settings-daemon
 git+https://github.com/elementary/bluetooth-daemon#50e94329792a4be23d118d3c2289c3ffeb3ff9fa bluetooth-daemon
 git+https://github.com/elementary/applications-menu#6729fcd2f8efa8688742221fb2fe9350d52ee946 applications-menu
@@ -13,6 +13,5 @@ git+https://github.com/elementary/panel-keyboard#f0403d0e9d278f873d704af3ce4d608
 git+https://github.com/elementary/panel-network#6b1ba43c17033bb73bc6dd03e4fe57a2ca54b2bd panel-network
 git+https://github.com/elementary/panel-power#f8baf7a1d35d1a18a271dd752acbcbf23657ae8a panel-power
 git+https://github.com/stilic/panel-sound#2cfa8455706111718714d8daedcac0370a9076f9 panel-sound
-patches/wingpanel-layer-shell.patch
 patches/settings-daemon-portability.patch
 patches/panel-datetime-portability.patch

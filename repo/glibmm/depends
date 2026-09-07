@@ -1,0 +1,5 @@
+glib
+libsigc++
+meson make
+mm-common make
+perl

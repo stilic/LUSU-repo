@@ -1,0 +1,12 @@
+cairo
+cairomm
+gdk-pixbuf
+glib
+glibmm
+graphene
+gtk+4
+libsigc++
+meson make
+mm-common make
+pangomm
+vulkan-loader

@@ -1,0 +1,7 @@
+glib
+glibmm
+gtk+4
+gtk+4-layer-shell
+gtkmm4
+libsigc++
+pkgconf make

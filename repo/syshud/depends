@@ -1,0 +1,16 @@
+cairo
+cairomm
+freetype-harfbuzz
+gdk-pixbuf
+glib
+glibmm
+graphene
+gtk+4
+gtk+4-layer-shell
+gtkmm4
+libevdev
+libsigc++
+pango
+pangomm
+pipewire
+pkgconf make

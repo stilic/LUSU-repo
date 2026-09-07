@@ -1,0 +1,10 @@
+gdk-pixbuf
+glib
+granite
+gst-plugins-base
+gstreamer
+gtk+4
+intltool make
+libadwaita
+meson make
+vala make

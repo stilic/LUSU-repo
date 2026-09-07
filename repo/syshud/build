@@ -1,6 +1,4 @@
 #!/bin/sh -e
 
-patch -p1 < add-missing-headers.patch
-
 make
 make PREFIX=/usr DESTDIR="$1" install

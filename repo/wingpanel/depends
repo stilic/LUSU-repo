@@ -24,11 +24,14 @@ libical
 libnma
 libnotify
 libpulse
+librsvg make
 libudev-zero
 libxml2
 meson make
 networkmanager
 packagekit
 polkit
+sassc make
 vala make
 wayland
+xcursorgen make

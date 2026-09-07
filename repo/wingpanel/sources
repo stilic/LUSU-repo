@@ -2,6 +2,8 @@ git+https://github.com/elementary/wingpanel#8bc5eeb8f97c436494f744211046992d83a5
 git+https://github.com/elementary/settings-daemon#ccb3ec6e978985a945aa8a255809a7735e0e59fe settings-daemon
 git+https://github.com/elementary/bluetooth-daemon#50e94329792a4be23d118d3c2289c3ffeb3ff9fa bluetooth-daemon
 git+https://github.com/elementary/applications-menu#6729fcd2f8efa8688742221fb2fe9350d52ee946 applications-menu
+https://github.com/elementary/stylesheet/archive/refs/tags/8.2.2.tar.gz panel-stylesheet
+https://github.com/elementary/icons/archive/refs/tags/9.0.0.tar.gz panel-icons
 https://github.com/elementary/settings/archive/refs/tags/8.0.3.tar.gz panel-settings
 git+https://github.com/elementary/notifications#eb053af2fb70aadfd2c21e5b668baa7fa3ec6884 panel-notifications-daemon
 git+https://github.com/elementary/panel-notifications#10cd1d54415bf9320a5b277a029fd0f77c9c171f panel-notifications

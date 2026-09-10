@@ -1,4 +1,4 @@
-git+https://github.com/stilic/wingpanel#a6c3bc402fbaabda824587455e8a00939e59a4d2
+git+https://github.com/stilic/wingpanel#67bac412c9ebc9302a08a3dc2ded1633e980bc2d
 git+https://github.com/elementary/settings-daemon#ccb3ec6e978985a945aa8a255809a7735e0e59fe settings-daemon
 git+https://github.com/elementary/bluetooth-daemon#50e94329792a4be23d118d3c2289c3ffeb3ff9fa bluetooth-daemon
 git+https://github.com/elementary/applications-menu#6729fcd2f8efa8688742221fb2fe9350d52ee946 applications-menu

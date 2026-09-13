@@ -1,9 +1,8 @@
+ayatana-indicator-application
 glib
 granite
 gtk+4
 libgee
 meson make
-wingpanel
-ayatana-indicator-application
 vala make
 wingpanel

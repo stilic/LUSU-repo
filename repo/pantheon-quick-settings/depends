@@ -1,0 +1,10 @@
+accountsservice
+glib
+granite
+gtk+4
+libadwaita
+meson make
+packagekit
+vala make
+wayland
+wingpanel

@@ -1,17 +1,17 @@
-git+https://github.com/stilic/wingpanel#67bac412c9ebc9302a08a3dc2ded1633e980bc2d
-git+https://github.com/elementary/settings-daemon#ccb3ec6e978985a945aa8a255809a7735e0e59fe settings-daemon
-git+https://github.com/elementary/bluetooth-daemon#50e94329792a4be23d118d3c2289c3ffeb3ff9fa bluetooth-daemon
-git+https://github.com/elementary/applications-menu#6729fcd2f8efa8688742221fb2fe9350d52ee946 applications-menu
+git+https://github.com/stilic/wingpanel
+git+https://github.com/elementary/settings-daemon#2f83d4372bbf11fca2a75145bfafea5d6de19178 settings-daemon
+git+https://github.com/elementary/bluetooth-daemon#23f64077797a81050e2fe96f3e831ae8db194fe0 bluetooth-daemon
+git+https://github.com/elementary/applications-menu#3cc5c1de02dcf19ea30073a5dd50ea63e3fb8586 applications-menu
 https://github.com/elementary/stylesheet/archive/refs/tags/8.2.2.tar.gz panel-stylesheet
 https://github.com/elementary/icons/archive/refs/tags/9.0.0.tar.gz panel-icons
 https://github.com/elementary/settings/archive/refs/tags/8.0.3.tar.gz panel-settings
-git+https://github.com/stilic/notifications#bcb6e5af8c709be49d8f3fe2594656265a62cd87 panel-notifications-daemon
-git+https://github.com/elementary/panel-notifications#10cd1d54415bf9320a5b277a029fd0f77c9c171f panel-notifications
-git+https://github.com/elementary/panel-bluetooth#cccfecd0ebc24b1d1ed4e9f8ee2aa85765de5910 panel-bluetooth
-git+https://github.com/elementary/panel-datetime#182a225c1bc632bd4c85e82471dd61879f58cfc1 panel-datetime
-git+https://github.com/elementary/panel-keyboard#f0403d0e9d278f873d704af3ce4d608044d4cca2 panel-keyboard
-git+https://github.com/elementary/panel-network#6b1ba43c17033bb73bc6dd03e4fe57a2ca54b2bd panel-network
-git+https://github.com/elementary/panel-power#f8baf7a1d35d1a18a271dd752acbcbf23657ae8a panel-power
-git+https://github.com/stilic/panel-sound#2cfa8455706111718714d8daedcac0370a9076f9 panel-sound
+git+https://github.com/stilic/notifications#a59fea9811ff87592473c42832c24d43e9d33dd8 panel-notifications-daemon
+git+https://github.com/elementary/panel-notifications#486eaead03826d066cea6409f1f57e98508d66c7 panel-notifications
+git+https://github.com/elementary/panel-bluetooth#e0fe999433f4ccc1a9133016a84155683703dd1f panel-bluetooth
+git+https://github.com/elementary/panel-datetime#d0b3a703a7efbb5b3040d7be1ccb616eeb919c54 panel-datetime
+git+https://github.com/elementary/panel-keyboard#10dd7c4f1b3b1439bf7c6bdbacb29533943ccdf6 panel-keyboard
+git+https://github.com/elementary/panel-network#8685ec8e55a45e48da0c12931a353cd440d11664 panel-network
+git+https://github.com/elementary/panel-power#e05723d8cba82b596a5efc259b4e0d15ad9a2bc4 panel-power
+git+https://github.com/elementary/panel-sound#8b7991c9156ac8127d27559506baea8e6fb72e5b panel-sound
 patches/settings-daemon-portability.patch
 patches/panel-datetime-portability.patch

@@ -3,6 +3,8 @@
 export DESTDIR="$1"
 export ZIG_GLOBAL_CACHE_DIR="$PWD"
 
+patch -p1 < zig-wlroots-git.patch
+
 zig build \
     -Doptimize=ReleaseSafe \
     -Dpie \

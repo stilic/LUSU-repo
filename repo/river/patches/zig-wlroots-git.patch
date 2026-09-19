@@ -1,0 +1,15 @@
+diff --git a/build.zig.zon b/build.zig.zon
+index 0ebab15..44edadf 100644
+--- a/build.zig.zon
++++ b/build.zig.zon
+@@ -20,8 +20,8 @@
+             .hash = "wayland-0.6.0-lQa1kqz8AQADQmdNJsNhLoNHcnEGEUjrOaPV-dtEnEmX",
+         },
+         .wlroots = .{
+-            .url = "https://codeberg.org/ifreund/zig-wlroots/archive/v0.20.1.tar.gz",
+-            .hash = "wlroots-0.20.1-jmOlcqNVBAB3uB5oqBTzpRlwu-FmMyyZMVAWCe5kmcSt",
++            .url = "git+https://codeberg.org/lhp/zig-wlroots?ref=fix-foreign-toplevel#aa0171e9b139e2d9233824de24c374eeef3e6d58",
++            .hash = "wlroots-0.20.2-dev-jmOlcpVuBACF5WvlsjLsPjVBQLRqs75KyT3lsJ32WwD2",
+         },
+         .xkbcommon = .{
+             .url = "https://codeberg.org/ifreund/zig-xkbcommon/archive/v0.4.0.tar.gz",

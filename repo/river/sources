@@ -1,1 +1,2 @@
-git+https://codeberg.org/stilic/river#383bcbecf892afe67f2c5e554a120829fabc630b
+git+https://codeberg.org/lhp/river#fa4ba94b88e36017093d2aeab1af96b6e5b430f3
+patches/zig-wlroots-git.patch

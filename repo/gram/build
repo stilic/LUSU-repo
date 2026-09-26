@@ -1,7 +1,7 @@
 #!/bin/sh -e
 
 export CARGO_HOME="$PWD"
-export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$PWD=. -Clink-arg=-fuse-ld=mold"
+export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$PWD=."
 
 export LIBSSH2_SYS_USE_PKG_CONFIG=1
 export OPENSSL_NO_VENDOR=1

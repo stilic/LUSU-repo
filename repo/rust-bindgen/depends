@@ -1,2 +1,3 @@
-rust make
 clang
+jq make
+rust make

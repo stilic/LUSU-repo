@@ -1,9 +1,9 @@
-pam
 dconf
+docbook-xsl make
 gcr3
 glib
-libgcrypt
 libcap
-docbook-xsl make
+libgcrypt
 meson make
 p11-kit make
+pam

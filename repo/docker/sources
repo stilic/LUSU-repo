@@ -1,7 +1,0 @@
-https://github.com/docker/cli/archive/v29.7.2.tar.gz cli
-https://github.com/moby/moby/archive/refs/tags/docker-v29.7.2.tar.gz moby
-https://github.com/krallin/tini/archive/de40ad007797e0dcd8b7126f27bb87401d224240.tar.gz tini
-files/run
-files/rc.boot
-patches/tini-basename.patch
-patches/tini-cmake-version.patch

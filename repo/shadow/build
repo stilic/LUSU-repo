@@ -1,6 +1,7 @@
 #!/bin/sh -e
 
 export XML_CATALOG_FILES=/etc/xml/catalog
+export CFLAGS="-Wno-int-conversion $CFLAGS"
 
 patch -p1 < arch-patchset.patch
 

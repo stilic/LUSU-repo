@@ -1,2 +1,5 @@
-rust make
+curl
 jq make
+openssl
+rust make
+zlib

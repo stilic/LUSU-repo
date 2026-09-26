@@ -1,4 +1,4 @@
-glib
 dbus make
+glib
 meson make
 vala make

@@ -1,6 +1,6 @@
 glib
-libudev-zero
-libgudev
-polkit
-meson make
 gobject-introspection make
+libgudev
+libudev-zero
+meson make
+polkit

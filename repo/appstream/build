@@ -5,6 +5,8 @@ export XML_CATALOG_FILES=/etc/xml/catalog
 
 cd "AppStream-$2"
 
+patch -p1 < ../compose-fontconfig.patch
+
 meson setup \
     -Dprefix=/usr \
     -Dlibexecdir=/usr/lib \
@@ -15,7 +17,6 @@ meson setup \
     -Dinstall-docs=false \
     -Dstemming=false \
     -Dgir=false \
-    -Dblake3-support=false \
     -Dsystemd=false \
     output
 

@@ -1,7 +1,13 @@
 TODO:
 
-- automatically generate icon and xdg cache post-install
+- automatically generate icon and xdg cache with a kiss hook
 - enable PIC everywhere to ensure nothing breaks
 - enable release builds everywhere
-- investigate broken readline support for connmanctl
 - figure out how to remove the need for the XML_CATALOG_FILES environment variable
+- fix python-setuptools-scm/python-vcs-versioning build
+
+UPDATE:
+gram                           3.2.0 -> 3.3.0
+linux-lts                      6.18.45 -> 6.18.53
+firefox
+phoenix                        2026.08.17.1 -> 2026.09.01.1

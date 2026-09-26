@@ -1,11 +1,10 @@
 fontconfig
-wayland
 libxcb
 libxkbcommon
-openssl
-zstd
 mesa
-vulkan-loader
-sqlite
+openssl
 rust make
-mold make
+sqlite
+vulkan-loader
+wayland
+zstd

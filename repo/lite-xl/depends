@@ -1,0 +1,6 @@
+freetype-harfbuzz
+lua
+meson make
+pcre2
+sdl3
+wayland-protocols make

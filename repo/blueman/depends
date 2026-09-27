@@ -1,0 +1,8 @@
+bluez
+cython make
+gettext make
+gtk+3
+iproute2 make
+meson make
+python-cairo
+python-gobject

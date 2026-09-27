@@ -1,0 +1,8 @@
+cairo
+gdk-pixbuf
+glib
+gtk+3
+gtk+3-layer-shell
+jq make
+pango
+rust make

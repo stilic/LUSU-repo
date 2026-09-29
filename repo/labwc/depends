@@ -1,0 +1,16 @@
+cairo
+glib
+libinput
+libpng
+librsvg
+libsfdo
+libxcb
+libxkbcommon
+libxml2
+meson make
+pango
+pixman
+scdoc make
+wayland
+wlroots
+xcb-util-wm

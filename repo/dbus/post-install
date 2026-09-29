@@ -1,0 +1,7 @@
+#!/bin/sh
+
+addgroup -S messagebus 2>/dev/null
+adduser -S -D -H -h /dev/null -s /sbin/nologin -G messagebus -g messagebus messagebus 2>/dev/null
+
+chown root:messagebus "$KISS_ROOT/usr/libexec/dbus-daemon-launch-helper"
+chmod 4750 "$KISS_ROOT/usr/libexec/dbus-daemon-launch-helper"

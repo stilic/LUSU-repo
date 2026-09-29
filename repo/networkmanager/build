@@ -25,7 +25,7 @@ meson setup \
     -Dmore_logging=false \
     -Dvapi=true \
     -Dppp=false \
-    -Diwd=true \
+    -Diwd=false \
     -Ddhcpcd=false \
     -Dresolvconf=false \
     -Dclat=false \

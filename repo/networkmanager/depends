@@ -5,8 +5,7 @@ docbook-xsl make
 glib
 gobject-introspection make
 iptables
-iwd
-jansson       make
+jansson
 libgudev
 libndp
 libpsl
@@ -22,3 +21,4 @@ readline
 samurai make
 util-linux
 vala make
+wpa_supplicant

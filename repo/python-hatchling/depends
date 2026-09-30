@@ -1,7 +1,7 @@
 python
+python-build make
+python-installer make
 python-packaging
 python-pathspec
 python-pluggy
 python-trove-classifiers
-python-build make
-python-installer make

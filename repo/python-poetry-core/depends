@@ -1,5 +1,5 @@
 python
+python-fastjsonschema
 python-packaging
-python-setuptools
 python-build make
 python-installer make

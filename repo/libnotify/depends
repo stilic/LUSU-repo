@@ -1,0 +1,4 @@
+gdk-pixbuf
+glib
+gobject-introspection make
+meson make

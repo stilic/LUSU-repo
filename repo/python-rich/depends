@@ -1,0 +1,7 @@
+python make
+python-build make
+python-installer make
+python-markdown-it-py
+python-poetry-core make
+python-pygments
+python-wheel make

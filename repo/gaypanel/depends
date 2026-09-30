@@ -1,0 +1,13 @@
+alsa-lib
+blueprint-compiler
+cairo
+dbus
+gdk-pixbuf
+glib
+gtk+4
+gtk+4-layer-shell
+libadwaita
+libxkbcommon
+openssl
+pango
+rust make

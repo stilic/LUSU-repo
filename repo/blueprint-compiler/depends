@@ -1,0 +1,5 @@
+glib
+gobject-introspection
+meson make
+python
+python-gobject

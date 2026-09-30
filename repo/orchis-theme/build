@@ -1,0 +1,11 @@
+#!/bin/sh -e
+
+grep -RIl 'readlink -m' . |
+while IFS= read -r file; do
+    sed 's/readlink -m/readlink -f/g' "$file" > _
+    mv -f _ "$file"
+done
+
+bash install.sh --tweaks submenu --dest "$1/usr/share/themes"
+
+mv Orchis-Dark-Labwc/openbox-3 "$1/usr/share/themes/Orchis-Dark/openbox-3"

@@ -1,0 +1,14 @@
+alsa-lib
+dbus
+glib
+gst-plugins-base
+gstreamer
+libsndfile
+libudev-zero
+linux-headers make
+lua make
+meson make
+ncurses
+pkgconf make
+python-packaging make
+readline

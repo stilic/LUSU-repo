@@ -10,7 +10,3 @@ meson setup \
 
 ninja -C output
 ninja -C output install
-
-for dir in "$1"/usr/share/icons/*; do
-	gtk-update-icon-cache -qtf "$dir" || true
-done

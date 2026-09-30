@@ -11,7 +11,3 @@ ninja -C output install
 
 # Licenses are inherited from adwaita-icon-theme-legacy.
 rm -rf "$1/usr/share/licenses"
-
-for dir in "$1"/usr/share/icons/*; do
-	gtk-update-icon-cache -qtf "$dir" || true
-done

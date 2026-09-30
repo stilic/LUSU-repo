@@ -1,0 +1,5 @@
+#!/bin/sh
+
+for dir in "$1"/usr/share/icons/*; do
+	gtk-update-icon-cache -qtf "$dir"
+done

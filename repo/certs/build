@@ -1,0 +1,19 @@
+#!/bin/sh -e
+
+mkdir -p "$1/etc/ssl"
+cp "cacert-$2.pem" "$1/etc/ssl/cert.pem"
+
+mkdir -p "$1/etc/pki/trust/anchors"
+awk -v dir="$1/etc/pki/trust/anchors" '
+/-----BEGIN CERTIFICATE-----/ {
+    n++
+    file = dir "/ca-" sprintf("%04d", n) ".pem"
+}
+file != "" {
+    print > file
+}
+/-----END CERTIFICATE-----/ {
+    close(file)
+    file = ""
+}
+' "cacert-$2.pem"

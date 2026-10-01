@@ -1,11 +1,22 @@
-libexif
-hicolor-icon-theme
-libnotify
-pcre2
+at-spi2-core
+cairo
 exo
-libxfce4util
-libxfce4ui
-libpng
-intltool make
+freetype-harfbuzz
+gdk-pixbuf
+glib
 gobject-introspection make
+gtk+3
+hicolor-icon-theme
+intltool make
+libICE
+libSM
+libexif
+libgudev
+libnotify
+libpng
+libxfce4ui
+libxfce4util
+pango
+pcre2
 xfce4-dev-tools make
+xfconf

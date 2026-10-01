@@ -1,6 +1,0 @@
-glib
-json-c
-meson make
-polkit
-samurai make
-consolekit

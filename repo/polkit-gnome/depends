@@ -1,6 +1,0 @@
-gdk-pixbuf
-glib
-gtk+3
-polkit
-automake make
-intltool make

@@ -1,9 +1,0 @@
-exiv2
-expat
-glib
-gobject-introspection make
-libffi
-meson make
-samurai make
-vala make
-zlib

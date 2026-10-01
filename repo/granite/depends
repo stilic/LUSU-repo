@@ -1,9 +1,0 @@
-gettext make
-glib
-gobject-introspection make
-gtk+4
-libgee
-meson make
-pango
-sassc make
-vala make

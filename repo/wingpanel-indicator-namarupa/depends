@@ -1,8 +1,0 @@
-ayatana-indicator-application
-glib
-granite
-gtk+4
-libgee
-meson make
-vala make
-wingpanel

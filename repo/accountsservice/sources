@@ -1,3 +1,0 @@
-git+https://gitlab.freedesktop.org/arrowd/accountsservice#6d4518ba85e329e9450b1c96f648d4f058ec9803
-patches/musl-fgetspent_r.patch
-patches/musl-wtmp.patch

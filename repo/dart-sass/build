@@ -1,6 +1,0 @@
-#!/bin/sh -e
-
-mkdir -p "$1/usr/share" "$1/usr/bin"
-
-cp -r src "$1/usr/share/dart-sass"
-cp wrapper "$1/usr/bin/sass"

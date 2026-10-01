@@ -1,6 +1,0 @@
-glib
-gobject-introspection make
-gtk+3
-gtk+4
-meson make
-vala make

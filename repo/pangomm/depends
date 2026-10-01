@@ -1,7 +1,0 @@
-cairomm
-glib
-glibmm
-libsigc++
-meson make
-mm-common make
-pango

@@ -1,16 +1,9 @@
-cairo
 curl
-docbook-xsl make
-fontconfig
-freetype-harfbuzz
-gdk-pixbuf
 glib
 gperf make
-itstool make
-librsvg
+libfyaml
 libxml2
 libxmlb
 libyaml
 meson make
-pango
 zstd

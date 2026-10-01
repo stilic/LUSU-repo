@@ -8,4 +8,4 @@ done
 
 bash install.sh --tweaks submenu --dest "$1/usr/share/themes"
 
-mv Orchis-Dark-Labwc/openbox-3 "$1/usr/share/themes/Orchis-Dark/openbox-3"
+cp Orchis-Dark-Labwc/openbox-3 "$1/usr/share/themes/Orchis-Dark/openbox-3"

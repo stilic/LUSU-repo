@@ -1,23 +1,22 @@
 #!/bin/sh -e
 
 export DESTDIR="$1"
-export XML_CATALOG_FILES=/etc/xml/catalog
 
 cd "AppStream-$2"
 
-patch -p1 < ../compose-fontconfig.patch
+:>po/meson.build
+:>docs/meson.build
+
+patch -p1 < ../no-i18n.patch
 
 meson setup \
     -Dprefix=/usr \
     -Dlibexecdir=/usr/lib \
-    -Dcompose=true \
-    -Dbash-completion=false \
-    -Ddocs=false \
-    -Dapidocs=false \
-    -Dinstall-docs=false \
+    -Dcompose=false \
     -Dstemming=false \
     -Dgir=false \
     -Dsystemd=false \
+    -Dbash-completion=false \
     output
 
 ninja -C output

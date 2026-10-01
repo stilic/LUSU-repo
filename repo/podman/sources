@@ -1,4 +1,4 @@
-https://github.com/podman-container-tools/podman/archive/refs/tags/v6.1.2.tar.gz
+https://github.com/podman-container-tools/podman/archive/refs/tags/v6.1.3.tar.gz
 patches/install-bin.patch
 patches/kill-all-only-rootful.patch
 patches/no-remote-comp.patch

@@ -1,10 +1,16 @@
 alsa-lib
+cairo
 glib
 gobject-introspection make
 gstreamer
+libX11
+libXext
+libXi
 libdrm
 libjpeg-turbo
+libogg
 libpng
+libtheora
 libvorbis
 linux-headers make
 mesa

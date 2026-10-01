@@ -2,6 +2,7 @@ appstream
 bison make
 bubblewrap
 curl
+dconf
 fuse
 gdk-pixbuf
 glib
@@ -16,3 +17,5 @@ meson make
 ostree
 python make
 python-packaging make
+wayland
+zstd

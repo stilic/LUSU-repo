@@ -1,0 +1,4 @@
+cmake make
+gettext make
+pcre2
+rust make

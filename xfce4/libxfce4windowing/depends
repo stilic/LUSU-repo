@@ -1,7 +1,11 @@
+at-spi2-core
+cairo
+freetype-harfbuzz
 gdk-pixbuf
 glib
-gtk+3
-wayland
 gobject-introspection make
+gtk+3
+pango
+wayland
 wayland-protocols make
 xfce4-dev-tools make

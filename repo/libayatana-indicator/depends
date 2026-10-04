@@ -1,4 +1,5 @@
 at-spi2-core
+ayatana-ido
 cairo
 cmake make
 cmake-extras make
@@ -9,3 +10,4 @@ gobject-introspection make
 gtk+3
 pango
 pkgconf make
+samurai make

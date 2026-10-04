@@ -3,4 +3,5 @@ dbus
 dbus-glib
 extra-cmake-modules make
 glu
+samurai make
 wayland-protocols make

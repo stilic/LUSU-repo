@@ -5,10 +5,11 @@ export CFLAGS="$CFLAGS -D_BSD_SOURCE"
 export CXXFLAGS="$CXXFLAGS -D_BSD_SOURCE"
 
 cmake -B build \
+    -G Ninja \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -Denable-desktop-manager=True \
-	-Denable-systemd-service=False
+    -Denable-desktop-manager=ON \
+	-Denable-systemd-service=OFF
 
 cmake --build   build
 cmake --install build

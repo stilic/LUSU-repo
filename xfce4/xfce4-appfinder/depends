@@ -1,6 +1,11 @@
-libxfce4ui
+cairo
 garcon
-xfconf
+gdk-pixbuf
+glib
+gtk+3
 hicolor-icon-theme
 intltool make
+libxfce4ui
+libxfce4util
 xfce4-dev-tools make
+xfconf

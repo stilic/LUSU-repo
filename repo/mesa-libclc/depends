@@ -1,3 +1,4 @@
 cmake make
 llvm make
+samurai make
 spirv-llvm-translator make

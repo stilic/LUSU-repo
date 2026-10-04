@@ -1,5 +1,4 @@
 cmake make
-libX11
-libxcb
+samurai make
 vulkan-volk make
 wayland

@@ -1,0 +1,14 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+export CFLAGS="$CFLAGS -D_BSD_SOURCE"
+export CXXFLAGS="$CXXFLAGS -D_BSD_SOURCE"
+
+cmake -B build \
+    -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=None \
+	-DWITH_VALA_SRC=yes
+
+cmake --build   build
+cmake --install build

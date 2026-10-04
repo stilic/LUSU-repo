@@ -4,6 +4,7 @@ export DESTDIR="$1"
 export CFLAGS="$CFLAGS -fPIC"
 
 cmake -B build \
+    -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr
 
 cmake --build build

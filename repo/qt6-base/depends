@@ -1,0 +1,26 @@
+cmake make
+dbus
+fontconfig
+freetype-harfbuzz
+libICE
+libSM
+libX11
+libdrm
+libjpeg-turbo
+libpng
+libxcb
+libxkbcommon
+mesa
+mtdev
+pcre2
+samurai make
+sqlite
+wayland
+xcb-util
+xcb-util-cursor
+xcb-util-image
+xcb-util-keysyms
+xcb-util-renderutil
+xcb-util-wm
+zlib
+zstd

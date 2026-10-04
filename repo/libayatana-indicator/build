@@ -3,8 +3,9 @@
 export DESTDIR="$1"
 
 cmake -B build \
+    -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DENABLE_IDO=OFF
+    -DENABLE_IDO=ON
 
 cmake --build   build
 cmake --install build

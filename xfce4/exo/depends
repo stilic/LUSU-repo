@@ -1,5 +1,13 @@
-libxfce4ui
+at-spi2-core
+cairo
+freetype-harfbuzz
+gdk-pixbuf
+glib
+gtk+3
 hicolor-icon-theme
 intltool make
-xfce4-dev-tools make
+libxfce4ui
+libxfce4util
+pango
 perl make
+xfce4-dev-tools make

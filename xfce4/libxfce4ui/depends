@@ -1,8 +1,14 @@
+at-spi2-core
+cairo
+freetype-harfbuzz
+gdk-pixbuf
 gettext make
 glib
-gtk+3
-libxfce4util
-xfconf
-libepoxy
-xfce4-dev-tools make
 gobject-introspection make
+gtk+3
+libepoxy
+libxfce4util
+pango
+vala make
+xfce4-dev-tools make
+xfconf

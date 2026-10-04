@@ -1,5 +1,7 @@
 glib
 gtk+3
-libxfce4util
+gtksourceview4
 libxfce4ui
+libxfce4util
 meson make
+pango

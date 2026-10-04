@@ -1,0 +1,5 @@
+cmake make
+mesa
+qt6-base
+samurai make
+vulkan-headers make

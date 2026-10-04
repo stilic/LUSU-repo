@@ -1,0 +1,11 @@
+cmake make
+libxkbcommon
+mesa
+mtdev
+qt6-base
+qt6-declarative make
+samurai make
+vulkan-headers make
+zstd
+clang make
+llvm make

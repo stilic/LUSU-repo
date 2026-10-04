@@ -1,5 +1,6 @@
 gettext make
 glib
 libxfce4util
-xfce4-dev-tools make
 perl make
+vala make
+xfce4-dev-tools make

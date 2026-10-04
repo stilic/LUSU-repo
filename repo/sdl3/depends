@@ -4,5 +4,6 @@ libudev-zero make
 libxkbcommon make
 linux-headers make
 mesa make
+samurai make
 wayland make
 wayland-protocols make

@@ -2,8 +2,6 @@
 
 export DESTDIR="$1"
 
-patch -p1 < sway-compat.patch
-
 ./configure \
     --prefix=/usr \
     --localstatedir=/var \

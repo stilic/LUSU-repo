@@ -1,0 +1,6 @@
+https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz
+patches/qt6-base-nostrip.patch
+patches/0001-qt6-qtbase-lfs64.patch
+patches/0002-qt6-qtbase-dns-resolver.patch
+patches/fix-wayland-deadlock.patch
+patches/qt6-base-themeName.patch

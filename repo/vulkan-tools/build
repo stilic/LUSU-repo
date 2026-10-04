@@ -3,11 +3,14 @@
 export DESTDIR="$1"
 
 cmake . -B ./build \
+    -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_SYSCONFDIR=/etc \
     -DBUILD_CUBE=OFF \
     -DBUILD_ICD=OFF \
+    -DBUILD_WSI_XCB_SUPPORT=OFF \
+    -DBUILD_WSI_XLIB_SUPPORT=OFF \
     -DCMAKE_SKIP_RPATH=True
 
 cmake --build ./build

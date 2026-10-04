@@ -26,8 +26,7 @@ python-mako make
 python-yaml make
 rust-bindgen make
 spirv-llvm-translator make
-vulkan-headers
-vulkan-loader
+vulkan-loader make
 wayland
 wayland-protocols make
 zlib

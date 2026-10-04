@@ -11,4 +11,5 @@ libayatana-indicator
 libdbusmenu
 pango
 pkgconf make
+samurai make
 vala make

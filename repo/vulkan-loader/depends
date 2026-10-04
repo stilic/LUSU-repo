@@ -1,3 +1,4 @@
 cmake make
-vulkan-headers
-xrandr make
+samurai make
+vulkan-headers make
+wayland make

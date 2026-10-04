@@ -1,0 +1,10 @@
+ayatana-ido
+cairo-dock
+cmake make
+glib
+gobject-introspection make
+python
+python-dbus
+python-gobject
+samurai make
+vala make

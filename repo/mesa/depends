@@ -6,9 +6,9 @@ expat
 flex make
 glslang make
 libX11
+libXext
 libXfixes
-libXxf86vm make
-libclc make
+libXxf86vm
 libdisplay-info
 libdrm
 libelf
@@ -19,6 +19,7 @@ libxshmfence
 linux-headers make
 llvm
 m4 make
+mesa-libclc make
 meson make
 pkgconf make
 python-mako make

@@ -1,0 +1,4 @@
+expat
+freetype-harfbuzz
+meson   make
+pkgconf make

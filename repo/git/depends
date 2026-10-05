@@ -1,5 +1,0 @@
-curl      make
-gettext   make
-glib
-libsecret
-zlib      make

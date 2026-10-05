@@ -1,6 +1,6 @@
 # Lean UserSpace for Unix (and the likes)
 
-A set of repositories built on top of KISS Linux (soon to be ported to other systems) that provides a whole new experience focused on a lean but practical system.
+A set of repositories based on [KISS Linux Community](https://codeberg.org/kiss-community/repo) (soon to be ported to other systems) that provides a whole new experience focused on a lean but practical system.
 
 ## Status
 

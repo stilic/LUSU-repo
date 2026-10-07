@@ -1,0 +1,19 @@
+#!/bin/sh -e
+
+:>nostrip
+
+mkdir -p "$1/usr/lib/librewolf" \
+         "$1/usr/bin" \
+         "$1/usr/share/applications" \
+         "$1/usr/share/icons/hicolor/192x192/apps"
+
+mv *.AppImage librewolf
+chmod +x librewolf
+librewolf --appimage-extract
+
+cp librewolf "$1/usr/lib/librewolf"
+ln -sf ../lib/librewolf/librewolf "$1/usr/bin/librewolf"
+
+cd AppDir
+cp librewolf.desktop "$1/usr/share/applications/"
+cp default192x192.png "$1/usr/share/icons/hicolor/192x192/apps/librewolf.png"

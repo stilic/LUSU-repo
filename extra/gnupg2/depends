@@ -1,0 +1,11 @@
+bzip2
+libassuan
+libgcrypt
+libgpg-error
+libksba
+libusb
+npth
+pinentry
+readline
+sqlite
+zlib

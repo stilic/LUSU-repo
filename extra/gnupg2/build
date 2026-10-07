@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --sbindir=/usr/bin \
+    --libexecdir=/usr/lib/gnupg \
+    --disable-gnutls \
+    --disable-ldap \
+    --disable-nls
+
+make
+make DESTDIR="$1" install

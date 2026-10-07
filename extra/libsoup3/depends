@@ -1,0 +1,11 @@
+glib
+glib-networking
+libnghttp2
+libpsl
+libxml2
+meson make
+pkgconf make
+samurai make
+sqlite
+gobject-introspection make
+vala make

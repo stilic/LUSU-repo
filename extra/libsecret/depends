@@ -1,0 +1,6 @@
+glib
+libgcrypt
+libgpg-error
+meson make
+gobject-introspection make
+vala make

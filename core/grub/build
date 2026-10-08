@@ -52,6 +52,8 @@ build_grub() (
         --disable-nls \
         --disable-grub-mkfont \
         --disable-grub-mount \
+        --disable-grub-protect \
+        --disable-device-mapper \
         "$@"
 
     make

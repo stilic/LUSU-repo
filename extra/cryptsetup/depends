@@ -1,5 +1,6 @@
 json-c
 lvm2
+meson make
 openssl
-popt make
+popt
 util-linux

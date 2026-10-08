@@ -1,4 +1,1 @@
-https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz
-https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-001
-https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-002
-https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-003
+git+https://https.git.savannah.gnu.org/git/readline#f95e81428a77b37d83e56c0c7099956e8a7adfc8

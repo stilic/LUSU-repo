@@ -1,6 +1,7 @@
 expat
 fontconfig
 freetype-harfbuzz
+fribidi
 meson   make
 nasm    make
 pkgconf make

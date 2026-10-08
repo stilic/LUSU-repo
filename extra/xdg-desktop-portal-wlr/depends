@@ -1,6 +1,7 @@
 basu
 dbus
 inih
+libdrm
 mesa
 meson make
 pipewire

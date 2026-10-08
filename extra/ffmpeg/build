@@ -22,7 +22,6 @@
     --enable-libwebp \
     --enable-libx264 \
     --enable-libx265 \
-    --enable-libxvid \
     --enable-nonfree \
     --enable-openssl \
     --enable-shared \

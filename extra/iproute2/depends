@@ -1,3 +1,6 @@
 bison make
 flex  make
+libcap
+libelf
+libmnl
 linux-headers make

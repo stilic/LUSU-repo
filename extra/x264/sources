@@ -1,2 +1,2 @@
-https://code.videolan.org/videolan/x264/-/archive/4613ac3c15fd75cebc4b9f65b7fb95e70a3acce1/x264-4613ac3c15fd75cebc4b9f65b7fb95e70a3acce1.tar.gz
+git+https://code.videolan.org/videolan/x264#b35605ace3ddf7c1a5d67a2eb553f034aef41d55
 patches/portability.patch

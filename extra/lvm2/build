@@ -9,14 +9,6 @@ export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
 # Bashism banished.
 export CONFIG_SHELL=/bin/sh
 
-# Disable udev support by default since libudev-zero doesn't support it.
-udev=disable
-
-# libudev-zero trips (correctly) on the udev auto detection, but is broken with
-# LVM2 (see https://github.com/illiliti/libudev-zero/issues/4). In order to
-# turn it back on, uncomment the line below.
-#pkg-config --exists libudev && udev=enable
-
 ./configure \
     --prefix=/usr \
     --with-libexecdir=/usr/lib \
@@ -33,8 +25,8 @@ udev=disable
     --with-default-locking-dir=/run/lock/lvm \
     --with-default-pid-dir=/run \
     --with-default-run-dir=/run/lvm \
-    --"${udev:=enable}"-udev_sync \
-    --"$udev"-udev_rules
+    --disable-udev_sync \
+    --enable-udev_rules
 
 make DESTDIR="$1" install
 

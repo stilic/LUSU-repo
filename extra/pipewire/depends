@@ -1,8 +1,6 @@
 alsa-lib
 dbus
 glib
-gst-plugins-base
-gstreamer
 libsndfile
 libudev-zero
 linux-headers make

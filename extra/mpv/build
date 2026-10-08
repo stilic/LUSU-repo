@@ -7,6 +7,11 @@ meson setup \
     -Dalsa=enabled \
     -Dlibmpv=true \
     -Dwayland=enabled \
+    -Dx11-clipboard=disabled \
+    -Degl-x11=disabled \
+    -Dgl-x11=disabled \
+    -Dvdpau-gl-x11=disabled \
+    -Dvaapi-x11=disabled \
     -Dx11=disabled \
     output
 

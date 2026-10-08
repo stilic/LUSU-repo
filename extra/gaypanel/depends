@@ -4,6 +4,7 @@ cairo
 dbus
 gdk-pixbuf
 glib
+graphene
 gtk+4
 gtk+4-layer-shell
 libadwaita

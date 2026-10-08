@@ -1,11 +1,15 @@
 #!/bin/sh -e
 
-./configure \
-    --prefix=/usr \
-    --with-threads \
-    --without-python \
-    --without-icu \
-    --without-readline
+export DESTDIR="$1"
 
-make
-make DESTDIR="$1" install
+meson setup \
+    -Dprefix=/usr \
+    -Ddocs=disabled \
+    -Dpython=disabled \
+    -Dhistory=disabled \
+    -Dreadline=disabled \
+    -Dzlib=disabled \
+    output
+
+ninja -C output
+ninja -C output install

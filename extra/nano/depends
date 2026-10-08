@@ -1,3 +1,5 @@
+file
+gettext make
 linux-headers make
 ncurses
 xz

@@ -14,4 +14,5 @@ opus
 pkgconf make
 x264
 x265
-xvidcore
+xz
+zlib

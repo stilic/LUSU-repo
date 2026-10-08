@@ -6,7 +6,6 @@ go make
 go-md2man make
 libseccomp
 libudev-zero
-lvm2
 netavark
 nftables
 passt

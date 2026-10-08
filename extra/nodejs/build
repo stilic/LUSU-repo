@@ -1,14 +1,5 @@
 #!/bin/sh -e
 
-patch -p1 < libc++-malloc.patch
-
-# Fix build when libatomic.so does not exist in the system.
-# This may be provided by compiler-rt which requires no additional
-# linker flags to be used.
-case $("$CC" -print-file-name=libatomic.so) in */*) ;; *)
-    patch -p1 < no-libatomic.patch
-esac
-
 ./configure \
     --shared-zlib \
     --shared-openssl \

@@ -1,6 +1,6 @@
 python
-python-hatchling make
 python-gpep517 make
+python-hatchling make
 python-installer make
 python-setuptools make
 python-wheel make

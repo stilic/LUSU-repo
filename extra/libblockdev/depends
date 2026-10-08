@@ -1,19 +1,21 @@
-glib
-kmod
+autoconf-archive make
+automake make
 btrfs-progs
 cryptsetup
 dosfstools
 e2fsprogs
 exfatprogs
-libnvme
-lvm2
-parted
-util-linux
+glib
+gobject-introspection make
+json-glib
 keyutils
-smartmontools
+kmod
 libatasmart
 libbytesize
+libnvme
+libudev-zero
+libyaml
+lvm2
 ndctl
-automake make
-autoconf-archive make
-gobject-introspection make
+smartmontools
+util-linux

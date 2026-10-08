@@ -1,1 +1,2 @@
-ncurses make
+gettext make
+ncurses

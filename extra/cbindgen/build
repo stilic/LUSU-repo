@@ -4,6 +4,25 @@
 # itself), this will also serve as a reference to writing network-free rust
 # based packages.
 
+# Generate the new vendored sources list if requested.
+# Its contents should be manually appended after the normal sources in the current list.
+! [ "$KISS_CARGO_PREPARE" ] || {
+    out="$HOME/$(basename "$1")-sources"
+    cargo metadata --locked --format-version=1 | jq -r '
+    .packages
+    | map(select(.source == "registry+https://github.com/rust-lang/crates.io-index"))
+    | unique_by(.name + "@" + .version)
+    | sort_by(.name)
+    | .[]
+    | "https://static.crates.io/crates/\(.name)/\(.name)-\(.version).crate vendor"
+    ' > "$out" || {
+        echo "Couldn't prepare the sources file!" >&2
+        exit 1
+    }
+    echo "New vendored sources list written to '$out'."
+    exit 1
+}
+
 # Set the CARGO_HOME variable to the current directory to prevent cargo from
 # touching '$HOME/.cargo'. This keeps the build contained to the package
 # manager's domain.

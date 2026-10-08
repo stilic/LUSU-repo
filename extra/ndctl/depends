@@ -1,8 +1,8 @@
-meson make
-libudev-zero
-json-c   make
-keyutils make
+iniparser
+json-c
+keyutils
 kmod
+libudev-zero
+meson make
 pkgconf  make
 util-linux
-iniparser

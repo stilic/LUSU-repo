@@ -12,7 +12,8 @@ autoreconf -vif
     --sysconfdir=/etc \
     --disable-tests \
     --without-escrow \
-    --without-lvm_dbus
+    --without-gtk-doc \
+    --without-tools
 
 # prevent libtool from overlinking everything
 sed 's/ -shared / -Wl,-O1,--as-needed&/g' libtool > _

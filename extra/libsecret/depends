@@ -1,6 +1,6 @@
 glib
+gobject-introspection make
 libgcrypt
 libgpg-error
 meson make
-gobject-introspection make
 vala make

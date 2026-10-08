@@ -6,8 +6,8 @@ patch -p1 < portability.patch
     --prefix=/usr \
     --disable-swscale \
     --enable-static \
-    --enable-pic \
-    --enable-shared
+    --enable-shared \
+    --enable-pic
 
 make
 make DESTDIR="$1" install

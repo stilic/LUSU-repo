@@ -1,12 +1,24 @@
 alsa-lib
 ffmpeg
+fontconfig
+freetype-harfbuzz
+fribidi
+libarchive
 libass
+libdisplay-info
+libdrm
+libjpeg-turbo
 libplacebo
+libpulse
+libva
 libxkbcommon
 linux-headers make
+luajit
 mesa
 meson   make
+pipewire
 pkgconf make
 python-docutils  make
 wayland
 wayland-protocols make
+zlib

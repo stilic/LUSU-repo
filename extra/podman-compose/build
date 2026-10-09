@@ -1,6 +1,0 @@
-#!/bin/sh -e
-
-chmod +x podman_compose.py
-
-mkdir -p "$1/usr/bin"
-cp podman_compose.py "$1/usr/bin/podman-compose"

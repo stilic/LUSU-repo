@@ -3,7 +3,6 @@ exo
 gdk-pixbuf
 glib
 gtk+3
-libcanberra
 libnotify
 libpulse
 libxfce4ui

@@ -7,7 +7,6 @@ glib
 gtk+3
 gtk+3-layer-shell
 intltool make
-libcanberra
 libnotify
 libxfce4ui
 libxfce4util

@@ -1,6 +1,6 @@
 # Lean UserSpace for Unix (and the likes)
 
-A set of repositories based on [KISS Linux Community](https://codeberg.org/kiss-community/repo) (soon to be ported to other systems) that provides a whole new experience focused on a lean but practical system.
+A hard fork of [KISS Linux Community](https://kisscommunity.org/), which aims to provide a simpler foundation for UNIX-like systems.
 
 ## Status
 
@@ -10,7 +10,7 @@ Still a work-in-progress, some things aren't entirely fleshed out yet but this i
 
 - **Update checker**
 
-Each package can contain an additional `update` file with a [Anitya](https://release-monitoring.org) project ID.
+Each package can contain an additional `update` file with a [Anitya](https://release-monitoring.org/) project ID.
 
 This allows semi-automatic packages updates using our update checker script.
 
@@ -24,4 +24,4 @@ interpret your words.
 
 ## Discussion
 
-The official community space is located on [Libera.Chat](https://libera.chat), over at [`#lusu`](ircs://irc.libera.chat/lusu).
+The official community space is located on [Libera.Chat](https://libera.chat/), over at [`#lusu`](ircs://irc.libera.chat/lusu).

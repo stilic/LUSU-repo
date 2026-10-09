@@ -1,3 +1,4 @@
 libX11
-pkgconf   make
-xorgproto make
+meson make
+xorg-util-macros make
+xorgproto

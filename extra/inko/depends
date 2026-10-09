@@ -1,2 +1,4 @@
 jq make
 rust make
+zlib
+zstd

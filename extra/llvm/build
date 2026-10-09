@@ -6,6 +6,7 @@ patch -p1 < musl-stack-size.patch
 
 cd llvm
 cmake -B build \
+    -G Ninja \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
     -DLLVM_BUILD_LLVM_DYLIB=ON \

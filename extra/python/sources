@@ -1,4 +1,5 @@
 https://www.python.org/ftp/python/3.14.8/Python-3.14.8.tar.xz
+patches/musl-find_library.patch
 patches/openssl-4.patch
 patches/python3-always-pip.patch
 patches/python3-pyc-hash.patch

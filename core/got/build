@@ -1,0 +1,10 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --exec-prefix=/usr \
+    --libexecdir=/usr/lib/got \
+    --with-gitwrapper-git-libexec=/usr/libexec/git-core
+
+make
+make DESTDIR="$1" install

@@ -1,4 +1,4 @@
-https://github.com/inko-lang/inko/archive/refs/tags/v0.21.1.tar.gz
+git+https://github.com/inko-lang/inko#ce7d14f973f890d4736d3ae9d95274aa416ea98a
 https://static.crates.io/crates/addr2line/addr2line-0.25.1.crate vendor
 https://static.crates.io/crates/adler2/adler2-2.0.1.crate vendor
 https://static.crates.io/crates/anyhow/anyhow-1.0.103.crate vendor
@@ -32,6 +32,7 @@ https://static.crates.io/crates/getrandom/getrandom-0.2.17.crate vendor
 https://static.crates.io/crates/getrandom/getrandom-0.3.4.crate vendor
 https://static.crates.io/crates/gimli/gimli-0.32.3.crate vendor
 https://static.crates.io/crates/graviola/graviola-0.2.1.crate vendor
+https://static.crates.io/crates/graviola/graviola-0.4.1.crate vendor
 https://static.crates.io/crates/hashbrown/hashbrown-0.17.0.crate vendor
 https://static.crates.io/crates/http/http-1.4.0.crate vendor
 https://static.crates.io/crates/httparse/httparse-1.10.1.crate vendor
@@ -64,13 +65,14 @@ https://static.crates.io/crates/regex-automata/regex-automata-0.4.14.crate vendo
 https://static.crates.io/crates/regex-lite/regex-lite-0.1.9.crate vendor
 https://static.crates.io/crates/ring/ring-0.17.14.crate vendor
 https://static.crates.io/crates/rustc-demangle/rustc-demangle-0.1.27.crate vendor
-https://static.crates.io/crates/rustls/rustls-0.23.38.crate vendor
+https://static.crates.io/crates/rustls/rustls-0.23.45.crate vendor
 https://static.crates.io/crates/rustls-graviola/rustls-graviola-0.2.1.crate vendor
+https://static.crates.io/crates/rustls-graviola/rustls-graviola-0.4.0.crate vendor
 https://static.crates.io/crates/rustls-native-certs/rustls-native-certs-0.8.3.crate vendor
 https://static.crates.io/crates/rustls-pki-types/rustls-pki-types-1.14.0.crate vendor
 https://static.crates.io/crates/rustls-platform-verifier/rustls-platform-verifier-0.6.2.crate vendor
 https://static.crates.io/crates/rustls-platform-verifier-android/rustls-platform-verifier-android-0.1.1.crate vendor
-https://static.crates.io/crates/rustls-webpki/rustls-webpki-0.103.13.crate vendor
+https://static.crates.io/crates/rustls-webpki/rustls-webpki-0.103.15.crate vendor
 https://static.crates.io/crates/same-file/same-file-1.0.6.crate vendor
 https://static.crates.io/crates/schannel/schannel-0.1.29.crate vendor
 https://static.crates.io/crates/security-framework/security-framework-3.7.0.crate vendor

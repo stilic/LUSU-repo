@@ -3,3 +3,6 @@ glib
 libffi
 meson   make
 samurai make
+python-setuptools
+python-mako
+python

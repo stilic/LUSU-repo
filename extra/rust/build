@@ -23,6 +23,8 @@ sed 's/\("files":{\)[^}]*/\1/' \
 mv -f _ vendor/curl-sys-0.4.90+curl-8.21.0/.cargo-checksum.json
 
 cat > config.toml <<EOF
+change-id = 160100
+
 [llvm]
 link-shared = true
 download-ci-llvm = false
@@ -31,6 +33,7 @@ download-ci-llvm = false
 build     = "x86_64-unknown-linux-musl"
 host      = [ "x86_64-unknown-linux-musl" ]
 target    = [ "x86_64-unknown-linux-musl" ]
+allocator = "system"
 
 docs           = false
 compiler-docs  = false
@@ -65,7 +68,6 @@ debug             = false
 debug-assertions  = false
 debuginfo-level   = 0
 incremental       = false
-jemalloc          = false
 rpath             = false
 dist-src          = false
 lld               = false

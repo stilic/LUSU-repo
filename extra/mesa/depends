@@ -29,5 +29,6 @@ spirv-llvm-translator make
 vulkan-loader make
 wayland
 wayland-protocols make
+xcb-util-keysyms
 zlib
 zstd

@@ -1,4 +1,4 @@
-https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.55.tar.xz
+https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.57.tar.xz
 files/lts.x86_64.config
 patches/0001-x86-CPU-AMD-avoid-printing-reset-reasons-on-Xen-domU.patch
 patches/0003-kexec-add-kexec_load_disabled-boot-option.patch

@@ -1,4 +1,4 @@
-curl    make
+curl
 llvm
 openssl
 pkgconf make

@@ -1,4 +1,4 @@
-git+https://github.com/inko-lang/inko#801930494038e6a3f0441ef500c00796c2b7ae13
+git+https://github.com/inko-lang/inko#e3f181c715f722db0467b2724008429f813f43ad
 https://static.crates.io/crates/addr2line/addr2line-0.25.1.crate vendor
 https://static.crates.io/crates/adler2/adler2-2.0.1.crate vendor
 https://static.crates.io/crates/anyhow/anyhow-1.0.103.crate vendor
@@ -72,7 +72,7 @@ https://static.crates.io/crates/rustls-native-certs/rustls-native-certs-0.8.3.cr
 https://static.crates.io/crates/rustls-pki-types/rustls-pki-types-1.14.0.crate vendor
 https://static.crates.io/crates/rustls-platform-verifier/rustls-platform-verifier-0.6.2.crate vendor
 https://static.crates.io/crates/rustls-platform-verifier-android/rustls-platform-verifier-android-0.1.1.crate vendor
-https://static.crates.io/crates/rustls-webpki/rustls-webpki-0.103.15.crate vendor
+https://static.crates.io/crates/rustls-webpki/rustls-webpki-0.103.16.crate vendor
 https://static.crates.io/crates/same-file/same-file-1.0.6.crate vendor
 https://static.crates.io/crates/schannel/schannel-0.1.29.crate vendor
 https://static.crates.io/crates/security-framework/security-framework-3.7.0.crate vendor
@@ -102,7 +102,7 @@ https://static.crates.io/crates/utf8-zero/utf8-zero-0.8.1.crate vendor
 https://static.crates.io/crates/walkdir/walkdir-2.5.0.crate vendor
 https://static.crates.io/crates/wasi/wasi-0.11.1+wasi-snapshot-preview1.crate vendor
 https://static.crates.io/crates/wasip2/wasip2-1.0.2+wasi-0.2.9.crate vendor
-https://static.crates.io/crates/webpki-root-certs/webpki-root-certs-1.0.6.crate vendor
+https://static.crates.io/crates/webpki-root-certs/webpki-root-certs-1.0.10.crate vendor
 https://static.crates.io/crates/winapi-util/winapi-util-0.1.11.crate vendor
 https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate vendor
 https://static.crates.io/crates/windows-sys/windows-sys-0.42.0.crate vendor

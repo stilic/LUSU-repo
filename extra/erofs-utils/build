@@ -5,9 +5,8 @@ autoreconf -vif
 ./configure \
     --prefix=/usr \
     --sbindir=/usr/bin/ \
-    --enable-lzma \
     --enable-multithreading \
-    --disable-lz4 \
+    --without-uuid \
     --without-libzstd \
     --without-libcurl \
     --without-openssl \

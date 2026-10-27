@@ -1,3 +1,7 @@
+bzip2
 m4 make
+musl-obstack
 pkgconf make
+xz
 zlib
+zstd

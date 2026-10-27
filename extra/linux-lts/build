@@ -4,7 +4,7 @@ for patch in *.patch; do
     patch -p1 < "$patch"
 done
 
-# we use alpine's config: https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/linux-lts/lts.x86_64.config
+# we use alpine's config: https://github.com/alpinelinux/aports/blob/master/main/linux-lts/lts.x86_64.config
 mv lts.x86_64.config .config
 
 make olddefconfig

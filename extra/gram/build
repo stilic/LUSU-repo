@@ -12,9 +12,9 @@ export GRAM_NO_BUNDLED_UNINSTALL="Use kiss to uninstall"
 
 cargo fetch --locked
 
-# TODO: make a global config for parallel jobs amount
-cargo build -j 1 --frozen --release -p gram
-cargo build -j 1 --frozen --release -p cli
+# TODO: read parallel jobs amount from MAKEFLAGS.
+cargo build -j 6 --frozen --release -p gram
+cargo build -j 6 --frozen --release -p cli
 
 install -Dm755 target/release/gram "$1/usr/libexec/gram-editor"
 install -Dm755 target/release/cli "$1/usr/bin/gram"

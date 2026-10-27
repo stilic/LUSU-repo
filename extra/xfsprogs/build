@@ -22,6 +22,5 @@ make -j1 \
     PKG_ROOT_SBIN_DIR=/usr/bin \
     install
 
-# empty directories
+# Remove empty directories.
 rm -rf "$1/usr/include" "$1/usr/share/doc"
-

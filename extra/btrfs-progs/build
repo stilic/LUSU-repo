@@ -4,8 +4,7 @@
     --prefix=/usr \
     --bindir=/usr/bin \
     --disable-documentation \
-    --disable-backtrace \
-    --disable-libudev
+    --disable-backtrace
 
 make
 make DESTDIR="$1" install

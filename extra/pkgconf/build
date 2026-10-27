@@ -1,13 +1,9 @@
 #!/bin/sh -e
 
-./configure \
-    --prefix=/usr \
-    --sysconfdir=/etc
+make -f Makefile.lite \
+    SYSTEM_LIBDIR=/usr/lib \
+    SYSTEM_INCLUDEDIR=/usr/include \
+    PKG_DEFAULT_PATH=/usr/lib/pkgconfig:/usr/share/pkgconfig
 
-make
-make DESTDIR="$1" install
-
-ln -s pkgconf "$1/usr/bin/pkg-config"
-
-# Remove documentation (README, etc).
-rm -rf "$1/usr/share/doc"
+mkdir -p "$1/usr/bin"
+cp pkgconf-lite "$1/usr/bin/pkg-config"

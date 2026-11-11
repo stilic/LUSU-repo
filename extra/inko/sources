@@ -1,4 +1,4 @@
-git+https://github.com/inko-lang/inko#e3f181c715f722db0467b2724008429f813f43ad
+git+https://codeberg.org/inko-lang/inko#fdd14bde5e58270a039d3b251a75ec07257aed0d
 https://static.crates.io/crates/addr2line/addr2line-0.25.1.crate vendor
 https://static.crates.io/crates/adler2/adler2-2.0.1.crate vendor
 https://static.crates.io/crates/anyhow/anyhow-1.0.103.crate vendor

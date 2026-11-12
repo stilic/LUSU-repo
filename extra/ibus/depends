@@ -7,3 +7,4 @@ gtk+3 make
 iso-codes
 unicode-character-database make
 vala make
+python make

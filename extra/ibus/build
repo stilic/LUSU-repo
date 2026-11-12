@@ -8,7 +8,6 @@
     --disable-tests \
     --disable-gtk2 \
     --disable-xim \
-    --disable-python2 \
     --disable-setup \
     --disable-dconf \
     --disable-memconf \

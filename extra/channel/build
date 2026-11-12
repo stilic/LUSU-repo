@@ -1,9 +1,0 @@
-#!/bin/sh -e
-
-export DESTDIR="$1"
-export ZIG_GLOBAL_CACHE_DIR="$PWD"
-
-zig build \
-    -Doptimize=ReleaseSafe \
-    --prefix /usr \
-    install

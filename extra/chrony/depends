@@ -1,0 +1,7 @@
+gnutls
+libcap
+libedit
+libseccomp
+nettle
+pkgconf make
+readline

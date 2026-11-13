@@ -4,6 +4,7 @@
     --prefix=/usr \
     --sbindir=/usr/bin \
     --sysconfdir=/usr/share \
+    --with-json \
     --without-cli \
     --disable-debug
 

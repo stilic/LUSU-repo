@@ -5,5 +5,6 @@ make -f Makefile.lite \
     SYSTEM_INCLUDEDIR=/usr/include \
     PKG_DEFAULT_PATH=/usr/lib/pkgconfig:/usr/share/pkgconfig
 
-mkdir -p "$1/usr/bin"
+mkdir -p "$1/usr/bin" "$1/usr/share/aclocal"
 cp pkgconf-lite "$1/usr/bin/pkg-config"
+cp pkg.m4 "$1/usr/share/aclocal"

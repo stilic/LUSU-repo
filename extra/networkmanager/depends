@@ -1,4 +1,4 @@
-bash          make
+bash make
 curl
 dbus
 docbook-xsl make
@@ -14,8 +14,8 @@ linux-headers make
 meson make
 nspr
 nss
-perl          make
-pkgconf       make
+perl make
+pkgconf make
 polkit
 readline
 samurai make

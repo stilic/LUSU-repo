@@ -11,3 +11,7 @@ meson setup \
 
 ninja -C output
 ninja -C output install
+
+# Moved to network-manager-applet 1.30.0.
+# https://bugs.archlinux.org/task/76489
+rm "$1/usr/share/glib-2.0/schemas/org.gnome.nm-applet.gschema.xml"

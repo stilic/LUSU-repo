@@ -4,7 +4,7 @@ mkdir -p \
     "$1/usr/bin" \
     "$1/usr/share/doc/kiss"
 
-cp -f  kiss contrib/*  "$1/usr/bin"
+cp -f  contrib/* kiss* "$1/usr/bin"
 cp -f  docs/site/*.txt "$1/usr/share/doc/kiss"
 cp -rf docs/site/wiki  "$1/usr/share/doc/kiss"
 

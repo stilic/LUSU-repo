@@ -12,5 +12,4 @@ libsoup3
 libusb
 meson make
 polkit
-procps-ng
 udisks

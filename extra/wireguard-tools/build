@@ -4,6 +4,6 @@ cd src
 
 make \
     DESTDIR="$1" \
-    WITH_WGQUICK=yes \
+    WITH_WGQUICK=no \
     WITH_SYSTEMDUNITS=no \
     install

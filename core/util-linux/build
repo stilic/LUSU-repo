@@ -1,0 +1,53 @@
+#!/bin/sh -e
+
+patch -p1 < posix.patch
+
+./configure \
+    --prefix=/usr \
+    --localstatedir=/var \
+    --bindir=/usr/bin \
+    --sbindir=/usr/bin \
+    --libdir=/usr/lib \
+    --enable-libuuid \
+    --enable-libblkid \
+    --enable-fsck \
+    --enable-chfn-chsh \
+    --disable-chfn-chsh-password \
+    --disable-kill \
+    --disable-cal \
+    --disable-hexdump \
+    --disable-ipcrm \
+    --disable-ipcs \
+    --disable-last \
+    --disable-mesg \
+    --disable-more \
+    --disable-scriptutils \
+    --disable-uuidgen \
+    --disable-liblastlog2 \
+    --disable-makeinstall-chown \
+    --disable-rpath \
+    --without-udev \
+    --without-python \
+    --without-systemd
+
+make
+make DESTDIR="$1" install
+
+# Fix broken --sbindir.
+mv -f "$1/usr/sbin/"* "$1/usr/bin"
+rmdir "$1/usr/sbin"
+
+# Remove other things we don't need.
+rm -rf \
+    "$1/usr/bin/flock" \
+    "$1/usr/bin/getopt" \
+    "$1/usr/bin/renice" \
+    "$1/usr/bin/rev" \
+    "$1/usr/bin/setsid" \
+    "$1/usr/share/doc" \
+    "$1/usr/share/bash-completion" \
+    "$1/usr/share/man/man1/flock.1" \
+    "$1/usr/share/man/man1/getopt.1" \
+    "$1/usr/share/man/man1/renice.1" \
+    "$1/usr/share/man/man1/rev.1" \
+    "$1/usr/share/man/man1/setsid.1"

@@ -4,7 +4,11 @@
     --prefix=/usr \
     --libdir=/usr/lib \
     --libexecdir=/usr/lib \
-    --sysconfdir=/etc
+    --sysconfdir=/etc \
+    --disable-nls
 
-make
-make DESTDIR="$1" install
+make libattr.la
+make DESTDIR="$1" install-data install-pkgconfDATA install-libLTLIBRARIES
+
+# Remove documentation.
+rm -rf "$1/usr/share"

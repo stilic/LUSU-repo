@@ -15,6 +15,7 @@ autoreconf -vif
     --localstatedir=/var \
     --enable-polkit \
     --enable-pam-module \
+    --enable-libudev \
     --enable-udev-acl \
     --with-dbus-services=/usr/share/dbus-1/services \
     --with-pam-module-dir=/usr/lib/security \
@@ -23,4 +24,5 @@ autoreconf -vif
 make
 make DESTDIR="$1" install
 
-install -Dm755 consolekit.run "$1/etc/sv/consolekit/run"
+mkdir -p "$1/etc/sv/consolekitten"
+cp consolekitten.run "$1/etc/sv/consolekitten/run"

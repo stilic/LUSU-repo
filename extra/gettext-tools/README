@@ -1,3 +1,0 @@
-The full-fledged gettext tooling, meant for really annoying packages that need msginit and friends.
-
-This should ONLY be used if the default gettext implementation isn't enough.

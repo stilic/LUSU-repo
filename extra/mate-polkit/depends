@@ -1,0 +1,6 @@
+gdk-pixbuf
+gettext make
+glib
+gtk+3
+meson make
+polkit

@@ -1,2 +1,7 @@
 https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz
+files/common.pamd
+files/login.pamd
+files/remote.pamd
+files/runuser.pamd
+files/su.pamd
 patches/posix.patch

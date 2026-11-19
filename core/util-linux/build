@@ -37,6 +37,20 @@ make DESTDIR="$1" install
 mv -f "$1/usr/sbin/"* "$1/usr/bin"
 rmdir "$1/usr/sbin"
 
+# Symlink agetty for backward compability.
+ln -s agetty "$1/usr/bin/getty"
+
+# Install PAM configuration.
+mkdir -p "$1/etc/pam.d"
+cp common.pamd "$1/etc/pam.d/chfn"
+cp common.pamd "$1/etc/pam.d/chsh"
+cp login.pamd "$1/etc/pam.d/login"
+cp remote.pamd "$1/etc/pam.d/remote"
+cp runuser.pamd "$1/etc/pam.d/runuser"
+cp runuser.pamd "$1/etc/pam.d/runuser-l"
+cp su.pamd "$1/etc/pam.d/su"
+cp su.pamd "$1/etc/pam.d/su-l"
+
 # Remove other things we don't need.
 rm -rf \
     "$1/usr/bin/flock" \

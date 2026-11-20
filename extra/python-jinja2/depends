@@ -1,7 +1,7 @@
 python
+python-build make
 python-flit-core make
-python-gpep517 make
-python-markupsafe
 python-installer make
+python-markupsafe
 python-setuptools make
 python-wheel make

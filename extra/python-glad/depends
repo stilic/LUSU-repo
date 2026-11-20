@@ -1,6 +1,7 @@
 python
-python-gpep517 make
+python-build make
 python-installer make
-python-setuptools make
 python-jinja2
-python-wheel   make
+python-lxml
+python-setuptools
+python-wheel make

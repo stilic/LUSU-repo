@@ -1,5 +1,7 @@
+cython make
+libyaml
 python
-python-gpep517    make
-python-installer  make
+python-build make
+python-installer make
 python-setuptools make
-python-wheel      make
+python-wheel make

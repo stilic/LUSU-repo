@@ -1,0 +1,32 @@
+diff --git a/usr.bin/split/split.c b/usr.bin/split/split.c
+index af1ed69..0537488 100644
+--- a/usr.bin/split/split.c
++++ b/usr.bin/split/split.c
+@@ -287,12 +287,12 @@ split2(void)
+ 	while ((errno = 0, len = getline(&buf, &bufsize, infp)) > 0) {
+ 		/* Check if we need to start a new file */
+ 		if (pflag) {
+-			regmatch_t pmatch;
+-
+-			pmatch.rm_so = 0;
+-			pmatch.rm_eo = len - 1;
+-			if (regexec(&rgx, buf, 0, &pmatch, REG_STARTEND) == 0)
+-				newfile();
++           if (buf[len - 1] == '\n')
++           	buf[len - 1] = '\0';
++           if (regexec(&rgx, buf, 0, NULL, 0) == 0)
++           	newfile();
++           if (buf[len - 1] == '\0')
++           	buf[len - 1] = '\n';
+ 		} else if (lcnt++ == numlines) {
+ 			newfile();
+ 			lcnt = 1;
+@@ -425,7 +425,7 @@ newfile(void)
+ 	fpnt[sufflen] = '\0';
+ 
+ 	++fnum;
+-	if ((ofd = open(fname, flags, DEFFILEMODE)) < 0) {
++	if ((ofd = open(fname, flags, 0666)) < 0) {
+ 		if (!clobber && errno == EEXIST)
+ 			goto again;
+ 		err(EX_IOERR, "%s", fname);

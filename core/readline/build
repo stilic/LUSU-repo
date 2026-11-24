@@ -3,7 +3,8 @@
 export CFLAGS="$CFLAGS -fPIC"
 
 ./configure \
-    --prefix=/usr
+    --prefix=/usr \
+    --disable-nls
 
 make SHLIB_LIBS=-lncurses
 make DESTDIR="$1" install

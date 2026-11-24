@@ -1,0 +1,31 @@
+diff --git a/kiss b/kiss
+index e75945a..f83dd32 100755
+--- a/kiss
++++ b/kiss
+@@ -1356,7 +1356,7 @@ pkg_swap() {
+ 
+         # Convert the current owner to an alternative and rewrite its manifest
+         # file to reflect this. Also ensure that timestamps are preserved.
+-        cp -Pf "$KISS_ROOT$2" "$sys_ch/$_owns>${_fnr#*>}"
++        cp -RPf "$KISS_ROOT$2" "$sys_ch/$_owns>${_fnr#*>}"
+         ! [ -h "$KISS_ROOT$2" ] && touch -r "$KISS_ROOT$2" "$sys_ch/$_owns>${_fnr#*>}"
+         pkg_manifest_replace "$_owns" "$2" "/$cho_db/$_owns>${_fnr#*>}"
+     fi
+@@ -1428,7 +1428,7 @@ pkg_install_files() {
+             if [ -h "$_file" ]; then
+                 # Copy the file to the destination directory overwriting
+                 # any existing file.
+-                cp -fP "$2$file" "${_file%/*}/."
++                rm -f "$_file" && cp -RPf "$2$file" "${_file%/*}/."
+ 
+             else
+                 # Construct a temporary filename which is a) unique and
+@@ -1437,7 +1437,7 @@ pkg_install_files() {
+ 
+                 # Copy the file to the destination directory with the
+                 # temporary name created above.
+-                cp -fP "$2$file" "$__tmp" &&
++                cp -RPf "$2$file" "$__tmp" &&
+ 
+                 # Ensure timestamps are preserved.
+                 if ! [ -h "$2$file" ]; then touch -r "$2$file" "$__tmp"; fi &&

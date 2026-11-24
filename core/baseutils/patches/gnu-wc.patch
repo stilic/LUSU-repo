@@ -1,0 +1,52 @@
+diff --git a/usr.bin/wc/wc.c b/usr.bin/wc/wc.c
+index a36cbf5..c9d6edc 100644
+--- a/usr.bin/wc/wc.c
++++ b/usr.bin/wc/wc.c
+@@ -64,11 +64,11 @@ __RCSID("$NetBSD: wc.c,v 1.35 2011/09/16 15:39:30 joerg Exp $");
+ 
+ #ifdef NO_QUAD
+ typedef u_long wc_count_t;
+-# define WCFMT	" %7lu"
++# define WCFMT	"%lu"
+ # define WCCAST unsigned long
+ #else
+ typedef u_quad_t wc_count_t;
+-# define WCFMT	" %7llu"
++# define WCFMT	"%llu"
+ # define WCCAST	unsigned long long
+ #endif
+ 
+@@ -330,15 +330,29 @@ static void
+ print_counts(wc_count_t lines, wc_count_t words, wc_count_t chars,
+     wc_count_t longest, const char *name)
+ {
++	bool first = true;
+ 
+-	if (doline)
++	if (doline) {
+ 		(void)printf(WCFMT, (WCCAST)lines);
+-	if (doword)
++		first = false;
++	}
++	if (doword) {
++		if (!first)
++			(void)putchar(' ');
+ 		(void)printf(WCFMT, (WCCAST)words);
+-	if (dobyte || dochar)
++		first = false;
++	}
++	if (dobyte || dochar) {
++		if (!first)
++			(void)putchar(' ');
+ 		(void)printf(WCFMT, (WCCAST)chars);
+-	if (dolongest)
++		first = false;
++	}
++	if (dolongest) {
++		if (!first)
++			(void)putchar(' ');
+ 		(void)printf(WCFMT, (WCCAST)longest);
++	}
+ 
+ 	if (name != NULL)
+ 		(void)printf(" %s\n", name);

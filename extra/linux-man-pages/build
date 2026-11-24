@@ -17,6 +17,9 @@ done
 # Provided by mandoc.
 rm -f "$1/usr/share/man/man7/man.7"
 
+# Provided by musl-fts.
+rm -f "$1/usr/share/man/man3/fts.3"
+
 # Provided by tzdata.
 rm -f \
     "$1/usr/share/man/man5/tzfile.5" \

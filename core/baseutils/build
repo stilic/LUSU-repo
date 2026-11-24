@@ -1,0 +1,22 @@
+#!/bin/sh -e
+
+export LDFLAGS="$LDFLAGS -static"
+export LDLIBS="$LDLIBS -lfts -ltinfo $(pkg-config --static --libs libbsd-overlay)"
+
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
+
+make
+make DESTDIR="$1" install
+
+# Do an usr and bin merge.
+mv -f \
+    "$1"/usr/sbin/* \
+    "$1"/bin/* \
+    "$1"/sbin/* \
+    "$1/usr/bin"
+rm -rf \
+    "$1/usr/sbin" \
+    "$1/bin" \
+    "$1/sbin"

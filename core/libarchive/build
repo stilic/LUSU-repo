@@ -10,4 +10,6 @@
 make
 make DESTDIR="$1" install
 
+ln -s bsdtar "$1/usr/bin/tar"
+
 sed -i "s/iconv//" "$1/usr/lib/pkgconfig/libarchive.pc"

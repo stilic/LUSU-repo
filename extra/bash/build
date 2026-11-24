@@ -6,8 +6,9 @@ export CFLAGS="$CFLAGS -DSYS_BASHRC='\"/etc/bash/bashrc\"'"
     --prefix=/usr \
     --with-curses \
     --enable-readline \
+    --with-installed-readline \
     --without-bash-malloc \
-    --with-installed-readline
+    --disable-nls
 
 make
 make DESTDIR="$1" install

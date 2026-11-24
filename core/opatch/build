@@ -1,0 +1,8 @@
+#!/bin/sh -e
+
+make
+make \
+    ROOT="$1" \
+    CCSBIN=/usr/bin \
+    CCSMAN=/usr/share/man/man1 \
+    install

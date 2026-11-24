@@ -1,0 +1,10 @@
+#!/bin/sh -e
+
+make \
+    "CPPFLAGS=-DHAS_ISBLANK $CPPFLAGS" \
+    "CFLAGS=$CFLAGS $LDFLAGS"
+
+mkdir -p "$1/usr/bin" "$1/usr/share/man/man1" "$1/usr/share/licenses/awk"
+cp a.out "$1/usr/bin/awk"
+cp awk.1 "$1/usr/share/man/man1"
+cp LICENSE "$1/usr/share/licenses/$awk"

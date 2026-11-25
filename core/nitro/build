@@ -1,0 +1,13 @@
+#!/bin/sh -e
+
+make tiny
+
+mkdir -p \
+    "$1/usr/bin" \
+    "$1/usr/share/man/man1" \
+    "$1/usr/share/man/man8"
+
+cp nitro nitroctl "$1/usr/bin"
+
+cp *.1 "$1/usr/share/man/man1"
+cp *.8 "$1/usr/share/man/man8"

@@ -1,0 +1,4 @@
+#!/bin/sh
+
+setcap cap_setuid+ep "$KISS_ROOT/usr/bin/newuidmap"
+setcap cap_setgid+ep "$KISS_ROOT/usr/bin/newgidmap"

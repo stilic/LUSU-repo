@@ -1,4 +1,5 @@
 dbus make
+docbook-xsl make
 glib
 meson make
 vala make

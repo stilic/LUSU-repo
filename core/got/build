@@ -8,3 +8,7 @@
 
 make
 make DESTDIR="$1" install
+
+# Fix faulty manpage.
+sed '/^\.Tg /d' "$1/usr/share/man/man1/got.1" > _
+mv -f _ "$1/usr/share/man/man1/got.1"

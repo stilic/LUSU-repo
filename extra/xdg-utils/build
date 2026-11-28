@@ -1,7 +1,5 @@
 #!/bin/sh -e
 
-export XML_CATALOG_FILES=/etc/xml/catalog
-
 ./configure --prefix=/usr
 
 make

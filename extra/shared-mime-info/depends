@@ -1,4 +1,4 @@
+gettext make
 glib
 libxml2
-gettext make
-xmlto make
+meson make

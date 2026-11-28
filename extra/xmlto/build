@@ -1,6 +1,6 @@
 #!/bin/sh -e
 
-export XML_CATALOG_FILES=/etc/xml/catalog
+export man_MANS=
 
 autoreconf -vif
 
@@ -8,5 +8,10 @@ autoreconf -vif
     --prefix=/usr \
     --mandir=/usr/share/man
 
-make
+mkdir -p man/man1
+
+make GEN_MANPAGE='touch $@'
 make DESTDIR="$1" install
+
+# Remove empty manpages.
+rm -rf "$1/usr/share/man"

@@ -7,6 +7,6 @@
 make
 make DESTDIR="$1" install
 
-# Remove stuff that don't respect --prefix.
+# Remove anything that doesn't respect --prefix.
 mv -f "$1/bin"/* "$1/sbin"/* "$1/usr/bin/"
 rmdir "$1/bin" "$1/sbin"

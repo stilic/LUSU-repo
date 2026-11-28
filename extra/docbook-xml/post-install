@@ -14,11 +14,15 @@ xmlcatalog --noout --add "delegatePublic" \
     "-//OASIS//DTD DocBook XML" \
     "file:///etc/xml/docbook-xml" \
     /etc/xml/catalog
+xmlcatalog --noout --add "delegatePublic" \
+    "-//OASIS//DTD DocBook" \
+    "file:///etc/xml/docbook-xml" \
+    /etc/xml/catalog
 xmlcatalog --noout --add "delegateSystem" \
-    "http://www.oasis-open.org/docbook/" \
+    "http://oasis-open.org" \
     "file:///etc/xml/docbook-xml" \
     /etc/xml/catalog
 xmlcatalog --noout --add "delegateURI" \
-    "http://www.oasis-open.org/docbook/" \
+    "http://oasis-open.org" \
     "file:///etc/xml/docbook-xml" \
     /etc/xml/catalog

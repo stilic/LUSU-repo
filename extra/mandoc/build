@@ -1,6 +1,8 @@
 #!/bin/sh -e
 
-patch -p1 < mandoc-no-warn.patch
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
 
 # Use CC rather than broken default.
 sed "s|CC=.*|CC=$CC|" configure > _

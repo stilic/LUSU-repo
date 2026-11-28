@@ -7,7 +7,6 @@ done
 cd ..
 
 export DESTDIR="$1"
-export XML_CATALOG_FILES=/etc/xml/catalog
 
 meson setup \
     -Dprefix=/usr \

@@ -1,18 +1,26 @@
 #!/bin/sh -e
 
-export XML_CATALOG_FILES=/etc/xml/catalog
-export CFLAGS="-Wno-int-conversion $CFLAGS"
+export CFLAGS="$CFLAGS -Wno-int-conversion -DEXTRA_CHECK_HOME_DIR"
 
 patch -p1 < arch-patchset.patch
 
+# Fix broken manpages
+find man -type f -name '*.xml' -exec sh -c '
+    for f do
+        sed "s|^[[:space:]]*||" "$f" > _
+        mv -f _ "$f"
+    done
+' _ {} +
+
 autoreconf -vif
 
-# TODO: add --with-fcaps back once we figure out linux capabilities
+# TODO: add --disable-account-tools-setuid and --with-fcaps
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \
     --sbindir=/usr/bin \
     --enable-man \
+    --disable-nls \
     --disable-logind \
     --with-group-name-max-length=32 \
     --with-libpam \

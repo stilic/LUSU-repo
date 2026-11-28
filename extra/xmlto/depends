@@ -1,3 +1,2 @@
-libxslt
 automake make
-docbook-xsl make
+libxslt

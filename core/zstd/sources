@@ -1,1 +1,2 @@
-https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
+https://github.com/meta/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
+patches/CVE-2026-124851.patch

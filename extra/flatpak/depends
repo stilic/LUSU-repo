@@ -3,6 +3,7 @@ bison make
 bubblewrap
 curl
 dconf
+docbook-xsl make
 fuse
 gdk-pixbuf
 glib
@@ -15,6 +16,7 @@ libseccomp
 libxml2
 meson make
 ostree
+polkit
 python make
 python-packaging make
 wayland

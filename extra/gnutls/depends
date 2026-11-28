@@ -1,3 +1,7 @@
+gmp
+libtasn1
+libunistring
 nettle
 pkgconf make
 zlib
+zstd

@@ -2,5 +2,7 @@ libbsd
 libevent
 libmd
 libretls
+ncurses
 openssl
+util-linux
 zlib

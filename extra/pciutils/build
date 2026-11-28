@@ -8,9 +8,9 @@ mk() {
         PREFIX=/usr \
         SBINDIR=/usr/bin \
         SHAREDIR=/usr/share/hwdata \
+        STRIP="" \
         "$@"
 }
-
 
 for shared in yes no; do (
     make clean

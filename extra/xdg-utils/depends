@@ -1,2 +1,4 @@
-xmlto make
 links make
+file
+docbook-xsl make
+xmlto make

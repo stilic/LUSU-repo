@@ -1,7 +1,6 @@
 #!/bin/sh -e
 
 export DESTDIR="$1"
-export XML_CATALOG_FILES=/etc/xml/catalog
 
 PYTHONPATH=$PWD/pyparsing:$(python -c "import sys; print(':'.join(sys.path))")
 export PYTHONPATH
@@ -9,11 +8,12 @@ export PYTHONPATH
 meson setup \
     -Dprefix=/usr \
     -Dsysconfdir=/etc \
+    -Dwrap_mode=nofallback \
+    -Ddocbook_docs=disabled \
     -Dsystem_bubblewrap=/usr/bin/bwrap \
     -Dseccomp=enabled \
-    -Dsystem_helper=disabled \
-    -Dxauth=disabled \
     -Dtests=false \
+    -Dxauth=disabled \
     output
 
 ninja -C output

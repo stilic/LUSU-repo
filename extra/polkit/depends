@@ -1,11 +1,10 @@
-pam
+docbook-xsl make
 duktape
 expat
 glib
+gobject-introspection make
 meson make
+pam
 pkgconf make
 python make
 samurai make
-libxslt make
-docbook-xsl make
-gobject-introspection make

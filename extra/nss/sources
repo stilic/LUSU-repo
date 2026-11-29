@@ -1,3 +1,5 @@
 https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_134_RTM/src/nss-3.134.tar.gz
 files/certdata.sh nss/lib/ckfw/builtins
 patches/no-perl.patch
+patches/native-nsinstall-cflags.patch
+patches/respect-ldflags.patch

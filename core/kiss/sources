@@ -4,3 +4,4 @@ files/no-perl.patch docs/site/wiki/kernel
 files/kiss-boot
 files/kiss-outdated
 patches/bsd-cp.patch
+patches/bsd-grep.patch

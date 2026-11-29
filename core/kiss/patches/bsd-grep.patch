@@ -1,0 +1,31 @@
+diff --git a/kiss b/kiss
+index e75945a..cc85ec0 100755
+--- a/kiss
++++ b/kiss
+@@ -1237,7 +1237,7 @@ pkg_conflicts() {
+     # Store the list of found conflicts in a file as we'll be using the
+     # information multiple times. Storing things in the cache dir allows
+     # us to be lazy as they'll be automatically removed on script end.
+-    grep -Fxf "$_tmp_file_pre" -- "$@" 2>/dev/null > "$_tmp_file" || :
++    grep -Fxf "$_tmp_file_pre" "$@" 2>/dev/null > "$_tmp_file" || :
+ 
+     # Enable alternatives automatically if it is safe to do so.
+     # This checks to see that the package that is about to be installed
+@@ -1333,7 +1333,7 @@ pkg_preferred() {
+     # is printed even if we have a single file
+     pkg_alternatives |
+         cut -d' ' -f2- |
+-        grep -Fxf - "$@" /dev/null |
++        grep -Fxf /dev/stdin "$@" /dev/null |
+         sed 's/\/manifest:/ /'
+ 
+     cd "$OLDPWD"
+@@ -1536,7 +1536,7 @@ pkg_removable() {
+     cd "$sys_db"
+     set +f
+ 
+-    ! grep -lFx -- "$1" */depends ||
++    ! grep -lFx -e "$1" */depends ||
+         die "$1" "Not removable, has dependents"
+ 
+     set -f

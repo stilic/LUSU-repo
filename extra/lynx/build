@@ -1,0 +1,15 @@
+#!/bin/sh -e
+
+./configure \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --mandir=/usr/share/man \
+    --with-ssl=/usr \
+    --with-screen=ncursesw \
+    --enable-externs \
+    --enable-default-colors \
+    --enable-ipv6 \
+    --disable-nls
+
+make
+make DESTDIR="$1" install

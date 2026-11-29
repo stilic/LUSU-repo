@@ -12,4 +12,5 @@ make DESTDIR="$1" install
 
 ln -s bsdtar "$1/usr/bin/tar"
 
-sed -i "s/iconv//" "$1/usr/lib/pkgconfig/libarchive.pc"
+sed 's/iconv//g' "$1/usr/lib/pkgconfig/libarchive.pc" > _
+mv -f _ "$1/usr/lib/pkgconfig/libarchive.pc"

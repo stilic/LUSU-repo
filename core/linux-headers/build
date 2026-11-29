@@ -1,5 +1,7 @@
 #!/bin/sh -e
 
+patch -p1 < no-gnu-sed.patch
+
 make HOSTCC="$CC" headers
 
 # The headers require rsync for installation, this command

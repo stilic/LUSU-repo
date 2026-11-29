@@ -3,6 +3,7 @@ flac
 lame
 libogg
 libvorbis
+mpg123
 opus
 python make
 sqlite

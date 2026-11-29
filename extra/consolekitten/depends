@@ -1,12 +1,12 @@
 acl
 automake make
 dbus
+docbook-xsl make
 gettext make
 glib
 gobject-introspection make
 libdrm
 libudev-zero
-docbook-xsl make
 pam
 polkit
 zlib

@@ -1,5 +1,6 @@
 bzip2
 m4 make
+musl-fts
 musl-obstack
 pkgconf make
 xz

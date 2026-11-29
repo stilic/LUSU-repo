@@ -1,4 +1,4 @@
+jq make
 libseat
 pam
 rust make
-jq make

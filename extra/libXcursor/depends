@@ -1,3 +1,4 @@
+libX11
 libXfixes
 libXrender
 pkgconf   make

@@ -1,1 +1,2 @@
-m4 make
+cmake make
+libyaml make

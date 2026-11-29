@@ -2,5 +2,5 @@ python
 python-build make
 python-installer make
 python-packaging
-python-setuptools
 python-pyproject-hooks make
+python-setuptools

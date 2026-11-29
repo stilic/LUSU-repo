@@ -1,7 +1,11 @@
-gtk+3
-libxml2
+at-spi2-core
+cairo
+fribidi
+gdk-pixbuf
 glib
 gobject-introspection
-fribidi
+gtk+3
+libxml2
 meson make
+pango
 vala make

@@ -1,5 +1,5 @@
 glib
+gobject-introspection make
 libudev-zero
 meson make
-gobject-introspection make
 vala make

@@ -1,1 +1,8 @@
+at-spi2-core
 automake make
+cairo
+freetype-harfbuzz
+gdk-pixbuf
+glib
+gtk+3
+pango

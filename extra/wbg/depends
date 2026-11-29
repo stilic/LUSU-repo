@@ -1,5 +1,6 @@
 libjpeg-turbo
 libpng
+libwebp
 meson make
 pixman
 tllist make

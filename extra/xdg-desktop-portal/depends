@@ -4,5 +4,6 @@ fuse
 gdk-pixbuf
 glib
 json-glib
+libgudev
 meson make
 pipewire

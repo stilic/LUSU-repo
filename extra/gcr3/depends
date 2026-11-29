@@ -1,8 +1,12 @@
+cairo
+gdk-pixbuf
 glib
+gtk+3
 libgcrypt
 libtasn1
-p11-kit
 meson make
+p11-kit
+pango
 pkgconf make
 samurai make
 vala make

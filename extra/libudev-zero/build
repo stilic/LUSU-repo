@@ -9,10 +9,15 @@ export DESTDIR="$1"
 
 sed -e 's/GROUP="render"/GROUP="video"/' \
     -e 's/GROUP="sgx", //' \
-    -i rules.d/50-udev-default.rules.in
-sed -i '/systemd-sysctl/s/^/#/' rules.d/99-systemd.rules.in
-sed -e '/NETWORK_DIRS/s/systemd/udev/' \
-    -i src/libsystemd/sd-network/network-util.h
+    rules.d/50-udev-default.rules.in > _
+mv -f _ rules.d/50-udev-default.rules.in
+
+sed '/systemd-sysctl/s/^/#/' rules.d/99-systemd.rules.in > _
+mv -f _ rules.d/99-systemd.rules.in
+
+sed '/NETWORK_DIRS/s/systemd/udev/' \
+    src/libsystemd/sd-network/network-util.h > _
+mv -f _ src/libsystemd/sd-network/network-util.h
 
 meson setup \
     --buildtype=release \
@@ -94,9 +99,9 @@ ninja -C output src/libudev/libudev.pc src/udev/udev.pc \
     $udev_helpers
 
 # service
-mkdir -p  "$1/etc/sv/udevd"
-cp -a udevd.run "$1/etc/sv/udevd/run"
-ln -s /run/runit/supervise.udevd "$1/etc/sv/udevd/supervise"
+mkdir -p "$1/etc/sv/udevd"
+cp udevd.run "$1/etc/sv/udevd/run"
+rm -f "$1/etc/sv/udevd/supervise" && ln -s /run/runit/supervise.udevd "$1/etc/sv/udevd/supervise"
 
 cd output
 
@@ -106,22 +111,31 @@ mkdir -p "$1/etc/udev" "$1/usr/lib/udev/rules.d" "$1/usr/lib/udev/hwdb.d" "$1/us
 mkdir -p "$1/usr/lib/pkgconfig" "$1/usr/share/pkgconfig"
 
 # bin
-cp -a udevadm "$1/usr/bin/"
-ln -sfn ../bin/udevadm "$1/usr/sbin/udevd"
-cp -a $udev_helpers "$1/usr/lib/udev/"
+cp udevadm "$1/usr/bin/"
+rm -f "$1/usr/sbin/udevd" && ln -s ../bin/udevadm "$1/usr/sbin/udevd"
+cp $udev_helpers "$1/usr/lib/udev/"
 
 # lib
-cp -a libudev.so* "$1/usr/lib/"
-cp -a ../src/libudev/libudev.h "$1/usr/include/"
+for lib in libudev.so.*; do
+    case "$lib" in
+        *.p) continue ;;
+    esac
+    if [ -f "$lib" ] && [ ! -L "$lib" ]; then
+        cp "$lib" "$1/usr/lib/"
+        rm -f "$1/usr/lib/libudev.so.1" && ln -s "$lib" "$1/usr/lib/libudev.so.1"
+        rm -f "$1/usr/lib/libudev.so" && ln -s libudev.so.1 "$1/usr/lib/libudev.so"
+    fi
+done
+cp ../src/libudev/libudev.h "$1/usr/include/"
 
 # pkgconfig
-cp -a src/libudev/*.pc "$1/usr/lib/pkgconfig/"
-cp -a src/udev/*.pc "$1/usr/share/pkgconfig/"
+cp src/libudev/*.pc "$1/usr/lib/pkgconfig/"
+cp src/udev/*.pc "$1/usr/share/pkgconfig/"
 
 # config
-cp -a ../src/udev/udev.conf "$1/etc/udev/"
-cp -a rules.d/* ../rules.d/*.rules ../rules.d/README "$1/usr/lib/udev/rules.d/"
+cp ../src/udev/udev.conf "$1/etc/udev/"
+cp -R rules.d/* ../rules.d/*.rules ../rules.d/README "$1/usr/lib/udev/rules.d/"
 
 # hwdb
-cp -a ../hwdb.d/*.hwdb ../hwdb.d/README "$1/usr/lib/udev/hwdb.d/"
-cp -a ../network/99-default.link "$1/usr/lib/udev/network"
+cp ../hwdb.d/*.hwdb ../hwdb.d/README "$1/usr/lib/udev/hwdb.d/"
+cp ../network/99-default.link "$1/usr/lib/udev/network/"

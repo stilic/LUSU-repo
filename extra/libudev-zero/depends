@@ -1,8 +1,8 @@
 acl
 bash make
+gperf make
+kmod
 meson make
 openssl
 python-jinja2 make
 util-linux
-gperf make
-kmod

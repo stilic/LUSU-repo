@@ -1,5 +1,7 @@
 #!/bin/sh -e
 
+patch -p1 < no-default-backup.patch
+
 make
 make \
     ROOT="$1" \

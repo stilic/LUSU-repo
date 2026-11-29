@@ -1,0 +1,17 @@
+diff --git a/patch.c b/patch.c
+index 133cf8b..ce6a278 100644
+--- a/patch.c
++++ b/patch.c
+@@ -262,12 +262,6 @@ main(int argc, char *argv[])
+ 		my_exit(2);
+ 	}
+ 
+-	if (!Vflag) {
+-		if ((v = getenv("PATCH_VERSION_CONTROL")) == NULL)
+-			v = getenv("VERSION_CONTROL");
+-		if (v != NULL || !posix)
+-			backup_type = get_version(v);	/* OK to pass NULL. */
+-	}
+ 
+ 	/* make sure we clean up /tmp in case of disaster */
+ 	set_signals(0);

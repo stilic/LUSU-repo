@@ -7,4 +7,3 @@ musl-fts make
 ncurses make
 opatch
 pkgconf make
-zlib make

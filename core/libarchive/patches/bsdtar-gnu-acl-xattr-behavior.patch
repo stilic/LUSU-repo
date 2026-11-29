@@ -1,0 +1,22 @@
+diff --git a/tar/bsdtar.c b/tar/bsdtar.c
+index fbc0627..20d41af 100644
+--- a/tar/bsdtar.c
++++ b/tar/bsdtar.c
+@@ -243,8 +243,6 @@ main(int argc, char **argv)
+ 		bsdtar->extract_flags |= ARCHIVE_EXTRACT_OWNER;
+ 		/* -p */
+ 		bsdtar->extract_flags |= ARCHIVE_EXTRACT_PERM;
+-		bsdtar->extract_flags |= ARCHIVE_EXTRACT_ACL;
+-		bsdtar->extract_flags |= ARCHIVE_EXTRACT_XATTR;
+ 		bsdtar->extract_flags |= ARCHIVE_EXTRACT_FFLAGS;
+ 		bsdtar->extract_flags |= ARCHIVE_EXTRACT_MAC_METADATA;
+ 	}
+@@ -710,8 +708,6 @@ main(int argc, char **argv)
+ 			break;
+ 		case 'p': /* GNU tar, star */
+ 			bsdtar->extract_flags |= ARCHIVE_EXTRACT_PERM;
+-			bsdtar->extract_flags |= ARCHIVE_EXTRACT_ACL;
+-			bsdtar->extract_flags |= ARCHIVE_EXTRACT_XATTR;
+ 			bsdtar->extract_flags |= ARCHIVE_EXTRACT_FFLAGS;
+ 			bsdtar->extract_flags |= ARCHIVE_EXTRACT_MAC_METADATA;
+ 			break;

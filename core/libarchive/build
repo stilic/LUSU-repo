@@ -1,5 +1,7 @@
 #!/bin/sh -e
 
+patch -p1 < bsdtar-gnu-acl-xattr-behavior.patch
+
 ./configure \
     --prefix=/usr \
     --without-nettle \

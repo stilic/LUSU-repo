@@ -1,0 +1,11 @@
+--- a/src/Makefile.in
++++ b/src/Makefile.in
+@@ -1265,7 +1265,7 @@
+ 
+ @ABI_TRANSPARENT_LIBMD_TRUE@format.ld:
+ @ABI_TRANSPARENT_LIBMD_TRUE@	$(CC) -shared -nostdlib -nostartfiles -x assembler /dev/null -o $@.so
+-@ABI_TRANSPARENT_LIBMD_TRUE@	$(OBJDUMP) -f $@.so | sed -n 's/.*file format \(.*\)/OUTPUT_FORMAT(\1)/;T;p' >$@
++@ABI_TRANSPARENT_LIBMD_TRUE@	$(OBJDUMP) -f $@.so | sed -n 's/.*file format \(.*\)/OUTPUT_FORMAT(\1)/p' >$@
+ @ABI_TRANSPARENT_LIBMD_TRUE@	rm -f $@.so
+ 
+ install-exec-hook: $(TRANSPARENT_LIBMD_DEPENDS)

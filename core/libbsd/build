@@ -1,5 +1,7 @@
 #!/bin/sh -e
 
+patch -p1 < bsd-sed.patch
+
 ./configure \
     --prefix=/usr
 

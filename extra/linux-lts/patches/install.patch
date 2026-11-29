@@ -1,0 +1,44 @@
+--- a/tools/lib/api/Makefile
++++ b/tools/lib/api/Makefile
+@@ -87,7 +87,7 @@
+ 	if [ ! -d '$2' ]; then             \
+ 		$(INSTALL) -d -m 755 '$2'; \
+ 	fi;                                \
+-	$(INSTALL) $1 $(if $3,-m $3,) '$2'
++	$(INSTALL) $(if $3,-m $3,) $1 '$2'
+ endef
+ 
+ install_lib: $(LIBFILE)
+--- a/tools/lib/perf/Makefile
++++ b/tools/lib/perf/Makefile
+@@ -170,7 +170,7 @@
+ 	if [ ! -d '$2' ]; then             \
+ 		$(INSTALL) -d -m 755 '$2'; \
+ 	fi;                                \
+-	$(INSTALL) $1 $(if $3,-m $3,) '$2'
++	$(INSTALL) $(if $3,-m $3,) $1 '$2'
+ endef
+ 
+ install_lib: libs
+--- a/tools/lib/subcmd/Makefile
++++ b/tools/lib/subcmd/Makefile
+@@ -90,7 +90,7 @@
+ 	if [ ! -d '$2' ]; then             \
+ 		$(INSTALL) -d -m 755 '$2'; \
+ 	fi;                                             \
+-	$(INSTALL) $1 $(if $3,-m $3,) '$2'
++	$(INSTALL) $(if $3,-m $3,) $1 '$2'
+ endef
+ 
+ install_lib: $(LIBFILE)
+--- a/tools/lib/symbol/Makefile
++++ b/tools/lib/symbol/Makefile
+@@ -88,7 +88,7 @@
+ 	if [ ! -d '$2' ]; then             \
+ 		$(INSTALL) -d -m 755 '$2'; \
+ 	fi;                                \
+-	$(INSTALL) $1 $(if $3,-m $3,) '$2'
++	$(INSTALL) $(if $3,-m $3,) $1 '$2'
+ endef
+ 
+ install_lib: $(LIBFILE)

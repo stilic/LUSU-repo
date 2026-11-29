@@ -1,5 +1,5 @@
 https://passt.top/passt/snapshot/passt-2026_10_02.cba3570.tar.xz
 patches/cp-d.patch
+patches/fmt.patch
+patches/sed.patch
 patches/cflags.patch
-patches/include-close_range-shim.patch
-patches/seccomp.patch

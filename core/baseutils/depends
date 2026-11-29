@@ -1,8 +1,5 @@
 awk
 bc
-gnufind
-gnugrep
-gnused
 less
 libbsd make
 libmd make
@@ -10,3 +7,4 @@ musl-fts make
 ncurses make
 opatch
 pkgconf make
+zlib make

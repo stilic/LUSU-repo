@@ -3,10 +3,6 @@
 export LDFLAGS="$LDFLAGS -static"
 export LDLIBS="$LDLIBS -lfts -ltinfo $(pkg-config --static --libs libbsd-overlay)"
 
-for patch in *.patch; do
-    patch -p1 < "$patch"
-done
-
 make
 make DESTDIR="$1" install
 

@@ -1,1 +1,4 @@
 https://git.vuxu.org/nitro/snapshot/nitro-0.9.tar.gz
+files/getty@.run
+files/SYS.setup
+files/SYS.final

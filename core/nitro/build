@@ -1,6 +1,6 @@
 #!/bin/sh -e
 
-make tiny
+make CFLAGS="$CFLAGS -static"
 
 mkdir -p \
     "$1/usr/bin" \
@@ -9,5 +9,15 @@ mkdir -p \
 
 cp nitro nitroctl "$1/usr/bin"
 
+ln -s nitro "$1/usr/bin/init"
+
 cp *.1 "$1/usr/share/man/man1"
 cp *.8 "$1/usr/share/man/man8"
+
+# Setup init services.
+mkdir -p "$1/etc/nitro/SYS" "$1/etc/nitro/getty@"
+
+cp SYS.setup "$1/etc/nitro/SYS/setup"
+cp SYS.final "$1/etc/nitro/SYS/final"
+
+cp getty@.run "$1/etc/nitro/getty@/run"

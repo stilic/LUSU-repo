@@ -1,0 +1,9 @@
+#!/bin/sh -e
+
+# Run the KISS boot stage.
+/usr/lib/init/rc.boot
+
+# Setup the TTYs.
+for i in 1 2 3 4 5 6 7; do
+    /usr/bin/nitroctl up getty@tty$i
+done

@@ -14,3 +14,4 @@ make DESTDIR="$1" install
 
 mkdir -p "$1/etc/sv/udisks2"
 cp udisks2.run "$1/etc/sv/udisks2/run"
+cp udisks2.setup "$1/etc/sv/udisks2/setup"

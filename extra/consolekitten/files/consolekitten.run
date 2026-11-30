@@ -1,4 +1,8 @@
 #!/bin/sh
-sv check dbus >/dev/null || exit 1
-sv check polkitd >/dev/null || exit 1
+
+if ! command -v nitroctl >/dev/null 2>&1; then
+    sv check dbus >/dev/null || exit 1
+    sv check polkitd >/dev/null || exit 1
+fi
+
 exec /usr/bin/console-kit-daemon --no-daemon

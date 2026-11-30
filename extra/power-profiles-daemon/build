@@ -20,3 +20,4 @@ mkdir -p "$1/var/lib/power-profiles-daemon"
 
 mkdir -p "$1/etc/sv/power-profiles-daemon"
 cp power-profiles-daemon.run "$1/etc/sv/power-profiles-daemon/run"
+cp power-profiles-daemon.setup "$1/etc/sv/power-profiles-daemon/setup"

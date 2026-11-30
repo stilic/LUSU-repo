@@ -1,6 +1,11 @@
 #!/bin/sh
+
 exec 2>&1
-sv check dbus >/dev/null || exit 1
+
+if ! command -v nitroctl >/dev/null 2>&1; then
+    sv check dbus >/dev/null || exit 1
+fi
+
 # TODO: figure out how to make it work directly
 sleep 2
 exec /usr/libexec/power-profiles-daemon

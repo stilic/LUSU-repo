@@ -26,3 +26,4 @@ make DESTDIR="$1" install
 
 mkdir -p "$1/etc/sv/consolekitten"
 cp consolekitten.run "$1/etc/sv/consolekitten/run"
+cp consolekitten.setup "$1/etc/sv/consolekitten/setup"

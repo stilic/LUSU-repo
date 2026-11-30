@@ -9,7 +9,11 @@ mkdir -p \
 
 cp nitro nitroctl "$1/usr/bin"
 
+# Setup symlinks to commands handled by nitro itself.
 ln -s nitro "$1/usr/bin/init"
+for cmd in halt poweroff reboot; do
+    ln -s nitroctl "$1/usr/bin/$cmd"
+done
 
 cp *.1 "$1/usr/share/man/man1"
 cp *.8 "$1/usr/share/man/man8"

@@ -3,4 +3,3 @@ openssl
 scdoc make
 xz
 zlib
-zstd

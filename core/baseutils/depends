@@ -7,3 +7,14 @@ musl-fts make
 ncurses make
 opatch
 pkgconf make
+dash
+kbd
+kmod
+libarchive
+unzip
+shadow
+util-linux
+bzip2
+pigz
+xz
+zlib

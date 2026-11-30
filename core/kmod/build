@@ -9,7 +9,7 @@ meson setup \
     -Dsbindir=/usr/bin \
     -Dxz=enabled \
     -Dzlib=enabled \
-    -Dzstd=enabled \
+    -Dzstd=disabled \
     output
 
 ninja -C output

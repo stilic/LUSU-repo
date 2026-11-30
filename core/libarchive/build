@@ -7,7 +7,9 @@ patch -p1 < bsdtar-gnu-acl-xattr-behavior.patch
     --without-nettle \
     --without-openssl \
     --without-xml2 \
-    --without-expat
+    --without-expat \
+    --without-lz4 \
+    --without-zstd
 
 make
 make DESTDIR="$1" install

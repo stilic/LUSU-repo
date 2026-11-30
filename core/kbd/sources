@@ -1,0 +1,5 @@
+https://www.kernel.org/pub/linux/utils/kbd/kbd-2.9.0.tar.xz
+patches/bsd_install.patch
+patches/fix-euro-symbol-es-keymap.patch
+patches/kbd-2.0.2-backspace-1.patch
+patches/bsd_cp_chmod.patch

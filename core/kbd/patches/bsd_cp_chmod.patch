@@ -1,0 +1,32 @@
+diff --git a/data/Makefile.am b/data/Makefile.am
+index a730062..8cd1278 100644
+--- a/data/Makefile.am
++++ b/data/Makefile.am
+@@ -22,15 +22,15 @@ V_PACK_1 =
+ 
+ # compress data files - do not touch the distribution but copy first
+ $(SRC_KEYMAPDIR): $(KEYMAPDIR)
+-	$(V_PACK)cp -r -- "$<" "$@" && chmod -R u+w -- "$@" && \
++	$(V_PACK)cp -r "$<" "$@" && chmod -R u+w "$@" && \
+ 	$(srcdir)/compress.sh "$@"/*/*.map "$@"/*/*/*.map
+ 
+ $(SRC_FONTDIR): $(FONTDIR)
+-	$(V_PACK)cp -r -- "$<" "$@" && chmod -R u+w -- "$@" && \
++	$(V_PACK)cp -r "$<" "$@" && chmod -R u+w "$@" && \
+ 	$(srcdir)/compress.sh "$@"/*
+ 
+ $(SRC_PARTIALDIR): $(PARTIALDIR)
+-	$(V_PACK)cp -r -- "$<" "$@" && chmod -R u+w -- "$@" && \
++	$(V_PACK)cp -r "$<" "$@" && chmod -R u+w "$@" && \
+ 	$(srcdir)/compress.sh "$@"/*
+ 
+ # (not yet screenmaps - some other time)
+@@ -58,7 +58,7 @@ install-unimaps:
+ 
+ install-keymaps: $(SRC_KEYMAPDIR)
+ 	mkdir -p -m 755 -- $(DESTDIR)$(datadir)/$(KEYMAPDIR)
+-	cp -ar -- $(SRC_KEYMAPDIR)/* $(DESTDIR)$(datadir)/$(KEYMAPDIR)/
++	cp -a -- $(SRC_KEYMAPDIR)/* $(DESTDIR)$(datadir)/$(KEYMAPDIR)/
+ 	cd "$(DESTDIR)$(datadir)/$(KEYMAPDIR)"; \
+ 	  for f in $(IGNORE_KEYMAPS); do ! test -e "$$f" || rm -f -- "$$f"; done
+ 	rm -f $(DESTDIR)$(datadir)/$(KEYMAPDIR)/ppc

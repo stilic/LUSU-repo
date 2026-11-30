@@ -1,4 +1,0 @@
-#!/bin/sh -e
-
-make DESTDIR="$1" install
-cp -r colemak "$1/usr/share/bkeymaps"

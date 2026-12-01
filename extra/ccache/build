@@ -8,17 +8,18 @@ cmake -B build \
     -DCMAKE_BUILD_TYPE=Release \
     -DREDIS_STORAGE_BACKEND=OFF \
     -DENABLE_TESTING=OFF \
-    -DZSTD_LIBRARY=/usr/lib/libzstd.a \
-    -DXXHASH_LIBRARY=/usr/lib/libxxhash.a
+    -DBLAKE3_LIBRARY=/usr/lib/libblake3.a \
+    -DXXHASH_LIBRARY=/usr/lib/libxxhash.a \
+    -DZSTD_LIBRARY=/usr/lib/libzstd.a
 
-cmake --build   build
+cmake --build build
 cmake --install build
 
 mkdir -p "$1/usr/lib/ccache/bin"
 host=$(cc -dumpmachine)
 
 for link in \
-    cc  "$host-cc"  \
+    cc "$host-cc"  \
     gcc "$host-gcc" \
     g++ "$host-g++" \
     cpp "$host-cpp" \

@@ -1,3 +1,4 @@
-cmake  make
+b3sum make
+cmake make
 xxhash make
-zstd   make
+zstd make

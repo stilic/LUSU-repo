@@ -2,10 +2,14 @@
 
 cd c
 
-cc -shared \
-    -o libblake3.so blake3.c blake3_dispatch.c blake3_portable.c \
-    -DBLAKE3_NO_SSE2 -DBLAKE3_NO_SSE41 -DBLAKE3_NO_AVX2 -DBLAKE3_NO_AVX512
-cc -o b3sum b3sum.c -L. -lblake3
+cc -fPIC -c blake3.c blake3_dispatch.c blake3_portable.c
+cc -fPIC -msse2 -c blake3_sse2.c
+cc -fPIC -msse4.1 -c blake3_sse41.c
+cc -fPIC -mavx2 -c blake3_avx2.c
+cc -fPIC -mavx512f -mavx512vl -c blake3_avx512.c
+
+cc -shared -o libblake3.so *.o
+cc -static -o b3sum b3sum.c *.o
 
 mkdir -p "$1/usr/lib" \
     "$1/usr/bin" \

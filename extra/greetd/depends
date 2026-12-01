@@ -1,4 +1,3 @@
 jq make
-libseat
 pam
 rust make

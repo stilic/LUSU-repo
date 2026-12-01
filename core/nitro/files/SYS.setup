@@ -4,6 +4,6 @@
 /usr/lib/init/rc.boot
 
 # Setup the TTYs.
-for i in 1 2 3 4 5 6 7; do
+for i in 1 2 3 4 5 6; do
     /usr/bin/nitroctl up getty@tty$i
 done

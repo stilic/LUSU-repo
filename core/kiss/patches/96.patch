@@ -1,0 +1,129 @@
+From 130fdcf2f6abb941bbca5b3084e15a8836f4f537 Mon Sep 17 00:00:00 2001
+From: git-bruh <e817509a-8ee9-4332-b0ad-3a6bdf9ab63f@aleeas.com>
+Date: Sun, 9 Oct 2022 14:09:13 +0530
+Subject: [PATCH 1/4] kiss: always remove file during installation if it's not
+ a directory, closes #95
+
+---
+ kiss | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/kiss b/kiss
+index a1bb3c4..ff41268 100755
+--- a/kiss
++++ b/kiss
+@@ -1384,6 +1384,9 @@ pkg_install_files() {
+             # Skip directories if they already exist in the file system.
+             # (Think /usr/bin, /usr/lib, etc).
+             [ -d "$_file" ] || {
++                # The file could be a symlink or a regular file
++                rm -f "$_file"
++
+                 file_rwx "$2/${file#/}"
+                 mkdir -m "$oct" "$_file"
+             }
+-- 
+2.56.1
+
+
+From 7b6519e3268f3531a155acd92d4972e339655ab2 Mon Sep 17 00:00:00 2001
+From: git-bruh <e817509a-8ee9-4332-b0ad-3a6bdf9ab63f@aleeas.com>
+Date: Sun, 9 Oct 2022 15:36:27 +0530
+Subject: [PATCH 2/4] dir -> file
+
+---
+ kiss | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/kiss b/kiss
+index ff41268..4ae8302 100755
+--- a/kiss
++++ b/kiss
+@@ -1418,6 +1418,10 @@ pkg_install_files() {
+                 # b) identifiable as related to the package manager.
+                 __tmp=${_file%/*}/__kiss-tmp-$_pkg-${file##*/}-$KISS_PID
+ 
++                # Don't copy the file inside a directory if a directory with
++                # that name alredy exists.
++                [ -d "$_file" ] && rmdir "$_file"
++
+                 # Copy the file to the destination directory with the
+                 # temporary name created above.
+                 cp -fP "$2$file" "$__tmp" &&
+-- 
+2.56.1
+
+
+From 51a3a26e6f1b63ef6218b3d1f291f68eafba744a Mon Sep 17 00:00:00 2001
+From: git-bruh <e817509a-8ee9-4332-b0ad-3a6bdf9ab63f@aleeas.com>
+Date: Sun, 9 Oct 2022 16:15:23 +0530
+Subject: [PATCH 3/4] fixed
+
+---
+ kiss | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/kiss b/kiss
+index 4ae8302..b9d8862 100755
+--- a/kiss
++++ b/kiss
+@@ -1414,14 +1414,27 @@ pkg_install_files() {
+                 cp -fP "$2$file" "${_file%/*}/."
+ 
+             else
++                # Don't copy the file inside a directory if a directory with
++                # that name already exists. Defer it's creation to after
++                # package removal
++                # This statement will be reached again on the second call to
++                # pkg_install_files
++                # TODO maybe add a sanity check before installation for
++                # checking if the directory will actually be gone by the
++                # second installation i.e no other packages have files inside
++                # that dir (Eg. if you created a file at /usr)
++                [ -d "$_file" ] &&
++                    if equ "$1" '-z'; then
++                        war "Deferring creation of '$_file' as it overlaps with an existing directory"
++                    else
++                        war "Refusing to replace non-empty directory '$_file' with file"
++                        return 1
++                    fi
++
+                 # Construct a temporary filename which is a) unique and
+                 # b) identifiable as related to the package manager.
+                 __tmp=${_file%/*}/__kiss-tmp-$_pkg-${file##*/}-$KISS_PID
+ 
+-                # Don't copy the file inside a directory if a directory with
+-                # that name alredy exists.
+-                [ -d "$_file" ] && rmdir "$_file"
+-
+                 # Copy the file to the destination directory with the
+                 # temporary name created above.
+                 cp -fP "$2$file" "$__tmp" &&
+-- 
+2.56.1
+
+
+From e6fe686dc9983f9e09bbe49297ff4d5260392531 Mon Sep 17 00:00:00 2001
+From: git-bruh <e817509a-8ee9-4332-b0ad-3a6bdf9ab63f@aleeas.com>
+Date: Sun, 9 Oct 2022 17:07:40 +0530
+Subject: [PATCH 4/4] missing continue.........
+
+---
+ kiss | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/kiss b/kiss
+index b9d8862..a3b8ff4 100755
+--- a/kiss
++++ b/kiss
+@@ -1426,6 +1426,7 @@ pkg_install_files() {
+                 [ -d "$_file" ] &&
+                     if equ "$1" '-z'; then
+                         war "Deferring creation of '$_file' as it overlaps with an existing directory"
++                        continue
+                     else
+                         war "Refusing to replace non-empty directory '$_file' with file"
+                         return 1
+-- 
+2.56.1
+

@@ -1,0 +1,35 @@
+From fe1deb730539022c54b7f4160c0dc138ec52b80f Mon Sep 17 00:00:00 2001
+From: Dilyn Corner <dilyn.corner@canonical.com>
+Date: Wed, 10 Sep 2025 22:56:49 -0400
+Subject: [PATCH] kiss: strip leading whitespace from cnt
+
+In some environments equ will fail to compare "'      0' 0" and kiss
+will refuse to remove a package erroneously.
+
+I think this issue may also crop up in earlier use of equ $cnt 0
+when linting the manifest, but I can't produce an instance where that
+happens.
+
+Signed-off-by: Dilyn Corner <dilyn.corner@canonical.com>
+---
+ kiss | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/kiss b/kiss
+index e75945a..67f245b 100755
+--- a/kiss
++++ b/kiss
+@@ -1547,8 +1547,8 @@ pkg_removable() {
+     pkg_preferred "$1" | tee "$_tmp_file"
+ 
+     cnt=$(wc -l < "$_tmp_file")
+-    equ "$cnt" 0 ||
+-        die "$1" "Not removable, package leaves behind $cnt orphaned alternatives"
++    equ "${cnt##* }" 0 ||
++        die "$1" "Not removable, package leaves behind ${cnt##* } orphaned alternatives"
+ }
+ 
+ pkg_remove() {
+-- 
+2.56.1
+

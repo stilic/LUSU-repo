@@ -1,0 +1,16 @@
+https://codeberg.org/kiss-community/kiss/issues/133#issuecomment-2512221
+
+diff --git a/kiss b/kiss
+index bb48c09..81f9b8a 100755
+--- a/kiss
++++ b/kiss
+@@ -1151,6 +1151,9 @@ pkg_conflicts() {
+         #
+         # Pretty nifty huh?
+         while IFS=: read -r _ con; do
++            # The file may already be moved from conflict with
++            # a different package.
++            [ -e "$PWD$con" ] || continue
+             printf '%s\n' "Found conflict $con"
+ 
+             # Create the "choices" directory inside of the tarball.

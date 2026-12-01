@@ -6,3 +6,9 @@ files/kiss-outdated
 patches/bsd-cp.patch
 patches/bsd-grep.patch
 patches/bsd-od.patch
+patches/96.patch
+patches/124.patch
+patches/126.patch
+patches/132.patch
+patches/133.patch
+patches/144.patch

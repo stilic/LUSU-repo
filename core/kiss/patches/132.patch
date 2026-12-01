@@ -1,0 +1,22 @@
+https://codeberg.org/kiss-community/kiss/issues/132#issuecomment-2502816
+
+diff --git a/kiss b/kiss
+index e75945a..dcf9144 100755
+--- a/kiss
++++ b/kiss
+@@ -1212,13 +1212,8 @@ pkg_conflicts() {
+     tmp_file "$_pkg" manifest-files
+     tmp_file "$_pkg" found-conflicts
+ 
+-    # Filter the tarball's manifest and select only files. Resolve all
+-    # symlinks in file paths as well.
+-    while read -r file; do case $file in *[!/])
+-        resolve_path "$file"
+-
+-        printf '%s\n' "$_rpath"
+-    esac done < "$PWD/$pkg_db/$_pkg/manifest" > "$_tmp_file_pre"
++    # Filter the tarball's manifest and select only files.
++    grep -ve "/$" "$PWD/$pkg_db/$_pkg/manifest" > "$_tmp_file_pre"
+ 
+     cd "$tar_dir/$_pkg"
+     set +f

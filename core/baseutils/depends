@@ -1,20 +1,22 @@
 awk
 bc
+bzip2
+dash
+kbd
+kmod
 less
+libarchive
 libbsd make
 libmd make
 musl-fts make
 ncurses make
 opatch
-pkgconf make
-dash
-kbd
-kmod
-libarchive
-unzip
-shadow
-util-linux
-bzip2
 pigz
+pkgconf make
+procps-ng
+psmisc
+shadow
+unzip
+util-linux
 xz
 zlib

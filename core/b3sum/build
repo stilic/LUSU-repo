@@ -8,13 +8,15 @@ cc -fPIC -msse4.1 -c blake3_sse41.c
 cc -fPIC -mavx2 -c blake3_avx2.c
 cc -fPIC -mavx512f -mavx512vl -c blake3_avx512.c
 
-cc -shared -o libblake3.so *.o
-cc -static -o b3sum b3sum.c *.o
+ar rcs libblake3.a *.o
+cc -o b3sum b3sum.c libblake3.a
 
-mkdir -p "$1/usr/lib" \
+mkdir -p "$1/usr/include" \
+    "$1/usr/lib" \
     "$1/usr/bin" \
     "$1/usr/share/man/man1"
 
-cp libblake3.so "$1/usr/lib"
+cp blake3.h "$1/usr/include"
+cp libblake3.a "$1/usr/lib"
 cp b3sum "$1/usr/bin"
 cp b3sum.1 "$1/usr/share/man/man1"

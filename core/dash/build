@@ -1,7 +1,10 @@
 #!/bin/sh -e
 
 ./configure \
-    --prefix=/usr
+    LIBS="-ledit -ltinfo" \
+    --prefix=/usr \
+    --enable-static \
+    --with-libedit
 
 make
 make DESTDIR="$1" install

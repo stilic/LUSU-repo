@@ -1,0 +1,24 @@
+diff -ura a/kiss b/kiss
+--- a/kiss
++++ b/kiss
+@@ -677,9 +677,9 @@
+         */sbin/?*[!/]|*/bin/?*[!/]|*/lib/?*[!/]|\
+         */lib??/?*[!/]|*/lib???/?*[!/]|*/lib????/?*[!/])
+ 
+-        case $(od -A o -t c -N 18 "$pkg_dir/$1$file") in
++        case $(od -A n -t c -N 18 "$pkg_dir/$1$file") in
+             # REL (object files (.o), static libraries (.a)).
+-            *177*E*L*F*0000020\ 001\ *|*\!*\<*a*r*c*h*\>*)
++            *177*E*L*F*"$newline"*001\ *|*\!*\<*a*r*c*h*\>*)
+                 run strip -g -R .comment -R .note "$pkg_dir/$1$file"
+             ;;
+ 
+@@ -687,7 +687,7 @@
+             # Shared libraries keep global symbols in a separate ELF section
+             # called '.dynsym'. '--strip-all/-s' does not touch the dynamic
+             # symbol entries which makes this safe to do.
+-            *177*E*L*F*0000020\ 00[23]\ *)
++            *177*E*L*F*"$newline"*00[23]\ *)
+                 run strip -s -R .comment -R .note "$pkg_dir/$1$file"
+             ;;
+         esac

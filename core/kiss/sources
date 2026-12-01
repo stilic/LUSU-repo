@@ -5,3 +5,4 @@ files/kiss-boot
 files/kiss-outdated
 patches/bsd-cp.patch
 patches/bsd-grep.patch
+patches/bsd-od.patch

@@ -2,5 +2,4 @@ file
 linux-headers make
 ncurses
 pam
-readline
 zlib

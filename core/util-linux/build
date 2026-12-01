@@ -12,6 +12,7 @@ patch -p1 < posix.patch
     --enable-libblkid \
     --enable-fsck \
     --enable-chfn-chsh \
+    --disable-nls \
     --disable-chfn-chsh-password \
     --disable-kill \
     --disable-cal \
@@ -28,7 +29,8 @@ patch -p1 < posix.patch
     --disable-rpath \
     --without-udev \
     --without-python \
-    --without-systemd
+    --without-systemd \
+    --without-readline
 
 make
 make DESTDIR="$1" install

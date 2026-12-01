@@ -3,7 +3,8 @@
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \
-    --libexecdir=/usr/lib
+    --libexecdir=/usr/lib \
+    --disable-nls
 
 make
 make DESTDIR="$1" install

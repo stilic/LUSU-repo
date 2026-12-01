@@ -4,4 +4,3 @@ libedit
 libseccomp
 nettle
 pkgconf make
-readline

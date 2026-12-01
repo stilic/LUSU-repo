@@ -1,0 +1,15 @@
+diff --git a/docs/manpage.md b/docs/manpage.md
+index 6434ede..9798e3f 100644
+--- a/docs/manpage.md
++++ b/docs/manpage.md
+@@ -1,6 +1,9 @@
+-booster(1) -- fast and secure initramfs generator
++booster 1 "February 2024" booster "User Manual"
+ =================================================
+ 
++## NAME
++booster - fast and secure initramfs generator
++
+ ## DESCRIPTION
+ **Booster** is a tool to create initramfs images needed at the early stage of Linux boot process. Booster is made with speed and full disk encryption use-case in mind.
+ 

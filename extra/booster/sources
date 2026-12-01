@@ -1,1 +1,2 @@
 https://github.com/anatol/booster/archive/refs/tags/0.12.tar.gz
+patches/go-md2man-compat.patch

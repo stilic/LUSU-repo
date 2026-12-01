@@ -4,6 +4,8 @@ export GOPATH="$PWD/go"
 export GO111MODULE=on
 export GOFLAGS="-modcacherw -trimpath"
 
+patch -p1 < go-md2man-compat.patch
+
 cd generator
 go build --ldflags="-X main.imageModulesDir=/lib/modules/ \
     -X main.firmwareDir=/lib/firmware/ "
@@ -13,9 +15,19 @@ cd init
 CGO_ENABLED=0 go build -buildmode=default
 cd "$OLDPWD"
 
-mkdir -p "$1/etc/" "$1/usr/bin/" "$1/usr/lib/booster/"
+mkdir -p \
+    "$1/etc" \
+    "$1/usr/bin" \
+    "$1/usr/lib/booster" \
+    "$1/usr/share/man/man1"
+
 cat > "$1/etc/booster.yaml" << EOF
 compression: gzip
 EOF
-cp generator/generator "$1"/usr/bin/booster
-cp init/init "$1"/usr/lib/booster/init
+
+cp generator/generator "$1/usr/bin/booster"
+cp init/init "$1/usr/lib/booster"
+
+go-md2man \
+    -in docs/manpage.md \
+    -out "$1/usr/share/man/man1/booster.1"

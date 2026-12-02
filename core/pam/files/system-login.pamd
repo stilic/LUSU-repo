@@ -13,6 +13,6 @@ session include system-auth
 session optional pam_motd.so motd=/etc/motd
 session optional pam_mail.so dir=/var/mail standard quiet
 session optional pam_keyinit.so force revoke
-session optional pam_turnstile.so
 session optional pam_ck_connector.so nox11
+session optional pam_turnstile.so
 session required pam_env.so

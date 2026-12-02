@@ -1,9 +1,12 @@
 #!/bin/sh -e
 
-./configure \
-    --prefix=/usr \
-    --disable-maintainer-mode \
-    --with-onigurama=builtin
+export GOPATH="$PWD/go"
+export GO111MODULE=on
 
-make
-make DESTDIR="$1" install
+go build \
+    -modcacherw \
+    -trimpath \
+    ./cmd/gojq
+
+mkdir -p "$1/usr/bin"
+cp gojq "$1/usr/bin/jq"

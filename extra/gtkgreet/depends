@@ -1,0 +1,9 @@
+cairo
+gdk-pixbuf
+gettext make
+glib
+gtk+3
+gtk+3-layer-shell
+json-c
+meson make
+scdoc make

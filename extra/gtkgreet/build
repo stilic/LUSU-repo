@@ -1,0 +1,16 @@
+#!/bin/sh -e
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    output
+
+ninja -C output
+ninja -C output install
+
+mkdir -p "$1/etc/greetd"
+cat > "$1/etc/greetd/environments" <<EOF
+labwc
+sh
+EOF

@@ -1,3 +1,4 @@
-git+https://git.gay/amything/consolekitten#4b5c2038c01b157a1b938b4f07528e4300a5408f
+git+https://git.gay/amything/consolekitten#43c420c0d4a9baab2f50a38f8f69a5268e1a520c
 files/consolekitten.run
 files/consolekitten.setup
+patches/0001-fix-manager-session-attach-local-VT-sessions.patch

@@ -1,0 +1,85 @@
+From 61eb0fdea41627ea1fbe9797b5be6a7fdd0a80d4 Mon Sep 17 00:00:00 2001
+From: stilic <lateman-jpeg@outlook.fr>
+Date: Wed, 2 Dec 2026 22:02:04 +0100
+Subject: [PATCH] fix(manager,session): attach local VT sessions without
+ x11-display to seat0 and dup TakeDevice fd
+
+---
+ src/ck-manager.c | 16 +++++++---------
+ src/ck-session.c |  6 +++++-
+ 2 files changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/src/ck-manager.c b/src/ck-manager.c
+index 7abe3ce..0183b5a 100644
+--- a/src/ck-manager.c
++++ b/src/ck-manager.c
+@@ -2530,13 +2530,10 @@ static CkSeat *find_seat_for_session(CkManager *manager, CkSession *session) {
+ 
+     g_debug("find_seat_for_session vtnr returned: %d", vtnr);
+ 
+-    if (IS_STR_SET(x11_display) && IS_STR_SET(x11_display_device) &&
++    if ((IS_STR_SET(x11_display) || IS_STR_SET(x11_display_device) ||
++        IS_STR_SET(display_device)) &&
+         !IS_STR_SET(remote_host_name) && is_local == TRUE) {
+         is_static_x11 = TRUE;
+-    } else if (!IS_STR_SET(x11_display) && !IS_STR_SET(x11_display_device) &&
+-               IS_STR_SET(display_device) && !IS_STR_SET(remote_host_name) &&
+-               is_local == TRUE) {
+-        is_static_text = TRUE;
+     }
+ 
+     if ((is_static_x11 || is_static_text) && vtnr > 0) {
+@@ -2684,6 +2681,11 @@ static void open_session_for_leader(CkManager *manager, CkSessionLeader *leader,
+     g_hash_table_insert(manager->priv->sessions, g_strdup(ssid),
+                         g_object_ref(session));
+ 
++    /* set the is_local flag for the session */
++    g_debug("setting session %s is_local %s", ssid,
++            is_local ? "TRUE" : "FALSE");
++    ck_session_set_is_local(session, is_local, NULL);
++
+     /* Add to seat */
+     seat = find_seat_for_session(manager, session);
+     if (seat == NULL) {
+@@ -2693,10 +2695,6 @@ static void open_session_for_leader(CkManager *manager, CkSessionLeader *leader,
+ 
+     ck_seat_add_session(seat, session, NULL);
+ 
+-    /* set the is_local flag for the session */
+-    g_debug("setting session %s is_local %s", ssid,
+-            is_local ? "TRUE" : "FALSE");
+-    ck_session_set_is_local(session, is_local, NULL);
+ 
+     manager_update_system_idle_hint(manager);
+     g_signal_connect(CONSOLE_KIT_SESSION(session), "idle-hint-changed",
+diff --git a/src/ck-session.c b/src/ck-session.c
+index 828bd47..8cfe15d 100644
+--- a/src/ck-session.c
++++ b/src/ck-session.c
+@@ -1944,6 +1944,7 @@ static gboolean dbus_take_device(ConsoleKitSession *object,
+     CkDevice *device;
+     const gchar *sender = g_dbus_method_invocation_get_sender(invocation);
+     gint fd = -1;
++    gint fd2 = -1;
+     GUnixFDList *out_fd_list = NULL;
+ 
+     TRACE();
+@@ -1978,11 +1979,14 @@ static gboolean dbus_take_device(ConsoleKitSession *object,
+         return TRUE;
+     }
+ 
+-    out_fd_list = g_unix_fd_list_new_from_array(&fd, 1);
++    /* we need to copy this, because gdbus closes the fd on us */
++    fd2 = dup(fd);
++    out_fd_list = g_unix_fd_list_new_from_array(&fd2, 1);
+ 
+     console_kit_session_complete_take_device(
+         object, invocation, out_fd_list, g_variant_new_handle(0),
+         console_kit_session_get_active(object));
++    g_clear_object(&out_fd_list);
+     return TRUE;
+ }
+ 
+-- 
+2.52.0
+

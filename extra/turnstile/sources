@@ -2,4 +2,3 @@ https://github.com/chimera-linux/turnstile/archive/refs/tags/v0.1.11.tar.gz
 files/turnstiled.run
 patches/nitro.patch
 patches/llvm23.patch
-patches/consolekit.patch

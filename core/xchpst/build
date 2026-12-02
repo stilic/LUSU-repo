@@ -1,0 +1,12 @@
+#!/bin/sh -e
+
+make prefix=/usr xchpst
+
+mkdir -p \
+    "$1/usr/bin" \
+    "$1/usr/share/man/man8"
+
+cp xchpst "$1/usr/bin"
+ln -s xchpst "$1/usr/bin/chpst"
+
+cp xchpst.8 "$1/usr/share/man/man8"

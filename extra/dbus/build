@@ -17,5 +17,14 @@ ninja -C build install
 mkdir -p \
     "$1/etc/sv/dbus" \
     "$1/etc/sv/user/dbus"
+
 cp dbus.run "$1/etc/sv/dbus/run"
+
 cp dbus-user.run "$1/etc/sv/user/dbus/run"
+# Don't start the service by default, let the user start it once it's needed.
+touch "$1/etc/sv/user/dbus/down"
+
+# Required to avoid delay while logging in.
+for dir in "$1/etc/sv/dbus" "$1/etc/sv/user/dbus"; do
+    printf '3\n' > "$dir/notification-fd"
+done

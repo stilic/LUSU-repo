@@ -1,0 +1,21 @@
+#!/bin/sh -e
+
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
+
+export DESTDIR="$1"
+
+meson setup \
+    -Dprefix=/usr \
+    -Ddinit=disabled \
+    -Drunit=disabled \
+    -Dnitro=enabled \
+    -Ddefault_backend=nitro \
+    output
+
+ninja -C output
+ninja -C output install
+
+mkdir -p "$1/etc/sv/turnstiled"
+cp turnstiled.run "$1/etc/sv/turnstiled/run"

@@ -1,0 +1,19 @@
+From 8e7b7ebcbd3c422ed943f85b583ee42e91bd396f Mon Sep 17 00:00:00 2001
+From: Wesley Moore <wes@wezm.net>
+Date: Sat, 28 Nov 2026 13:15:29 +1000
+Subject: [PATCH] fix build on LLVM23
+
+---
+ src/exec_utils.cc | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/exec_utils.cc b/src/exec_utils.cc
+index c48f833..7b4b3a6 100644
+--- a/src/exec_utils.cc
++++ b/src/exec_utils.cc
+@@ -1,4 +1,5 @@
+ #include <cstring>
++#include <cerrno>
+ 
+ #include <pwd.h>
+ #include <grp.h>

@@ -1,0 +1,721 @@
+From b40f96aa55b1a3f91473a97c36c5b9030c7090a4 Mon Sep 17 00:00:00 2001
+From: stilic <lateman-jpeg@outlook.fr>
+Date: Thu, 3 Dec 2026 11:02:50 +0100
+Subject: [PATCH] Revert "rewrite network backend"
+
+This reverts commit 3699f2146544f9a213fc97356a6390c4449c6bb0.
+---
+ src/core/system/mod.rs                    |  10 -
+ src/core/system/network.rs                | 129 +++++++++++++
+ src/core/system/network/mod.rs            |  37 ----
+ src/core/system/network/networkmanager.rs | 211 ----------------------
+ src/core/system/network/types.rs          |  39 ----
+ src/main.rs                               |   4 +-
+ src/ui/widgets/system/connect.rs          |  18 +-
+ src/ui/widgets/system/imp.rs              | 128 ++++---------
+ src/ui/widgets/system/mod.rs              |   7 +-
+ 9 files changed, 180 insertions(+), 403 deletions(-)
+ create mode 100644 src/core/system/network.rs
+ delete mode 100644 src/core/system/network/mod.rs
+ delete mode 100644 src/core/system/network/networkmanager.rs
+ delete mode 100644 src/core/system/network/types.rs
+
+diff --git a/src/core/system/mod.rs b/src/core/system/mod.rs
+index 4336f89..fb8472b 100644
+--- a/src/core/system/mod.rs
++++ b/src/core/system/mod.rs
+@@ -42,13 +42,3 @@ pub trait SystemModule {
+     }
+     async fn set_async(_: Self::ReturnType) {}
+ }
+-
+-use crate::core::{Module, RUNTIME};
+-
+-pub use network::Networks;
+-
+-pub fn init() {
+-    RUNTIME.spawn(async {
+-        Networks::init().await;
+-    });
+-}
+diff --git a/src/core/system/network.rs b/src/core/system/network.rs
+new file mode 100644
+index 0000000..8a4e085
+--- /dev/null
++++ b/src/core/system/network.rs
+@@ -0,0 +1,129 @@
++use futures::StreamExt;
++use nmrs::{ActiveConnection, ActiveConnectionState, NetworkManager, NetworkSnapshot};
++
++use crate::{bus, core::RUNTIME, system::SystemModule};
++
++#[derive(Clone, Default)]
++pub struct NetworkStats {
++    pub wifi_strength: f32,
++    pub wifi_ssid: String,
++    pub wifi_connected: bool,
++    pub wifi_on: bool,
++    pub has_wireless: bool,
++    pub eth_connected: bool,
++}
++
++pub struct NetworkModule;
++
++impl NetworkModule {
++    fn stats_from_snapshot(snapshot: NetworkSnapshot) -> NetworkStats {
++        let mut stats = NetworkStats {
++            wifi_strength: 0.,
++            wifi_ssid: "N/A".to_string(),
++            wifi_connected: false,
++            wifi_on: snapshot.wifi.enabled && snapshot.wifi.hardware_enabled,
++            has_wireless: snapshot.wifi.present,
++            eth_connected: false,
++        };
++
++        for connection in snapshot.active_connections {
++            match connection {
++                ActiveConnection::Wired(wired)
++                    if wired.state == ActiveConnectionState::Activated =>
++                {
++                    stats.eth_connected = true;
++                }
++                ActiveConnection::Wifi(wifi) if wifi.state == ActiveConnectionState::Activated => {
++                    stats.wifi_ssid = wifi.ssid;
++                    stats.wifi_strength = f32::from(wifi.strength.unwrap_or(0)) / 100.;
++                    stats.wifi_connected = true;
++                }
++                _ => {}
++            }
++        }
++
++        stats
++    }
++
++    async fn send_current_stats(network: &NetworkManager) {
++        let Some(stats) = network
++            .snapshot()
++            .await
++            .map(Self::stats_from_snapshot)
++            .inspect_err(|err| eprintln!("Failed to read network state: {err}"))
++            .ok()
++        else {
++            return;
++        };
++
++        let _ = Self::bus().send(stats);
++    }
++}
++
++impl SystemModule for NetworkModule {
++    type ReturnType = NetworkStats;
++
++    bus!(NetworkModule);
++
++    fn get() -> Option<Self::ReturnType> {
++        unreachable!("Use NetworkModule::get_async() instead.");
++    }
++
++    fn set(_: Self::ReturnType) {
++        unreachable!("Use NetworkModule::set_async() instead.");
++    }
++
++    async fn get_async() -> Option<Self::ReturnType> {
++        let network = NetworkManager::new()
++            .await
++            .inspect_err(|err| eprintln!("Failed to connect to NetworkManager: {err}"))
++            .ok()?;
++        network
++            .snapshot()
++            .await
++            .map(Self::stats_from_snapshot)
++            .inspect_err(|err| eprintln!("Failed to read network state: {err}"))
++            .ok()
++    }
++
++    async fn set_async(t: Self::ReturnType) {
++        let Some(nm) = NetworkManager::new()
++            .await
++            .inspect_err(|err| eprintln!("Failed to connect to NetworkManager: {err}"))
++            .ok()
++        else {
++            return;
++        };
++
++        if let Err(err) = nm.set_wireless_enabled(t.wifi_on).await {
++            eprintln!("Failed to set Wi-Fi state: {err}");
++        }
++    }
++
++    fn init() {
++        RUNTIME.spawn(async move {
++            let Ok(network) = NetworkManager::new().await.inspect_err(|err| {
++                eprintln!("Failed to connect to NetworkManager: {err}");
++            }) else {
++                return;
++            };
++
++            Self::send_current_stats(&network).await;
++
++            let Ok(mut events) = network.network_events().await.inspect_err(|err| {
++                eprintln!("Failed to monitor network state: {err}");
++            }) else {
++                return;
++            };
++
++            while let Some(event) = events.next().await {
++                if let Err(err) = event {
++                    eprintln!("Network monitor event failed: {err}");
++                    continue;
++                }
++
++                Self::send_current_stats(&network).await;
++            }
++        });
++    }
++}
+diff --git a/src/core/system/network/mod.rs b/src/core/system/network/mod.rs
+deleted file mode 100644
+index 3c58d69..0000000
+--- a/src/core/system/network/mod.rs
++++ /dev/null
+@@ -1,37 +0,0 @@
+-use futures::StreamExt;
+-use nmrs::{NetworkEvent, NetworkManager, NetworkSnapshot};
+-use tokio::sync::Mutex;
+-
+-use crate::{
+-    core::{ActionsReceiver, Bus},
+-    error, module, warn,
+-};
+-
+-pub mod types;
+-
+-use types::{Device, DeviceState, Network};
+-
+-static STATE: LazyLock<Mutex<Option<NetworkSnapshot>>> = LazyLock::new(|| Mutex::new(None));
+-
+-#[derive(Clone, Debug)]
+-pub enum Event {
+-    Devices(Vec<Device>),
+-    Networks(Vec<Network>),
+-}
+-
+-#[derive(Clone, Debug)]
+-pub enum Action {
+-    Scan,
+-    /// Sets (all) radio devices to be enabled/disabled
+-    Radio(bool),
+-}
+-
+-pub struct Networks;
+-
+-module!(Networks {
+-    event: Event,
+-    action: Action
+-});
+-
+-/// NetworkManager impls for Networks
+-mod networkmanager;
+diff --git a/src/core/system/network/networkmanager.rs b/src/core/system/network/networkmanager.rs
+deleted file mode 100644
+index 098c23f..0000000
+--- a/src/core/system/network/networkmanager.rs
++++ /dev/null
+@@ -1,211 +0,0 @@
+-use super::*;
+-
+-/// NetworkManager/nmrs implementation of Networks
+-impl Networks {
+-    pub(super) async fn _init(bus: &Bus<Event>, arx: ActionsReceiver<Action>) {
+-        let manager = match NetworkManager::new().await {
+-            Ok(m) => m,
+-            Err(err) => {
+-                warn!("Failed to connect to NetworkManager: {err}");
+-                return;
+-            }
+-        };
+-
+-        *STATE.lock().await = manager.snapshot().await.ok();
+-
+-        // Spawn event listener
+-        let ev = {
+-            let manager = manager.clone();
+-            let bus = bus.clone();
+-            tokio::spawn(async move {
+-                let mut event_stream = match manager.network_events().await {
+-                    Ok(e) => e,
+-                    Err(err) => {
+-                        error!("NetworkManager backend failed to initialize: {err}");
+-                        return;
+-                    }
+-                };
+-
+-                while let Some(nm_event) = event_stream.next().await {
+-                    let snapshot = manager.snapshot().await;
+-                    *STATE.lock().await = snapshot.as_ref().ok().cloned();
+-                    match Networks::handle(snapshot, nm_event).await {
+-                        Ok(e) => {
+-                            for e in e {
+-                                let _ = bus.send(e);
+-                            }
+-                        }
+-                        Err(e) => warn!("NetworkManager bakend failed to connect over D-Bus: {e}"),
+-                    }
+-                }
+-            })
+-        };
+-
+-        // Spawn actions listener
+-        let ac = tokio::spawn(async move {
+-            while let Ok(action) = arx.recv().await {
+-                let _ = match action {
+-                    Action::Scan => manager.scan_networks(None).await,
+-                    Action::Radio(r) => manager.set_wireless_enabled(r).await,
+-                };
+-            }
+-        });
+-
+-        let _ = ev.await;
+-        let _ = ac.await;
+-        error!("NetworkManager backend failed unexpectedly");
+-    }
+-
+-    pub(super) async fn _state() -> Vec<Event> {
+-        let snapshot = if let Some(s) = STATE.lock().await.clone() {
+-            s
+-        } else if let Ok(nm) = NetworkManager::new().await
+-            && let Ok(s) = nm.snapshot().await
+-        {
+-            s
+-        } else {
+-            return vec![];
+-        };
+-        vec![
+-            Event::Devices(Networks::devices(&snapshot)),
+-            Event::Networks(Networks::networks(&snapshot)),
+-        ]
+-    }
+-
+-    /// Handles a NetworkManager event.
+-    async fn handle(
+-        snapshot: nmrs::Result<NetworkSnapshot>,
+-        _event: nmrs::Result<NetworkEvent>,
+-    ) -> nmrs::Result<Vec<Event>> {
+-        let snapshot = snapshot?;
+-        // TODO i'm not handling events because when i try it gets fucked. this is a Problem
+-        Ok(vec![
+-            Event::Devices(Networks::devices(&snapshot)),
+-            Event::Networks(Networks::networks(&snapshot)),
+-        ])
+-    }
+-
+-    /// Lists all devices, and converts from nmrs types to our more generic types.
+-    /// NOTE that in the future, we might have to change our types as per other
+-    /// implementations (e.g. iwd); I don't know if my types are generic enough or
+-    /// represent only NetworkManager concepts...
+-    fn devices(snap: &NetworkSnapshot) -> Vec<Device> {
+-        snap.wifi_devices
+-            .iter()
+-            .map(|d| (d.state.clone(), d.interface.clone(), true))
+-            .chain(
+-                snap.wired_devices
+-                    .iter()
+-                    .map(|d| (d.state.clone(), d.interface.clone(), false)),
+-            )
+-            .flat_map(|d| {
+-                Some(Device {
+-                    state: match d.0 {
+-                        nmrs::DeviceState::Unavailable => DeviceState::Disabled,
+-                        nmrs::DeviceState::Disconnected => DeviceState::Enabled,
+-                        nmrs::DeviceState::Activated => DeviceState::Active,
+-                        nmrs::DeviceState::Prepare
+-                        | nmrs::DeviceState::Config
+-                        | nmrs::DeviceState::NeedAuth
+-                        | nmrs::DeviceState::IpConfig
+-                        | nmrs::DeviceState::IpCheck
+-                        | nmrs::DeviceState::Secondaries
+-                        | nmrs::DeviceState::Deactivating => DeviceState::Loading,
+-                        _ => return None,
+-                    },
+-                    radio: d.2,
+-                    name: d.1,
+-                })
+-            })
+-            .collect()
+-    }
+-
+-    /// Lists all saved networks, access points, etc
+-    fn networks(snap: &NetworkSnapshot) -> Vec<Network> {
+-        let eth = snap
+-            .saved_connections
+-            .iter()
+-            .filter(|n| n.connection_type.contains("ethernet"))
+-            .map(|n| Network::from_saved(n.clone(), Networks::is_active(snap, &n.uuid), None));
+-        let radio = snap
+-            .access_points
+-            .iter()
+-            .filter(|n| n.ssid != "<Hidden Network>")
+-            .map(|n| {
+-                if let Some(conn) = snap.saved_connections.iter().find(|s| {
+-                    if let nmrs::SettingsSummary::Wifi {
+-                        ref ssid, ref band, ..
+-                    } = s.summary
+-                    {
+-                        &n.ssid == ssid
+-                            && match band.clone() {
+-                                Some(s) if s == "a" => n.frequency_mhz > 5000,
+-                                Some(_) => n.frequency_mhz <= 5000,
+-                                _ => true,
+-                            }
+-                    } else {
+-                        false
+-                    }
+-                }) {
+-                    Network::from_saved(
+-                        conn.clone(),
+-                        Networks::is_active(snap, &conn.uuid),
+-                        Some(n.clone()),
+-                    )
+-                } else {
+-                    Network::from_unknown_wireless(n.clone())
+-                }
+-            });
+-        eth.chain(radio).collect()
+-    }
+-
+-    fn is_active(snapshot: &NetworkSnapshot, uuid: &str) -> bool {
+-        snapshot
+-            .active_connections
+-            .iter()
+-            .find(|c| match c {
+-                nmrs::ActiveConnection::Wired(con) => con.uuid == uuid,
+-                nmrs::ActiveConnection::Wifi(con) => con.uuid == uuid,
+-                _ => false,
+-            })
+-            .is_some()
+-    }
+-}
+-
+-/// Impls to create a Network from nmrs/NetworkManager structures
+-impl Network {
+-    pub fn from_unknown_wireless(net: nmrs::AccessPoint) -> Network {
+-        Self {
+-            kind: types::NetworkKind::Wireless {
+-                ssid: net.ssid,
+-                band: net.frequency_mhz,
+-                strength: Some(net.strength),
+-                //security: net.security,
+-            },
+-            ident: types::NetworkIdentity::Unknown,
+-        }
+-    }
+-
+-    pub fn from_saved(
+-        conn: nmrs::SavedConnection,
+-        active: bool,
+-        net: Option<nmrs::AccessPoint>,
+-    ) -> Network {
+-        Self {
+-            kind: if let Some(net) = net {
+-                types::NetworkKind::Wireless {
+-                    ssid: net.ssid,
+-                    band: net.frequency_mhz,
+-                    strength: Some(net.strength),
+-                    //security: net.security,
+-                }
+-            } else {
+-                types::NetworkKind::Wired { id: conn.id }
+-            },
+-            ident: types::NetworkIdentity::Known {
+-                uuid: conn.uuid,
+-                active,
+-            },
+-        }
+-    }
+-}
+diff --git a/src/core/system/network/types.rs b/src/core/system/network/types.rs
+deleted file mode 100644
+index c140d54..0000000
+--- a/src/core/system/network/types.rs
++++ /dev/null
+@@ -1,39 +0,0 @@
+-#[derive(Clone, Debug)]
+-pub enum DeviceState {
+-    Disabled,
+-    Enabled,
+-    Loading,
+-    Active,
+-}
+-
+-#[derive(Clone, Debug)]
+-pub struct Device {
+-    pub state: DeviceState,
+-    pub name: String,
+-    pub radio: bool,
+-}
+-
+-#[derive(Clone, Debug)]
+-pub enum NetworkKind {
+-    Wireless {
+-        ssid: String,
+-        band: u32,
+-        strength: Option<u8>,
+-        //security: nmrs::SecurityFeatures,
+-    },
+-    Wired {
+-        id: String,
+-    },
+-}
+-
+-#[derive(Debug, Clone)]
+-pub enum NetworkIdentity {
+-    Known { uuid: String, active: bool },
+-    Unknown,
+-}
+-
+-#[derive(Clone, Debug)]
+-pub struct Network {
+-    pub kind: NetworkKind,
+-    pub ident: NetworkIdentity,
+-}
+diff --git a/src/main.rs b/src/main.rs
+index a0d8fb8..aa0412b 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -2,7 +2,7 @@ use adw::prelude::*;
+ use arg::Args;
+ 
+ use crate::core::{
+-    Module, dbus,
++    dbus,
+     system::{self, SystemModule},
+ };
+ 
+@@ -31,9 +31,9 @@ fn main() {
+         system::ppd::PpdModule::init();
+         system::battery::BatteryModule::init();
+         system::bluetooth::BluetoothModule::init();
++        system::network::NetworkModule::init();
+         system::brightness::BrightnessModule::init();
+         system::sound::VolumeModule::init();
+-        system::init();
+         dbus::init();
+     });
+     // Run
+diff --git a/src/ui/widgets/system/connect.rs b/src/ui/widgets/system/connect.rs
+index 4f95260..6d13e37 100644
+--- a/src/ui/widgets/system/connect.rs
++++ b/src/ui/widgets/system/connect.rs
+@@ -1,7 +1,4 @@
+-use crate::{
+-    core::{Module, system::network},
+-    ui::components::action_button::ActionButton,
+-};
++use crate::ui::components::action_button::ActionButton;
+ 
+ use super::*;
+ 
+@@ -34,7 +31,16 @@ fn networks(popover_networks: ActionButton) {
+         let active = button.active();
+         button.set_icon_name(Some("content-loading-symbolic"));
+         glib::MainContext::default().spawn_local(async move {
+-            network::Networks::act(network::Action::Radio(active)).await;
++            let stats = system::network::NetworkModule::get_async().await.unwrap();
++            if stats.has_wireless && !stats.eth_connected {
++                system::network::NetworkModule::set_async(NetworkStats {
++                    wifi_on: active, // TODO toggle ethernet if not has_wireless/ethernet off
++                    ..Default::default()
++                })
++                .await;
++            } else {
++                button.set_active(!active);
++            }
+         });
+     });
+ }
+@@ -53,7 +59,7 @@ fn ppd(popover_ppd: ActionButton) {
+     });
+ }
+ 
+-fn power(popover_power: ToggleButton, power_menu_revealer: gtk::Revealer) {
++fn power(popover_power: ToggleButton, power_menu_revealer: Revealer) {
+     popover_power.connect_clicked(clone!(
+         #[strong]
+         power_menu_revealer,
+diff --git a/src/ui/widgets/system/imp.rs b/src/ui/widgets/system/imp.rs
+index 4aba466..4c9d191 100644
+--- a/src/ui/widgets/system/imp.rs
++++ b/src/ui/widgets/system/imp.rs
+@@ -1,4 +1,4 @@
+-use crate::{core::Module, ui::components::action_button::ActionButton};
++use crate::ui::components::action_button::ActionButton;
+ 
+ use super::*;
+ 
+@@ -157,94 +157,38 @@ impl ControlCenter {
+     }
+ 
+     /// Update network indicator
+-    fn update_network(&self, event: network::Event) {
++    fn update_network(&self, network: NetworkStats) {
+         let indicator = self.indicator_networks.clone();
+-        let button = self.popover_networks.clone();
+-        let mut icon = None;
+-        match event {
+-            network::Event::Devices(devs) => {
+-                let mut active = false;
+-                let is_empty = devs.is_empty();
+-                for d in devs {
+-                    match d.state {
+-                        network::types::DeviceState::Active => {
+-                            active = true;
+-                            icon = if d.radio {
+-                                Some("network-wireless-connected-symbolic")
+-                            } else {
+-                                Some("network-wired-symbolic")
+-                            }
+-                        }
+-                        network::types::DeviceState::Loading => {
+-                            icon = if d.radio {
+-                                Some("network-wireless-acquiring-symbolic")
+-                            } else {
+-                                Some("network-wired-acquiring-symbolic")
+-                            };
+-                            active = true;
+-                        }
+-                        network::types::DeviceState::Enabled => {
+-                            icon = if d.radio {
+-                                Some("network-wireless-offline-symbolic")
+-                            } else {
+-                                Some("network-wired-disconnected-symbolic")
+-                            };
+-                            button.set_subtitle(None::<&str>);
+-                        }
+-                        network::types::DeviceState::Disabled => {
+-                            if icon.is_none() {
+-                                icon = if d.radio {
+-                                    Some("network-wireless-disabled-symbolic")
+-                                } else {
+-                                    Some("network-wired-disconnected-symbolic")
+-                                };
+-                                button.set_subtitle(None::<&str>);
+-                            }
+-                        }
+-                    }
+-                }
+-                if is_empty {
+-                    button.set_title("Networks");
+-                }
+-                indicator.set_visible(!is_empty);
+-                button.set_active(active);
+-            }
+-            network::Event::Networks(nets) => {
+-                for net in nets {
+-                    if let network::types::NetworkIdentity::Known { active: true, .. } = net.ident {
+-                        let name = match net.kind {
+-                            network::types::NetworkKind::Wireless { ssid, strength, .. } => {
+-                                button.set_title("Wi-Fi");
+-                                icon = strength.map(|s| {
+-                                    if s <= 25 {
+-                                        "network-wireless-signal-weak-symbolic"
+-                                    } else if s <= 50 {
+-                                        "network-wireless-signal-ok-symbolic"
+-                                    } else if s <= 75 {
+-                                        "network-wireless-signal-good-symbolic"
+-                                    } else {
+-                                        "network-wireless-signal-excellent-symbolic"
+-                                    }
+-                                });
+-                                ssid
+-                            }
+-                            network::types::NetworkKind::Wired { id } => {
+-                                button.set_title("Wired");
+-                                id
+-                            }
+-                        };
+-                        button.set_subtitle(Some(name.as_str()));
+-                        button.set_active(true);
+-                    }
++        let popover_networks = self.popover_networks.clone();
++        indicator.set_visible(network.wifi_on | network.eth_connected);
++        popover_networks.set_active(network.wifi_on | network.eth_connected);
++        popover_networks.set_subtitle(None::<&str>);
++        let icon = if network.eth_connected {
++            popover_networks.set_title("Wired");
++            "network-wired-symbolic"
++        } else if network.has_wireless || network.wifi_on {
++            if network.wifi_connected {
++                popover_networks.set_title("Wi-Fi");
++                popover_networks.set_subtitle(Some(network.wifi_ssid));
++                if network.wifi_strength <= 0.25 {
++                    "network-wireless-signal-weak-symbolic"
++                } else if network.wifi_strength <= 0.5 {
++                    "network-wireless-signal-ok-symbolic"
++                } else if network.wifi_strength <= 0.75 {
++                    "network-wireless-signal-good-symbolic"
++                } else {
++                    "network-wireless-signal-excellent-symbolic"
+                 }
++            } else if network.wifi_on {
++                "network-wireless-offline-symbolic"
++            } else {
++                "network-wireless-disabled-symbolic"
+             }
+-            _ => (),
+-        }
+-
+-        if icon.is_some() {
+-            button.set_icon_name(icon);
+-            indicator.set_icon_name(icon);
+-        }
++        } else {
++            "network-wired-disconnected-symbolic"
++        };
++        indicator.set_icon_name(Some(icon));
++        popover_networks.set_icon_name(Some(icon));
+     }
+ 
+     fn update_brightness(&self, brightness: f64) {
+@@ -344,16 +288,8 @@ impl ControlCenter {
+         listen!(battery::BatteryModule, update_battery);
+ 
+         // Networks
+-        let this = self.obj().clone();
+-        let mut rx = network::Networks::rx();
+-        glib::spawn_future_local(async move {
+-            for e in network::Networks::state().await {
+-                this.imp().update_network(e);
+-            }
+-            while let Ok(event) = rx.recv().await {
+-                this.imp().update_network(event);
+-            }
+-        });
++        init!(network::NetworkModule, update_network);
++        listen!(network::NetworkModule, update_network);
+ 
+         // Bluetooth
+         if let Some(blue) = system::bluetooth::BluetoothModule::get() {
+diff --git a/src/ui/widgets/system/mod.rs b/src/ui/widgets/system/mod.rs
+index 4f841b2..318683b 100644
+--- a/src/ui/widgets/system/mod.rs
++++ b/src/ui/widgets/system/mod.rs
+@@ -6,11 +6,14 @@ use std::cell::RefCell;
+ use super::*;
+ use crate::ui::dialog::base::ShellDialog;
+ use glib::{ControlFlow, SourceId, closure_local};
+-use gtk::{Button, Image, Label, Scale, ToggleButton, gio::MenuModel};
++use gtk::{Button, Image, Label, Revealer, Scale, ToggleButton, gio::MenuModel};
+ 
+ use crate::{
+     dialog_init, first, last, setup_css,
+-    system::{self, battery::BatteryStats, bluetooth::BluetoothStats, network, ppd::PowerProfile},
++    system::{
++        self, battery::BatteryStats, bluetooth::BluetoothStats, network::NetworkStats,
++        ppd::PowerProfile,
++    },
+     system::{SystemModule, sound::VolumeStats},
+ };
+ 
+-- 
+2.52.0
+

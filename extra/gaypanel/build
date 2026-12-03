@@ -1,5 +1,8 @@
 #!/bin/sh -e
 
+patch -p1 < 0001-Revert-rewrite-network-backend.patch
+rm -rf src/core/system/network
+
 cargo build --release --locked
 
 mkdir -p "$1/usr/bin"

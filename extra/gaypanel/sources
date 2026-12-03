@@ -1,1 +1,2 @@
 git+https://codeberg.org/pastthepixels/gaypanel#873389ef45a23f6432a8cce573fd9fb7b4dd765e
+patches/0001-Revert-rewrite-network-backend.patch

@@ -1,1 +1,3 @@
 https://github.com/kisslinux/init/archive/1.0.3.tar.gz
+files/x11.boot
+files/modules.boot

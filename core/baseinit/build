@@ -13,3 +13,10 @@ for bin in kpow kall; do
     "$CC" -o "$1/usr/bin/$bin" "bin/$bin.c" $CFLAGS -static
     cp -f "bin/$bin.c" "$1/usr/share/doc/kiss/init/$bin.c"
 done
+
+# Install custom rc.d hooks.
+mkdir -p "$1/etc/rc.d"
+cp -f \
+    x11.boot \
+    modules.boot \
+    "$1/etc/rc.d"

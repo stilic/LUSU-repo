@@ -1,7 +1,5 @@
 #!/bin/sh -e
 
-patch -p1 < 0001-fix-manager-session-attach-local-VT-sessions.patch
-
 # Disable gtk-doc.
 sed '/^GTKDOC_LIBS=/,/^endif$/d' doc/libconsolekit/Makefile.am > _
 mv _ doc/libconsolekit/Makefile.am

@@ -1,10 +1,8 @@
 #!/bin/sh -e
 
-cd src
-for patch in ../*.patch; do
+for patch in *.patch; do
     patch -p1 < "$patch"
 done
-cd ..
 
 export DESTDIR="$1"
 

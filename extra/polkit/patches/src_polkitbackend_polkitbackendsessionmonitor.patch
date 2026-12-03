@@ -1,9 +1,58 @@
-FreeBSD ConsoleKit is patched to return proper IDs instead D-Bus paths, so
+ConsoleKit 2.0 is changed to return proper IDs instead of D-Bus paths, so
 adapt Polkit to this case.
 
---- src/polkitbackend/polkitbackendsessionmonitor.c.orig	2025-12-17 16:14:53 UTC
-+++ src/polkitbackend/polkitbackendsessionmonitor.c
-@@ -384,7 +384,7 @@ polkit_backend_session_monitor_get_session_for_subject
+--- a/src/polkitbackend/polkitbackendsessionmonitor.c
++++ b/src/polkitbackend/polkitbackendsessionmonitor.c
+@@ -331,25 +331,31 @@
+     }
+   else if (POLKIT_IS_UNIX_SESSION (subject))
+     {
+-      gint uid;
+-      gchar *group;
++      const gchar *session_id;
++      gchar *session_path = NULL;
++      GVariant *result;
++      guint32 uid;
+ 
+-      if (!ensure_database (monitor, error))
+-        {
+-          g_prefix_error (error, "Error getting user for session: Error ensuring CK database at " CKDB_PATH ": ");
+-          goto out;
+-        }
++      session_id = polkit_unix_session_get_session_id (POLKIT_UNIX_SESSION (subject));
++      if (strncmp (session_id, "/org/freedesktop/ConsoleKit", strlen ("/org/freedesktop/ConsoleKit")) != 0)
++        session_path = g_build_path ("/", "/org/freedesktop/ConsoleKit", session_id, NULL);
+ 
+-      group = g_strdup_printf ("Session %s", polkit_unix_session_get_session_id (POLKIT_UNIX_SESSION (subject)));
+-      local_error = NULL;
+-      uid = g_key_file_get_integer (monitor->database, group, "uid", &local_error);
+-      if (local_error != NULL)
+-        {
+-          g_propagate_prefixed_error (error, local_error, "Error getting uid using " CKDB_PATH ": ");
+-          g_free (group);
+-          goto out;
+-        }
+-      g_free (group);
++      result = g_dbus_connection_call_sync (monitor->system_bus,
++                                            "org.freedesktop.ConsoleKit",
++                                            session_path ? session_path : session_id,
++                                            "org.freedesktop.ConsoleKit.Session",
++                                            "GetUnixUser",
++                                            NULL,
++                                            G_VARIANT_TYPE ("(u)"),
++                                            G_DBUS_CALL_FLAGS_NONE,
++                                            -1,
++                                            NULL,
++                                            error);
++      g_free (session_path);
++      if (result == NULL)
++        goto out;
++      g_variant_get (result, "(u)", &uid);
++      g_variant_unref (result);
+ 
+       ret = polkit_unix_user_new (uid);
+       matches = TRUE;
+@@ -384,7 +390,7 @@
  
    if (POLKIT_IS_UNIX_PROCESS (subject))
      {
@@ -12,7 +61,7 @@ adapt Polkit to this case.
        GVariant *result;
        result = g_dbus_connection_call_sync (monitor->system_bus,
                                              "org.freedesktop.ConsoleKit",
-@@ -399,14 +399,16 @@ polkit_backend_session_monitor_get_session_for_subject
+@@ -399,14 +405,16 @@
                                              error);
        if (result == NULL)
          goto out;
@@ -31,7 +80,7 @@ adapt Polkit to this case.
        GVariant *result;
  
        result = g_dbus_connection_call_sync (monitor->system_bus,
-@@ -438,8 +440,10 @@ polkit_backend_session_monitor_get_session_for_subject
+@@ -438,8 +446,10 @@
                                              error);
        if (result == NULL)
          goto out;
@@ -43,3 +92,73 @@ adapt Polkit to this case.
        g_variant_unref (result);
      }
    else
+@@ -461,39 +471,50 @@
+              PolkitSubject               *session,
+              const gchar                 *key_name)
+ {
++  const gchar *session_id;
++  const gchar *method_name;
++  gchar *session_path = NULL;
++  GVariant *result;
+   gboolean ret;
+-  gchar *group;
+   GError *error;
+ 
+   ret = FALSE;
+ 
+-  group = g_strdup_printf ("Session %s", polkit_unix_session_get_session_id (POLKIT_UNIX_SESSION (session)));
++  if (g_strcmp0 (key_name, "is_local") == 0)
++    method_name = "IsLocal";
++  else if (g_strcmp0 (key_name, "is_active") == 0)
++    method_name = "IsActive";
++  else
++    return FALSE;
+ 
+-  error = NULL;
+-  if (!ensure_database (monitor, &error))
+-    {
+-      g_printerr ("Error getting boolean `%s' in group `%s': Error ensuring CK database at " CKDB_PATH ": %s",
+-                  key_name,
+-                  group,
+-                  error->message);
+-      g_error_free (error);
+-      goto out;
+-    }
++  session_id = polkit_unix_session_get_session_id (POLKIT_UNIX_SESSION (session));
++  if (strncmp (session_id, "/org/freedesktop/ConsoleKit", strlen ("/org/freedesktop/ConsoleKit")) != 0)
++    session_path = g_build_path ("/", "/org/freedesktop/ConsoleKit", session_id, NULL);
+ 
+   error = NULL;
+-  ret = g_key_file_get_boolean (monitor->database, group, key_name, &error);
+-  if (error != NULL)
++  result = g_dbus_connection_call_sync (monitor->system_bus,
++                                        "org.freedesktop.ConsoleKit",
++                                        session_path ? session_path : session_id,
++                                        "org.freedesktop.ConsoleKit.Session",
++                                        method_name,
++                                        NULL,
++                                        G_VARIANT_TYPE ("(b)"),
++                                        G_DBUS_CALL_FLAGS_NONE,
++                                        -1,
++                                        NULL,
++                                        &error);
++  g_free (session_path);
++  if (result == NULL)
+     {
+-      g_printerr ("Error looking %s using " CKDB_PATH " for %s: %s\n",
+-                  key_name,
+-                  group,
+-                  error->message);
++      g_printerr ("Error calling %s on %s: %s\n", method_name, session_id, error->message);
+       g_error_free (error);
+       goto out;
+     }
+ 
++  g_variant_get (result, "(b)", &ret);
++  g_variant_unref (result);
++
+  out:
+-  g_free (group);
+   return ret;
+ }
+ 

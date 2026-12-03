@@ -4,3 +4,4 @@ TODO:
 - enable PIC everywhere to ensure nothing breaks
 - enable release builds everywhere
 - make services run as their own users
+- figure out why turnstile doesn't work when logging twice with greetd

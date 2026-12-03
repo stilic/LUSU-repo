@@ -1,2 +1,2 @@
 #!/bin/sh
-nitroctl wait-up dbus polkitd
+exec nitroctl wait-up dbus polkitd

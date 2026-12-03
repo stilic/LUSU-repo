@@ -76,6 +76,7 @@ sed 's/^vt =.*/vt = 7/' config.toml > "$1/etc/greetd/config.toml"
 
 mkdir -p "$1/etc/sv/greetd"
 cp greetd.run "$1/etc/sv/greetd/run"
+cp greetd.setup "$1/etc/sv/greetd/setup"
 
 mkdir -p "$1/etc/pam.d"
 cp greetd.pamd "$1/etc/pam.d/greetd"

@@ -1,0 +1,15 @@
+#!/bin/sh -e
+
+autoreconf -vif
+
+./configure \
+    --prefix=/usr \
+    --sbindir=/usr/bin \
+    --sysconfdir=/etc \
+    --with-unicode
+
+make
+make DESTDIR="$1" install
+
+mkdir -p "$1/etc/sv/metalog"
+cp metalog.run "$1/etc/sv/metalog/run"

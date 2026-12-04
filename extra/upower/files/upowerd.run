@@ -1,5 +1,7 @@
 #!/bin/sh
 
+exec 2>&1
+
 # upowerd doesn't work right if it starts before dbus and polkit
 if ! command -v nitroctl >/dev/null 2>&1; then
     sv check dbus polkitd >/dev/null || exit 1

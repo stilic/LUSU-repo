@@ -19,12 +19,17 @@ sed '/NETWORK_DIRS/s/systemd/udev/' \
     src/libsystemd/sd-network/network-util.h > _
 mv -f _ src/libsystemd/sd-network/network-util.h
 
+sed 's|echo @1@/\*/\*|printf "%s " @1@/*/*|' test/fuzz/meson.build > _
+mv _ test/fuzz/meson.build
+
 meson setup \
     --buildtype=release \
     -Dmode=release \
     -Dprefix=/usr \
     -Dlibc=musl \
     -Dsysvinit-path= \
+    -Dtests=false \
+    -Dfuzz-tests=false \
     -Dman=disabled \
     -Dblkid=enabled \
     -Dlibmount=enabled \
@@ -101,7 +106,6 @@ ninja -C output src/libudev/libudev.pc src/udev/udev.pc \
 # service
 mkdir -p "$1/etc/sv/udevd"
 cp udevd.run "$1/etc/sv/udevd/run"
-rm -f "$1/etc/sv/udevd/supervise" && ln -s /run/runit/supervise.udevd "$1/etc/sv/udevd/supervise"
 
 cd output
 
@@ -112,7 +116,10 @@ mkdir -p "$1/usr/lib/pkgconfig" "$1/usr/share/pkgconfig"
 
 # bin
 cp udevadm "$1/usr/bin/"
-rm -f "$1/usr/sbin/udevd" && ln -s ../bin/udevadm "$1/usr/sbin/udevd"
+
+rm -f "$1/usr/sbin/udevd"
+ln -s ../bin/udevadm "$1/usr/sbin/udevd"
+
 cp $udev_helpers "$1/usr/lib/udev/"
 
 # lib
@@ -122,8 +129,12 @@ for lib in libudev.so.*; do
     esac
     if [ -f "$lib" ] && [ ! -L "$lib" ]; then
         cp "$lib" "$1/usr/lib/"
-        rm -f "$1/usr/lib/libudev.so.1" && ln -s "$lib" "$1/usr/lib/libudev.so.1"
-        rm -f "$1/usr/lib/libudev.so" && ln -s libudev.so.1 "$1/usr/lib/libudev.so"
+
+        rm -f "$1/usr/lib/libudev.so.1"
+        ln -s "$lib" "$1/usr/lib/libudev.so.1"
+
+        rm -f "$1/usr/lib/libudev.so"
+        ln -s libudev.so.1 "$1/usr/lib/libudev.so"
     fi
 done
 cp ../src/libudev/libudev.h "$1/usr/include/"

@@ -1,8 +1,12 @@
 #!/bin/sh
+
+exec 2>&1
+
 install -m755 \
     -o messagebus \
     -g messagebus \
     -d /run/dbus
+
 dbus-uuidgen --ensure=/etc/machine-id
 exec dbus-daemon \
     --system \

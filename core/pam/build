@@ -4,6 +4,7 @@ export DESTDIR="$1"
 
 meson setup \
     -Dprefix=/usr \
+    -Dsbindir=/usr/bin \
     -Dlogind=disabled \
     -Delogind=disabled \
     -Dnis=disabled \

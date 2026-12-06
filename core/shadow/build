@@ -17,7 +17,9 @@ autoreconf -vif
 ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \
+    --bindir=/usr/bin \
     --sbindir=/usr/bin \
+    --sysconfdir=/etc \
     --enable-man \
     --disable-nls \
     --disable-logind \

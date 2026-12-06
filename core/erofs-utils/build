@@ -7,6 +7,7 @@ autoreconf -vif
     --sbindir=/usr/bin/ \
     --enable-multithreading \
     --without-uuid \
+    --without-xxhash \
     --without-libzstd \
     --without-libcurl \
     --without-openssl \

@@ -11,5 +11,6 @@ autoreconf -vif
 make
 make DESTDIR="$1" install
 
-mkdir -p "$1/etc/sv/metalog"
-cp metalog.run "$1/etc/sv/metalog/run"
+# Directly install metalog into /etc/nitro so that it's enabled by default.
+mkdir -p "$1/etc/nitro/LOG"
+cp LOG.run "$1/etc/nitro/LOG/run"

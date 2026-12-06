@@ -1,15 +1,19 @@
 #!/bin/sh -e
 
-patch -p1 < no-bash.patch
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
 
 mk() {
     make \
         CC="$CC" \
-        GOLANG=no \
         PREFIX=/usr \
         SBINDIR=/usr/bin \
         LIBDIR=/usr/lib \
         PKGCONFIGDIR=/usr/lib/pkgconfig \
+        GOLANG=no \
+        USE_GPERF=no \
+        PAM_CAP=no \
         RAISE_SETFCAP=no \
         INDENT=" " \
         "$@"

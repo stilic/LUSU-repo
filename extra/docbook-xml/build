@@ -3,22 +3,20 @@
 mkdir -p "$1/etc/xml"
 xmlcatalog --noout --create "$1/etc/xml/docbook-xml"
 
-mkdir docbook-xml-4.1.2
-bsdtar -C docbook-xml-4.1.2 -xf docbkx412.zip
-
-for ver in 4.2 4.3 4.4 4.5; do
-    mkdir "docbook-xml-$ver"
-    bsdtar -C "docbook-xml-$ver" -xf "docbook-xml-$ver.zip"
-done
-
+top="$PWD"
 for ver in 4.1.2 4.2 4.3 4.4 4.5; do
-    (
-        cd "docbook-xml-$ver"
+    dir="$top/docbook-xml-$ver"
+    dest="$1/usr/share/xml/docbook/xml-dtd-$ver"
 
-        mkdir -p "$1/usr/share/xml/docbook/xml-dtd-$ver"
-        cp -R docbook.cat *.dtd ent ./*.mod \
-            "$1/usr/share/xml/docbook/xml-dtd-$ver"
-    )
+    mkdir -p "$dest"
+
+    set +f
+    for match in "$dir/docbook.cat" "$dir"/*.dtd "$dir/ent" "$dir"/*.mod; do
+        set -f
+        [ -e "$match" ] || continue
+        cp -R "$match" "$dest"
+    done
+    set -f
 
     xml=
     [ "$ver" = "4.1.2" ] && xml=' XML'

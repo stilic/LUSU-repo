@@ -1,0 +1,12 @@
+diff -ura a/data/compress.sh b/data/compress.sh
+--- a/data/compress.sh	Tue Aug 19 10:00:42 2025
++++ b/data/compress.sh	Sun Dec  6 20:25:17 2026
+@@ -59,7 +59,7 @@
+ 
+ 		suffix="${compressed##$filename.}"
+ 
+-		ln -s -r -- "$compressed" "$symlink.$suffix" ||
++		cp -f -- "$compressed" "$symlink.$suffix" ||
+ 			fatal "Unable to create symlink: $symlink.$suffix"
+ 
+ 		rm -f -- "$symlink" ||:

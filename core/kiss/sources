@@ -12,3 +12,4 @@ patches/126.patch
 patches/132.patch
 patches/133.patch
 patches/144.patch
+patches/erofs.patch

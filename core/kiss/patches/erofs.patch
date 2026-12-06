@@ -1,0 +1,87 @@
+diff --git a/kiss b/kiss
+index e75945a..9cbb8c8 100755
+--- a/kiss
++++ b/kiss
+@@ -366,14 +366,11 @@ pkg_cache() {
+     # method if found or first match of the below glob.
+     pkg_find_version "$1"
+ 
+-    set +f -- "$bin_dir/$1@$repo_ver-$repo_rel.tar."
+-    set -f -- "$1$KISS_COMPRESS" "$1"*
++    set +f -- "$bin_dir/$1@$repo_ver-$repo_rel.erofs"
+ 
+     tar_file=$1
+ 
+-    # If the first match does not exist, use the second. If neither exist,
+-    # this function returns 1 and the caller handles the error.
+-    [ -f "$1" ] || { tar_file=$2; [ -f "$2" ]; }
++    [ -f "$1" ]
+ }
+ 
+ pkg_source_resolve() {
+@@ -630,8 +627,8 @@ pkg_order() {
+     unset order redro deps
+ 
+     for pkg do case $pkg in
+-      /*@*.tar.*) deps="$deps $pkg" ;;
+-       *@*.tar.*) deps="$deps $ppwd/$pkg" ;;
++      /*@*.erofs) deps="$deps $pkg" ;;
++       *@*.erofs) deps="$deps $ppwd/$pkg" ;;
+              */*) die "Not a package' ($pkg)" ;;
+                *) pkg_depends "$pkg" raw
+     esac done
+@@ -957,16 +954,19 @@ pkg_tar() {
+     # NOTE: repo_ comes from caller.
+     log "$1" "Creating tarball"
+ 
+-    _tar_file=$bin_dir/$1@$repo_ver-$repo_rel.tar.$KISS_COMPRESS
++    _tar_file=$bin_dir/$1@$repo_ver-$repo_rel.erofs
+ 
+-    # Use 'cd' to avoid needing tar's '-C' flag which may not be portable
+-    # across implementations.
+-    cd "$pkg_dir/$1"
+-
+-    # Create a tarball from the contents of the built package.
+-    tar cf - . | compress > "$_tar_file"
+-
+-    cd "$OLDPWD"
++    mkfs.erofs \
++        -zlz4hc,9 \
++        -C16384 \
++        -Eztailpacking \
++        -T0 \
++        --all-time \
++        -Uclear \
++        --all-root \
++        --ignore-mtime \
++        "$_tar_file" \
++        "$pkg_dir/$1"
+ 
+     log "$1" "Successfully created tarball"
+ 
+@@ -1633,7 +1633,7 @@ pkg_install() {
+     # Install can also take the full path to a tarball. We don't need to check
+     # the repository if this is the case.
+     case $1 in
+-        *.tar.*)
++        *.erofs)
+             [ -f "$1" ] || die "File '$1' does not exist"
+ 
+             tar_file=$1
+@@ -1648,13 +1648,14 @@ pkg_install() {
+     esac
+ 
+     trap_off
+-    mkcd "$tar_dir/$_pkg"
++    mkdir -p "$tar_dir"
+ 
+     # The tarball is extracted to a temporary directory where its contents are
+     # then "installed" to the filesystem. Running this step as soon as possible
+     # allows us to also check the validity of the tarball and bail out early
+     # if needed.
+-    decompress "$tar_file" | tar xf -
++    fsck.erofs --extract="$tar_dir/$_pkg" "$tar_file"
++    cd "$tar_dir/$_pkg"
+ 
+     # Naively assume that the existence of a manifest file is all that
+     # determines a valid KISS package from an invalid one. This should be a

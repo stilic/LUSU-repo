@@ -2,5 +2,5 @@ python
 python-flit-core make
 python-gpep517 make
 python-installer make
-python-setuptools make
-python-wheel make
+python-packaging
+python-pyproject-hooks

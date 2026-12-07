@@ -1,3 +1,4 @@
+autoconf-archive make
 automake make
 pcre2
 zlib

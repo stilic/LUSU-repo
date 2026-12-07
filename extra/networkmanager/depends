@@ -17,6 +17,7 @@ nss
 perl make
 pkgconf make
 polkit
+python-gobject make
 readline
 samurai make
 util-linux

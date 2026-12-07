@@ -19,6 +19,7 @@ meson setup \
     -Dnmtui=false \
     -Dqt=false \
     -Dtests=no \
+    -Dman=true \
     -Ddocs=false \
     -Dmore_asserts=no \
     -Dmore_logging=false \

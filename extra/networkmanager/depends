@@ -1,6 +1,7 @@
 bash make
 curl
 dbus
+dnscrypt-proxy
 docbook-xsl make
 glib
 gobject-introspection make

@@ -28,6 +28,7 @@ meson setup \
     -Ddhcpcd=false \
     -Dresolvconf=false \
     -Dclat=false \
+    -Dnbft=false \
     output
 
 ninja -C output

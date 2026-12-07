@@ -6,7 +6,6 @@ done
 
 autoreconf -vif
 
-# TODO: Figure out how to fix built-in search paths.
 ./configure \
     --prefix=/usr \
     --disable-nls \
@@ -17,32 +16,26 @@ autoreconf -vif
 make
 make DESTDIR="$1" install
 
-# Move and fixup legacy keymaps.
-mkdir -p "$1/usr/share/keymaps/legacy"
-for d in "$1/usr/share/keymaps"/*; do
-    [ "$d" = "$1/usr/share/keymaps/legacy" ] || mv "$d" "$1/usr/share/keymaps/legacy/"
-done
-
 # Make ISO-8859-15 maps the default, instead of 7-bit ones.
-ln -sf pt-latin9.map.gz "$1/usr/share/keymaps/legacy/i386/qwerty/pt.map.gz"
-mv "$1/usr/share/keymaps/legacy/i386/azerty/fr.map.gz" \
-   "$1/usr/share/keymaps/legacy/i386/azerty/fr-old.map.gz"
-ln -sf fr-latin9.map.gz "$1/usr/share/keymaps/legacy/i386/azerty/fr.map.gz"
+ln -sf pt-latin9.map.gz "$1/usr/share/keymaps/i386/qwerty/pt.map.gz"
+mv "$1/usr/share/keymaps/i386/azerty/fr.map.gz" \
+   "$1/usr/share/keymaps/i386/azerty/fr-old.map.gz"
+ln -sf fr-latin9.map.gz "$1/usr/share/keymaps/i386/azerty/fr.map.gz"
 
 # Add some legacy aliases.
-ln -sf fr-latin9.map.gz "$1/usr/share/keymaps/legacy/i386/azerty/fr-latin0.map.gz"
-ln -sf sv-latin1.map.gz "$1/usr/share/keymaps/legacy/i386/qwerty/se-latin1.map.gz"
-ln -sf sr-cy.map.gz "$1/usr/share/keymaps/legacy/i386/qwerty/sr-latin.map.gz"
+ln -sf fr-latin9.map.gz "$1/usr/share/keymaps/i386/azerty/fr-latin0.map.gz"
+ln -sf sv-latin1.map.gz "$1/usr/share/keymaps/i386/qwerty/se-latin1.map.gz"
+ln -sf sr-cy.map.gz "$1/usr/share/keymaps/i386/qwerty/sr-latin.map.gz"
 
 # Rename conflicting keymaps.
-mv "$1/usr/share/keymaps/legacy/i386/fgGIod/trf.map.gz" \
-   "$1/usr/share/keymaps/legacy/i386/fgGIod/trf-fgGIod.map.gz"
-mv "$1/usr/share/keymaps/legacy/i386/olpc/es.map.gz" \
-   "$1/usr/share/keymaps/legacy/i386/olpc/es-olpc.map.gz"
-mv "$1/usr/share/keymaps/legacy/i386/olpc/pt.map.gz" \
-   "$1/usr/share/keymaps/legacy/i386/olpc/pt-olpc.map.gz"
-mv "$1/usr/share/keymaps/legacy/i386/qwerty/cz.map.gz" \
-   "$1/usr/share/keymaps/legacy/i386/qwerty/cz-qwerty.map.gz"
+mv "$1/usr/share/keymaps/i386/fgGIod/trf.map.gz" \
+   "$1/usr/share/keymaps/i386/fgGIod/trf-fgGIod.map.gz"
+mv "$1/usr/share/keymaps/i386/olpc/es.map.gz" \
+   "$1/usr/share/keymaps/i386/olpc/es-olpc.map.gz"
+mv "$1/usr/share/keymaps/i386/olpc/pt.map.gz" \
+   "$1/usr/share/keymaps/i386/olpc/pt-olpc.map.gz"
+mv "$1/usr/share/keymaps/i386/qwerty/cz.map.gz" \
+   "$1/usr/share/keymaps/i386/qwerty/cz-qwerty.map.gz"
 
 # Remove useless layouts.
-rm -f "$1/usr/share/keymaps/legacy/i386/qwerty/ro_win.map.gz"
+rm -f "$1/usr/share/keymaps/i386/qwerty/ro_win.map.gz"

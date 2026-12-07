@@ -1,7 +1,7 @@
 #!/bin/sh
 
-addgroup -S messagebus 2>/dev/null
-adduser -S -D -H -h /dev/null -s /sbin/nologin -G messagebus -g messagebus messagebus 2>/dev/null
+groupadd -R "${KISS_ROOT:-/}" -r messagebus 2>/dev/null || true
+useradd -R "${KISS_ROOT:-/}" -r -d /dev/null -s /sbin/nologin -g messagebus -c messagebus messagebus 2>/dev/null || true
 
 chown root:messagebus "$KISS_ROOT/usr/libexec/dbus-daemon-launch-helper"
 chmod 4750 "$KISS_ROOT/usr/libexec/dbus-daemon-launch-helper"

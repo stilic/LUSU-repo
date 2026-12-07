@@ -1,4 +1,4 @@
 #!/bin/sh
 
-addgroup -S greeter 2>/dev/null || true
-adduser -HSs /usr/bin/nologin -G video greeter 2>/dev/null || true
+groupadd -r greeter 2>/dev/null || true
+useradd -r -M -s /usr/bin/nologin -g greeter -G video greeter 2>/dev/null || true

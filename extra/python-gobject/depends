@@ -3,5 +3,4 @@ glib
 libffi
 meson make
 python
-python-cairo make
 samurai make

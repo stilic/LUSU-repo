@@ -1,5 +1,10 @@
 #!/bin/sh -e
 
+pkg-config --exists py3cairo || {
+    printf '\033[1;33mWARNING:\033[0m pycairo (py3cairo) not found; building without Cairo integration.\n'
+    printf '\033[1;33mWARNING:\033[0m Make sure to build python-cairo and rebuild python-gobject afterwards if you need GTK/Cairo drawing support!\n'
+}
+
 export DESTDIR="$1"
 
 meson setup \

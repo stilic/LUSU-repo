@@ -2,6 +2,11 @@
 
 export DESTDIR="$1"
 
+pkg-config --exists gobject-introspection-1.0 || {
+    printf '\033[1;33mWARNING:\033[0m gobject-introspection not found; building without introspection.\n'
+    printf '\033[1;33mWARNING:\033[0m Make sure to build gobject-introspection and rebuild glib afterwards!\n'
+}
+
 : > fuzzing/meson.build
 
 meson setup \

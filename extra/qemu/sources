@@ -1,0 +1,17 @@
+https://download.qemu.org/qemu-11.1.4.tar.xz
+patches/0006-linux-user-signal.c-define-__SIGRTMIN-MAX-for-non-GN.patch
+patches/bridge-helper-group.patch
+patches/fix-sockios-header.patch
+patches/guest-agent-shutdown.patch
+patches/int128-overflow.patch
+patches/loongarch-disable-atomic128.patch
+patches/MAP_SYNC-fix.patch
+patches/musl-initialise-msghdr.patch
+patches/no-check-for-binfmt-gen.patch
+patches/no-indent.patch
+patches/no-venv.patch
+patches/notest.patch
+patches/ppc-hwcap.patch
+patches/riscv-default-cpu-rv64.patch
+patches/tcg-overflow.patch
+patches/xattr_size_max.patch

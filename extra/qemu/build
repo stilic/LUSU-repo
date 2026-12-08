@@ -1,0 +1,26 @@
+#!/bin/sh -e
+
+for patch in *.patch; do
+    patch -p1 < "$patch"
+done
+
+./configure \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --target-list=x86_64-softmmu \
+    --audio-drv-list=pipewire,alsa \
+    --enable-pipewire \
+    --enable-alsa \
+    --enable-slirp \
+    --disable-pa \
+    --disable-download \
+    --disable-bsd-user \
+    --disable-debug-info \
+    --disable-linux-user \
+    --disable-oss \
+    --disable-werror \
+    --disable-xen
+
+make
+make DESTDIR="$1" install

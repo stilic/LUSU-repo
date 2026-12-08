@@ -1,5 +1,9 @@
 #!/bin/sh -e
 
+for patch in bash53-*; do
+    patch -p0 < "$patch"
+done
+
 export CFLAGS="$CFLAGS -DSYS_BASHRC='\"/etc/bash/bashrc\"'"
 
 ./configure \

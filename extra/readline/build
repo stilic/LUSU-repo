@@ -1,5 +1,9 @@
 #!/bin/sh -e
 
+for patch in readline83-*; do
+    patch -p0 < "$patch"
+done
+
 export CFLAGS="$CFLAGS -fPIC"
 
 ./configure \
